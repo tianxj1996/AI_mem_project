@@ -1,0 +1,117 @@
+{
+  "schema_version": "0.1.0",
+  "result_id": "RES-ER60-001",
+  "request_ref": "REQ-ER60-001",
+  "status": "needs_confirmation",
+  "program": {
+    "name": "ER60_CONV_A_B",
+    "language": "iER（语法待手册确认）",
+    "language_version": "待确认",
+    "syntax_status": "mock_template",
+    "version": 1,
+    "entry_module": "Main",
+    "modules": [
+      {
+        "name": "Main",
+        "type": "main",
+        "purpose": "初始化 → 回 HOME → 循环调用 Pick / Move / Place",
+        "instructions": [
+          { "op": "CALL", "module": "Home", "syntax_note": "语法待 iER 指令手册确认" },
+          { "op": "CALL", "module": "Pick", "syntax_note": "语法待 iER 指令手册确认" },
+          { "op": "CALL", "module": "Move", "syntax_note": "语法待 iER 指令手册确认" },
+          { "op": "CALL", "module": "Place", "syntax_note": "语法待 iER 指令手册确认" }
+        ]
+      },
+      {
+        "name": "Pick",
+        "type": "subprogram",
+        "purpose": "移动到抓取接近点 → 直线到抓取点 → 闭合夹具 → 等待反馈 → 抬起",
+        "instructions": [
+          { "op": "MOVJ", "target": "pick_approach", "speed_pct": 30, "zone_mm": 50, "syntax_note": "MOCK 占位语法" },
+          { "op": "MOVL", "target": "pick", "speed_mm_s": 200, "zone_mm": 20, "syntax_note": "MOCK 占位语法" },
+          { "op": "SET_DO", "signal": "DO_GRIPPER_CLOSE", "value": true, "syntax_note": "MOCK 占位语法" },
+          { "op": "WAIT_DI", "signal": "DI_GRIPPER_CLOSED", "value": true, "timeout_s": 2.0, "syntax_note": "MOCK 占位语法" },
+          { "op": "MOVL", "target": "pick_depart", "speed_mm_s": 200, "zone_mm": 20, "syntax_note": "MOCK 占位语法" }
+        ]
+      },
+      {
+        "name": "Move",
+        "type": "subprogram",
+        "purpose": "从抓取点搬运到放置接近点（关节运动）",
+        "instructions": [
+          { "op": "MOVJ", "target": "place_approach", "speed_pct": 50, "zone_mm": 50, "syntax_note": "MOCK 占位语法" }
+        ]
+      },
+      {
+        "name": "Place",
+        "type": "subprogram",
+        "purpose": "直线到放置点 → 打开夹具 → 抬起",
+        "instructions": [
+          { "op": "MOVL", "target": "place", "speed_mm_s": 200, "zone_mm": 20, "syntax_note": "MOCK 占位语法" },
+          { "op": "SET_DO", "signal": "DO_GRIPPER_OPEN", "value": true, "syntax_note": "MOCK 占位语法" },
+          { "op": "MOVL", "target": "place_depart", "speed_mm_s": 200, "zone_mm": 20, "syntax_note": "MOCK 占位语法" }
+        ]
+      }
+    ],
+    "targets": [
+      { "id": "home", "type": "joint", "joint_deg": null, "source": "mock", "note": "关节角待运动学与现场标定后确定" },
+      { "id": "pick_approach", "type": "cartesian", "frame": "world", "position": [1500, 1200, 700], "rotation_euler_zyx_deg": [180, 0, 0], "source": "mock", "note": "抓取接近点（示例占位）" },
+      { "id": "pick", "type": "cartesian", "frame": "world", "position": [1500, 1200, 600], "rotation_euler_zyx_deg": [180, 0, 0], "source": "mock", "note": "抓取点，来自工艺 Agent" },
+      { "id": "pick_depart", "type": "cartesian", "frame": "world", "position": [1500, 1200, 700], "rotation_euler_zyx_deg": [180, 0, 0], "source": "mock", "note": "抓取退离点（示例占位）" },
+      { "id": "place_approach", "type": "cartesian", "frame": "world", "position": [1500, -800, 600], "rotation_euler_zyx_deg": [180, 0, 0], "source": "mock", "note": "放置接近点（示例占位）" },
+      { "id": "place", "type": "cartesian", "frame": "world", "position": [1500, -800, 500], "rotation_euler_zyx_deg": [180, 0, 0], "source": "mock", "note": "放置点，来自工艺 Agent" },
+      { "id": "place_depart", "type": "cartesian", "frame": "world", "position": [1500, -800, 600], "rotation_euler_zyx_deg": [180, 0, 0], "source": "mock", "note": "放置退离点（示例占位）" }
+    ],
+    "parameters": {
+      "tool_ref": "tool_gripper_01",
+      "tcp_ref": "tcp_01",
+      "frame_ref": "world",
+      "io_map": {
+        "DO_GRIPPER_CLOSE": { "address": "待 I/O 表", "default": false },
+        "DO_GRIPPER_OPEN": { "address": "待 I/O 表", "default": false },
+        "DI_GRIPPER_CLOSED": { "address": "待 I/O 表" }
+      },
+      "motion_defaults": {
+        "joint_speed_pct": 30,
+        "linear_speed_mm_s": 200,
+        "zone_mm": 20,
+        "note": "默认速度为示例占位，真实范围以 iER 手册为准"
+      },
+      "note": "工具号/工件坐标系号/TCP 号的具体编号方式待 iER 手册确认"
+    }
+  },
+  "validation": {
+    "input_complete": false,
+    "instruction_conformance": "mock_template",
+    "parameter_constraints": false,
+    "missing_refs": [],
+    "unresolved_instructions": ["MOVJ", "MOVL", "SET_DO", "WAIT_DI", "CALL（以上均为 MOCK 占位指令，真实指令名/参数待 iER 指令手册确认）"],
+    "requires_simulation": ["碰撞检测", "可达性", "节拍"],
+    "requires_human_confirmation": ["TCP 标定值", "iER 指令语法与参数格式", "I/O 地址", "真实点位与节拍口径"],
+    "errors": [],
+    "warnings": [
+      { "code": "MOCK_SYNTAX", "message": "程序指令为 MOCK 占位语法，禁止用于真实控制器" },
+      { "code": "INCOMPLETE_ROBOT_PARAMS", "message": "机器人能力参数不完整，无法做参数约束校验" }
+    ]
+  },
+  "simulation_interface": {
+    "program_ref": "ER60_CONV_A_B",
+    "scene_ref": "scene_er60_conv",
+    "expected_feedback": ["collision", "reachable", "cycle_time_s", "pick_success", "place_success", "joint_limit_violation"],
+    "feedback_schema": "simulation-result.schema.json",
+    "status": "待仿真模块接口确认",
+    "note": "当前无仿真引擎实际接口；本字段为建议数据接口，待仿真模块实现后对接"
+  },
+  "human_confirmation": [
+    { "item": "TCP 标定值", "reason": "程序点位以 TCP 为基准", "owner": "现场标定", "state": "open" },
+    { "item": "iER 指令语法与参数格式", "reason": "当前为 MOCK 占位语法", "owner": "机器人软件组", "state": "open" },
+    { "item": "I/O 信号与地址", "reason": "抓取/放料动作依赖真实 I/O", "owner": "机器人软件组", "state": "open" },
+    { "item": "真实点位与节拍口径", "reason": "示例点位与节拍为占位值", "owner": "项目组", "state": "open" }
+  ],
+  "unresolved": [
+    { "item": "ER60-2000 运动学参数（DH/MDH）", "reason": "法兰/TCP 世界位姿与逆解依赖", "owner": "机器人软件组" },
+    { "item": "控制器型号与软件版本", "reason": "后处理与指令集版本依赖", "owner": "机器人软件组" },
+    { "item": "STEP/STL 模型文件及元数据", "reason": "仿真与碰撞检测依赖", "owner": "建模组" },
+    { "item": "仿真模块接口", "reason": "仿真反馈闭环依赖", "owner": "项目组" }
+  ]
+}

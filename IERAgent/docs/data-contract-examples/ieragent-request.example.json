@@ -1,0 +1,170 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "REQ-ER60-001",
+  "project": {
+    "project_id": "PRJ-ER60-001",
+    "name": "ER60-2000 传送带 A→B 搬运（MVP）",
+    "robot_ref": "robot_er60",
+    "scene_ref": "scene_er60_conv",
+    "models": [
+      {
+        "asset_id": "robot_er60",
+        "file": "models/robot/er60_2000.stp",
+        "format": "stp",
+        "units": "mm",
+        "origin": "base_center",
+        "local_axis": "right_handed_z_up",
+        "version": "待建模组提供",
+        "source": "mock",
+        "owner": "建模组",
+        "status": "待提供",
+        "applies_to": "robot_er60",
+        "note": "STEP 模型只提供几何；运动学/关节零位/基座/法兰/TCP 需另行补充（见缺失参数）"
+      },
+      {
+        "asset_id": "conveyor_a",
+        "file": "models/conveyor/conveyor_a.stl",
+        "format": "stl",
+        "units": "mm",
+        "origin": "bbox_center",
+        "local_axis": "right_handed_z_up",
+        "version": "待建模组提供",
+        "source": "mock",
+        "owner": "建模组",
+        "status": "待提供",
+        "applies_to": "conveyor_a",
+        "note": "STL 仅三角网格，无单位/坐标语义，必须随文件声明单位与原点"
+      }
+    ],
+    "note": "模型文件当前未提供，本示例仅演示清单结构"
+  },
+  "robot": {
+    "robot_ref": "robot_er60",
+    "model": "ER60-2000",
+    "manufacturer": "Estun",
+    "controller": { "name": null, "software_version": null, "note": "控制器型号与版本待机器人软件组提供" },
+    "axis_count": null,
+    "payload_kg": null,
+    "reach_mm": null,
+    "repeatability_mm": null,
+    "joints": [],
+    "kinematics": {
+      "representation": "待确认（DH/MDH 或其他）",
+      "params": {},
+      "note": "运动学参数当前无 Schema 定义，待机器人软件组提供并扩展 Schema"
+    },
+    "tcp": {
+      "id": "tcp_01",
+      "parent": "robot_flange",
+      "position": [0, 0, 0],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "tool_mass_kg": null,
+      "tool_cog": [0, 0, 0],
+      "trusted": false,
+      "note": "TCP 偏移为 0 占位，真实值需现场标定并人工确认"
+    },
+    "tool": {
+      "ref": "tool_gripper_01",
+      "kind": "待确认（吸盘/夹爪）",
+      "note": "工具结构与安装偏移待机器人软件组提供"
+    },
+    "io": {
+      "digital_outputs": [
+        { "id": "DO_GRIPPER_CLOSE", "address": null, "default": false, "note": "地址待 I/O 表" },
+        { "id": "DO_GRIPPER_OPEN", "address": null, "default": false, "note": "地址待 I/O 表" }
+      ],
+      "digital_inputs": [
+        { "id": "DI_GRIPPER_CLOSED", "address": null, "note": "地址待 I/O 表" },
+        { "id": "DI_CONVEYOR_READY", "address": null, "note": "地址待 I/O 表" }
+      ],
+      "note": "信号 id 为示例占位，真实 I/O 表待机器人软件组提供"
+    },
+    "supported_features": [],
+    "completeness": "partial",
+    "missing_params": [
+      { "param": "controller.name / software_version", "reason": "未提供控制器信息", "owner": "机器人软件组" },
+      { "param": "axis_count / payload_kg / reach_mm / repeatability_mm", "reason": "未提供技术参数", "owner": "机器人软件组（依据官方手册）" },
+      { "param": "joints[].limit_*/velocity/acceleration", "reason": "未提供关节参数", "owner": "机器人软件组（依据官方手册）" },
+      { "param": "kinematics.params", "reason": "DH/MDH 等运动学参数未提供", "owner": "机器人软件组" },
+      { "param": "tcp.position/rotation", "reason": "需现场标定", "owner": "现场标定" },
+      { "param": "io 地址", "reason": "未提供 I/O 表", "owner": "机器人软件组" },
+      { "param": "supported_features", "reason": "传送带/通讯/附加轴是否可用及参数待对应手册确认", "owner": "机器人软件组" }
+    ],
+    "source": "mock",
+    "note": "型号 ER60-2000 与厂商 Estun 由用户确认；本示例中所有数值均为占位（source=mock），严禁作为真实参数。真实参数须从 iER 手册（iEPM01V30401/2-01 等）与现场标定获取并经人工确认。"
+  },
+  "process_task": {
+    "schema_version": "0.1.0",
+    "id": "process_task_conv_a_to_b",
+    "name": "传送带 A → 传送带 B 搬运任务",
+    "source": "mock",
+    "project_ref": "PRJ-ER60-001",
+    "robot_ref": "robot_er60",
+    "scene_ref": "scene_er60_conv",
+    "tool_ref": "tool_gripper_01",
+    "tcp_ref": "tcp_01",
+    "frame_ref": "world",
+    "steps": [
+      {
+        "step_id": "st_home",
+        "name": "回安全点",
+        "type": "home",
+        "motion": { "move_type": "joint", "joint_speed_pct": 30, "zone_mm": 50 }
+      },
+      {
+        "step_id": "st_pick",
+        "name": "从传送带 A 抓取工件",
+        "type": "pick",
+        "depends_on": ["st_home"],
+        "station_ref": "conveyor_a",
+        "object_ref": "workpiece_01",
+        "tool_ref": "tool_gripper_01",
+        "tcp_ref": "tcp_01",
+        "frame_ref": "world",
+        "position": [1500, 1200, 600],
+        "rotation": { "rotation_euler_zyx_deg": [180, 0, 0] },
+        "approach_direction": "top",
+        "approach_dist_mm": 100,
+        "depart_dist_mm": 100,
+        "motion": { "move_type": "linear", "linear_speed_mm_s": 200, "zone_mm": 20 },
+        "io_actions": [
+          { "action": "set_do", "signal": "DO_GRIPPER_CLOSE", "value": true },
+          { "action": "wait_di", "signal": "DI_GRIPPER_CLOSED", "value": true, "timeout_s": 2.0 }
+        ]
+      },
+      {
+        "step_id": "st_place",
+        "name": "放置到传送带 B",
+        "type": "place",
+        "depends_on": ["st_pick"],
+        "station_ref": "conveyor_b",
+        "object_ref": "workpiece_01",
+        "tool_ref": "tool_gripper_01",
+        "tcp_ref": "tcp_01",
+        "frame_ref": "world",
+        "position": [1500, -800, 500],
+        "rotation": { "rotation_euler_zyx_deg": [180, 0, 0] },
+        "approach_direction": "top",
+        "approach_dist_mm": 100,
+        "depart_dist_mm": 100,
+        "motion": { "move_type": "linear", "linear_speed_mm_s": 200, "zone_mm": 20 },
+        "io_actions": [
+          { "action": "set_do", "signal": "DO_GRIPPER_OPEN", "value": true }
+        ]
+      }
+    ],
+    "constraints": {
+      "target_cycle_time_s": 8.0,
+      "max_cycle_time_s": 12.0,
+      "reachability": true,
+      "safety": true
+    }
+  },
+  "options": {
+    "program_name": "ER60_CONV_A_B",
+    "language": "iER（语法待手册确认，示例用 MOCK 占位语法）",
+    "language_version": "待确认",
+    "comment_style": "待 iER 手册确认",
+    "note": "MVP 固定工艺：固定工具/TCP、固定姿态，不启用视觉与自动标定"
+  }
+}

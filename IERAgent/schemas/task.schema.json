@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task.schema.json",
+  "title": "IERAgent Palletizing Task Specification",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "name", "source",
+    "product_ref", "gripper_ref", "pallet_ref", "pick", "place", "pattern", "motion"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/Source" },
+    "product_ref": { "type": "string" },
+    "gripper_ref": { "type": "string" },
+    "pallet_ref": { "type": "string" },
+    "pick": {
+      "type": "object",
+      "required": ["station", "position", "rotation", "approach_direction"],
+      "properties": {
+        "station": { "type": "string" },
+        "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+        "approach_direction": { "enum": ["top", "side"] },
+        "approach_dist_mm": { "type": "number" },
+        "depart_dist_mm": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "place": {
+      "type": "object",
+      "required": ["station", "approach_direction"],
+      "properties": {
+        "station": { "type": "string" },
+        "approach_direction": { "enum": ["top", "side"] },
+        "approach_dist_mm": { "type": "number" },
+        "depart_dist_mm": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "pattern": {
+      "type": "object",
+      "required": ["type", "rows", "columns", "layers"],
+      "properties": {
+        "type": { "const": "grid" },
+        "rows": { "type": "integer" },
+        "columns": { "type": "integer" },
+        "layers": { "type": "integer" },
+        "row_pitch_mm": { "type": "number" },
+        "column_pitch_mm": { "type": "number" },
+        "layer_height_mm": { "type": "number" },
+        "first_box_offset_mm": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "layer_offset_mm": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "total_boxes": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "io": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "target_cycle_time_s": { "type": "number" },
+        "max_cycle_time_s": { "type": "number" },
+        "collision": { "type": "boolean" },
+        "reachability": { "type": "boolean" },
+        "pick_success": { "type": "boolean" },
+        "place_success": { "type": "boolean" },
+        "joint_limit_violation": { "type": "boolean" },
+        "safety_violation": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

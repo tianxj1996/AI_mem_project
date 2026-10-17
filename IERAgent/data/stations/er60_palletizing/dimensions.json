@@ -1,0 +1,222 @@
+[
+  {
+    "device_id": "robot_er60",
+    "dimensions_mm": [
+      700.0,
+      700.0,
+      2500.0
+    ],
+    "shape": "glb",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "robot_foundation",
+    "dimensions_mm": [
+      1000.0,
+      1000.0,
+      300.0
+    ],
+    "shape": "box",
+    "elevation": "-0.3",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "conveyor_infeed",
+    "dimensions_mm": [
+      600.0,
+      2600.0,
+      650.0
+    ],
+    "shape": "box",
+    "elevation": "顶面+650",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "pick_station",
+    "dimensions_mm": [
+      540.0,
+      300.0,
+      100.0
+    ],
+    "shape": "box",
+    "elevation": "顶面+650",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "camera_3d",
+    "dimensions_mm": [
+      120.0,
+      80.0,
+      60.0
+    ],
+    "shape": "box",
+    "elevation": "2800",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "conveyor_pallet",
+    "dimensions_mm": [
+      5900.0,
+      1400.0,
+      600.0
+    ],
+    "shape": "box",
+    "elevation": "顶面+600",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "pallet_01",
+    "dimensions_mm": [
+      1200.0,
+      1000.0,
+      150.0
+    ],
+    "shape": "box",
+    "elevation": "顶面+600",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "pallet_magazine",
+    "dimensions_mm": [
+      1500.0,
+      1450.0,
+      2400.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "full_pallet_output",
+    "dimensions_mm": [
+      1200.0,
+      1000.0,
+      50.0
+    ],
+    "shape": "box",
+    "elevation": "顶面+600",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "pallet_wrapper",
+    "dimensions_mm": [
+      1100.0,
+      1400.0,
+      2600.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "forklift_area",
+    "dimensions_mm": [
+      1600.0,
+      1400.0,
+      10.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "safety_fence",
+    "dimensions_mm": [
+      2700.0,
+      3700.0,
+      2000.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "safety_door",
+    "dimensions_mm": [
+      900.0,
+      120.0,
+      2000.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "light_curtain_a",
+    "dimensions_mm": [
+      600.0,
+      80.0,
+      1800.0
+    ],
+    "shape": "box",
+    "elevation": "+200~+2000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "light_curtain_b",
+    "dimensions_mm": [
+      80.0,
+      1400.0,
+      1800.0
+    ],
+    "shape": "box",
+    "elevation": "+200~+2000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "robot_cabinet",
+    "dimensions_mm": [
+      700.0,
+      600.0,
+      1800.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "plc_cabinet",
+    "dimensions_mm": [
+      800.0,
+      600.0,
+      2000.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "hmi_station",
+    "dimensions_mm": [
+      800.0,
+      600.0,
+      1200.0
+    ],
+    "shape": "box",
+    "elevation": "±0.000",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "beacon",
+    "dimensions_mm": [
+      120.0,
+      120.0,
+      300.0
+    ],
+    "shape": "cylinder",
+    "elevation": "2400",
+    "source": "设备坐标参数表"
+  },
+  {
+    "device_id": "e_stop",
+    "dimensions_mm": [
+      40.0,
+      40.0,
+      80.0
+    ],
+    "shape": "cylinder",
+    "elevation": "1200",
+    "source": "设备坐标参数表"
+  }
+]

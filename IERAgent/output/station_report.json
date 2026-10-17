@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "station_id": "er60_palletizing",
+  "total_devices": 20,
+  "REAL_CAD": 2,
+  "REAL_LAYOUT": 18,
+  "MOCK": 0,
+  "UNRESOLVED": 20,
+  "CONFLICT": 1
+}

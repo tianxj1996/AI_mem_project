@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "encoding": "raw-file-parts",
+  "chunk_bytes": 25165824,
+  "files": [
+    {
+      "path": "Robot/IER手册/iER系列ERC3-S1AS2AS3A控制柜附加轴使用手册 iECM04106-ZH-05 .pdf",
+      "bytes": 83075608,
+      "sha256": "2c7de588420d9cc82cc3be342689e2ee79803c9c352839f31e9963637de3d23c",
+      "parts": [
+        {
+          "path": "source-archives/2c7de588420d9cc8/part-0001",
+          "bytes": 25165824,
+          "sha256": "aee1fca783b5e0524da0635921e65b27d044320f713a5ba3d89536d337155e27"
+        },
+        {
+          "path": "source-archives/2c7de588420d9cc8/part-0002",
+          "bytes": 25165824,
+          "sha256": "2826b44c2c36dae025c65223f26d9e78b046802dd18ebf9367d00b20535ed9c1"
+        },
+        {
+          "path": "source-archives/2c7de588420d9cc8/part-0003",
+          "bytes": 25165824,
+          "sha256": "caf96f3cabc3b6aa1b245d6d77bd139ad383a2ae0e14f4948c76d5a87cd86534"
+        },
+        {
+          "path": "source-archives/2c7de588420d9cc8/part-0004",
+          "bytes": 7578136,
+          "sha256": "b9b8481d3dddffacbf517c91bab1dd2c0ec1f7dee9ed3bc26ae32fc0d5b9493f"
+        }
+      ]
+    },
+    {
+      "path": "Robot/IER手册/iER系列ERC3-S1AS2AS3A控制柜使用手册 iECM04107-ZH-09.pdf",
+      "bytes": 62615545,
+      "sha256": "79a3ac952dff318abe1575e281fc6c7cb2f36d99b4d003a3cfc8693a854f5466",
+      "parts": [
+        {
+          "path": "source-archives/79a3ac952dff318a/part-0001",
+          "bytes": 25165824,
+          "sha256": "d7e33bd237508e79f57407a910100b946bf5c631ff16b9e855b61bfb16516d5d"
+        },
+        {
+          "path": "source-archives/79a3ac952dff318a/part-0002",
+          "bytes": 25165824,
+          "sha256": "4eb1c9647e9ea4e0cdc5e45884ae24b4a9ce85b9fc3683b30afab530e9634918"
+        },
+        {
+          "path": "source-archives/79a3ac952dff318a/part-0003",
+          "bytes": 12283897,
+          "sha256": "3e87ddbaa4b239e85044f8dee496ffde68ed1dfb96619652d0c6c0b964e69017"
+        }
+      ]
+    },
+    {
+      "path": "Robot/IER手册/iER系列操作手册 iEPM01V30401-01.pdf",
+      "bytes": 42616423,
+      "sha256": "ab4a4346d94ed69878aa91ef25b073fd0b6bfb3bd6d504d90607cba23c7ef92d",
+      "parts": [
+        {
+          "path": "source-archives/ab4a4346d94ed698/part-0001",
+          "bytes": 25165824,
+          "sha256": "6969ce52884f5a1efefc7c00668e8b70ed91284308bd4e62d0a5afb534501327"
+        },
+        {
+          "path": "source-archives/ab4a4346d94ed698/part-0002",
+          "bytes": 17450599,
+          "sha256": "cdff3e380ac83acc7a9c2755cacb0996bd921fd017cc43a0e0894902986091da"
+        }
+      ]
+    },
+    {
+      "path": "Robot/iER60-2000-PL Model(STP)/iER60-2000-PL  Model(STP).STEP",
+      "bytes": 50093277,
+      "sha256": "c23a8f827e8db0dc058c73b12a0ce5615999786040302e635269f4dd0cd4b5bf",
+      "parts": [
+        {
+          "path": "source-archives/c23a8f827e8db0dc/part-0001",
+          "bytes": 25165824,
+          "sha256": "5d34ff4d0192bb5753746ab9d5416f4db9d4525133ee0a5417366625d389b00f"
+        },
+        {
+          "path": "source-archives/c23a8f827e8db0dc/part-0002",
+          "bytes": 24927453,
+          "sha256": "b1128283b7514e805020aee30e23256866aeb37cf6eb190767336eafab02dbdb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.local/
+
+# Node / frontend
+node_modules/
+src/ieragent/web/dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Exact source is preserved in the committed, lossless STEP.gz archive.
+/Robot/建模组DOC/码垛机器人工作站 .STEP
+
+# Exact large originals are preserved in source-archives/ manifest + parts.
+/Robot/IER手册/iER系列ERC3-S1AS2AS3A控制柜附加轴使用手册 iECM04106-ZH-05 .pdf
+/Robot/IER手册/iER系列ERC3-S1AS2AS3A控制柜使用手册 iECM04107-ZH-09.pdf
+/Robot/IER手册/iER系列操作手册 iEPM01V30401-01.pdf
+/Robot/iER60-2000-PL Model(STP)/iER60-2000-PL  Model(STP).STEP

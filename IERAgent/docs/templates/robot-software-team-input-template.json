@@ -1,0 +1,74 @@
+{
+  "$template": "机器人软件组交付模板（供机器人软件组填写）",
+  "$usage": "区分三类：① 来自手册（source=manual，需标注页码）；② 机器人软件组配置（source=configured）；③ IERAgent 生成（source=generated，无需人工填写）。null 表示待提供。",
+  "robot": {
+    "model": null,
+    "manufacturer": null,
+    "robot_type": null,
+    "controller": { "name": null, "software_version": null },
+    "axis_count": null,
+    "payload_kg": null,
+    "reach_mm": null,
+    "repeatability_mm": null,
+    "robot_mass_kg": null,
+    "installation": null,
+    "axes": []
+  },
+  "kinematics": {
+    "convention": "standard_dh",
+    "links": [],
+    "flange": null,
+    "joint_zero_definition": null
+  },
+  "tool_config": {
+    "tool_ref": null,
+    "tool_kind": null,
+    "tool_mass_kg": null,
+    "tool_cog": null,
+    "tool_model_file": null
+  },
+  "tcp_config": {
+    "tcp_id": null,
+    "parent": "robot_flange",
+    "position": [null, null, null],
+    "rotation": null,
+    "trusted": false
+  },
+  "coordinate_systems": {
+    "world": null,
+    "robot_base": null,
+    "robot_flange": null,
+    "tool_frame": null,
+    "workpiece_frame": null
+  },
+  "io_mapping": {
+    "digital_outputs": [],
+    "digital_inputs": []
+  },
+  "instruction_config": {
+    "instruction_set_version": null,
+    "instruction_definitions": [],
+    "program_structure": null,
+    "program_header_syntax": null,
+    "comment_syntax": null,
+    "variable_scopes": []
+  },
+  "motion_config": {
+    "speed_defaults": null,
+    "zone_defaults": null,
+    "acceleration_defaults": null
+  },
+  "conveyor": {
+    "enabled": false,
+    "parameters": null
+  },
+  "external_axis": {
+    "enabled": false,
+    "parameters": null
+  },
+  "communication": {
+    "enabled": false,
+    "parameters": null
+  },
+  "program_templates": []
+}

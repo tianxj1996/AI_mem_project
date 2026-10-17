@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "id": "safety_zone_01",
+  "name": "机器人安全围栏区",
+  "type": "safety_zone",
+  "parent": "world",
+  "position": [4500, 2250, 1500],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [5000, 3500, 3000],
+  "model": "box",
+  "source": "mock",
+  "properties": {
+    "forbidden_entry": true,
+    "note": "示意安全区（非真实安全评估）。position=包围盒中心。"
+  }
+}

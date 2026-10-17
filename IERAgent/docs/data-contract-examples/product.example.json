@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0",
+  "id": "product_box_01",
+  "name": "纸箱",
+  "type": "product",
+  "parent": "world",
+  "position": [3000, 4600, 900],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [400, 300, 200],
+  "model": "box.glb",
+  "source": "mock",
+  "properties": {
+    "mass_kg": 10.0,
+    "grasp_surface": "top",
+    "note": "position=箱体中心；400x300x200mm，质量 10kg。"
+  }
+}

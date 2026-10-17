@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simulation-result.schema.json",
+  "title": "IERAgent Simulation Result",
+  "type": "object",
+  "required": [
+    "schema_version", "simulation_id", "program_ref", "program_version",
+    "scene_ref", "success", "collision", "reachable", "errors"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "simulation_id": { "type": "string" },
+    "program_ref": { "type": "string" },
+    "program_version": { "type": "integer" },
+    "scene_ref": { "type": "string" },
+    "success": { "type": "boolean" },
+    "cycle_time_s": { "type": ["number", "null"] },
+    "collision": { "type": "boolean" },
+    "reachable": { "type": "boolean" },
+    "pick_success": { "type": "boolean" },
+    "place_success": { "type": "boolean" },
+    "joint_limit_violation": { "type": "boolean" },
+    "safety_violation": { "type": "boolean" },
+    "path_length_mm": { "type": ["number", "null"] },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": [
+              "COLLISION", "UNREACHABLE", "JOINT_LIMIT", "SINGULARITY",
+              "PICK_FAILED", "PLACE_FAILED", "SAFETY_VIOLATION",
+              "CYCLE_TIME_EXCEED", "PROGRAM_ERROR"
+            ]
+          },
+          "object_a": { "type": "string" },
+          "object_b": { "type": "string" },
+          "time_s": { "type": "number" },
+          "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+          "target": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": true
+}

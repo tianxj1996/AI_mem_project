@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "program.schema.json",
+  "title": "IERAgent Program Specification (IR)",
+  "type": "object",
+  "required": ["schema_version", "program_name", "version", "robot_ref", "modules", "targets"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "program_name": { "type": "string" },
+    "version": { "type": "integer" },
+    "robot_ref": { "type": "string" },
+    "tool_ref": { "type": "string" },
+    "frame_ref": { "type": "string" },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "instructions"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "enum": ["main", "subprogram"] },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["op"],
+              "properties": {
+                "op": {
+                  "enum": [
+                    "move_j", "move_l", "set_do", "wait_di", "wait_time",
+                    "call", "loop_start", "loop_end", "comment", "set_speed", "set_accel"
+                  ]
+                },
+                "target": { "type": "string" },
+                "speed_pct": { "type": "number" },
+                "speed_mm_s": { "type": "number" },
+                "zone_mm": { "type": "number" },
+                "signal": { "type": "string" },
+                "value": { "type": ["boolean", "number", "string"] },
+                "timeout_s": { "type": "number" },
+                "seconds": { "type": "number" },
+                "module": { "type": "string" },
+                "count": { "type": "integer" },
+                "text": { "type": "string" },
+                "accel_pct": { "type": "number" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["joint", "cartesian"] },
+          "frame": { "type": "string" },
+          "joint_deg": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+          "rotation_euler_zyx_deg": { "$ref": "common.schema.json#/$defs/Vector3" },
+          "config": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "io_map": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1.0",
+  "station_id": "er60_palletizing",
+  "note": "冲突登记。规则：以已确认工程数据（设备坐标参数表/官方手册）为准，新增 STEP 仅作几何参考，不覆盖工程数据。",
+  "conflicts": [
+    {
+      "device_id": "robot_er60",
+      "parameter": "world_origin",
+      "authoritative_value": [4400, 3300, 0],
+      "conflicting_value": [0, 0, 0],
+      "authoritative_source": "设备坐标参数表",
+      "conflicting_source": "坐标与安装基准说明.md / 总装STEP",
+      "status": "CONFLICT",
+      "final_value": [4400, 3300, 0],
+      "reason": "以已确认工程数据为准"
+    },
+    {
+      "device_id": "conveyor_infeed",
+      "parameter": "world_position",
+      "authoritative_value": [4400, 1300, 325],
+      "conflicting_value": [1800, -1000, 0],
+      "authoritative_source": "设备坐标参数表",
+      "conflicting_source": "坐标与安装基准说明.md",
+      "status": "CONFLICT",
+      "final_value": [4400, 1300, 325],
+      "reason": "坐标系不同（机器人基准原点 vs 全局坐标）"
+    },
+    {
+      "device_id": "conveyor_infeed",
+      "parameter": "dimensions",
+      "authoritative_value": [600, 2600, 650],
+      "conflicting_value": [2800, 800, 850],
+      "authoritative_source": "设备坐标参数表",
+      "conflicting_source": "02_输送线A STEP",
+      "status": "REFERENCE_MODEL_DIMENSION_MISMATCH",
+      "final_value": [600, 2600, 650],
+      "reason": "示意模型尺寸与工程尺寸不一致"
+    },
+    {
+      "device_id": "safety_fence",
+      "parameter": "dimensions",
+      "authoritative_value": [2700, 3700, 2000],
+      "conflicting_value": [7400, 5400, 1800],
+      "authoritative_source": "设备坐标参数表",
+      "conflicting_source": "04_安全围栏 STEP",
+      "status": "REFERENCE_MODEL_DIMENSION_MISMATCH",
+      "final_value": [2700, 3700, 2000],
+      "reason": "示意围栏包围范围与工程围栏尺寸不一致"
+    },
+    {
+      "device_id": "robot_cabinet",
+      "parameter": "dimensions",
+      "authoritative_value": [700, 600, 1800],
+      "conflicting_value": [800, 600, 2000],
+      "authoritative_source": "设备坐标参数表",
+      "conflicting_source": "05_控制柜 STEP",
+      "status": "REFERENCE_MODEL_DIMENSION_MISMATCH",
+      "final_value": [700, 600, 1800],
+      "reason": "示意控制柜与工程尺寸不一致"
+    },
+    {
+      "device_id": "robot_cabinet",
+      "parameter": "dimensions",
+      "authoritative_value": [700, 600, 1800],
+      "conflicting_value": "CAD包围盒≈1580×1070×1130",
+      "authoritative_source": "设备坐标参数表",
+      "conflicting_source": "049356A ERC3-S2A STEP（官方CAD）",
+      "status": "CONFLICT",
+      "final_value": [700, 600, 1800],
+      "reason": "官方CAD包围盒与表尺寸冲突，待人工确认（可能含附件/线缆）"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "file": "robot/设备坐标参数表.xlsx",
+    "type": "engineering_document"
+  },
+  {
+    "file": "robot/码垛机器人工作站平面布置图.pdf",
+    "type": "engineering_drawing",
+    "note": "无文本层，尺寸以坐标参数表为准"
+  }
+]

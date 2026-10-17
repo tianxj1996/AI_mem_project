@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "id": "conveyor_a",
+  "name": "进料传送带 A",
+  "type": "conveyor",
+  "parent": "world",
+  "position": [3000, 4600, 400],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [6000, 1200, 800],
+  "model": "box",
+  "source": "mock",
+  "properties": {
+    "belt_surface_z_mm": 800,
+    "direction": "+X",
+    "speed_mm_s": 300,
+    "note": "MOCK：进料传送带。position=包围盒中心 [3000,4600,400]，中心线 Y=4600，顶面 Z=800（400+400），沿 +X 输送。"
+  }
+}

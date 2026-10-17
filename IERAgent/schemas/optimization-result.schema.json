@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "optimization-result.schema.json",
+  "title": "IERAgent Optimization Result",
+  "type": "object",
+  "required": ["schema_version", "optimization_id", "program_ref", "max_iterations", "iterations"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "optimization_id": { "type": "string" },
+    "program_ref": { "type": "string" },
+    "max_iterations": { "type": "integer" },
+    "iterations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["iteration", "program_version", "parameter_change", "simulation_result"],
+        "properties": {
+          "iteration": { "type": "integer" },
+          "program_version": { "type": "integer" },
+          "parameter_change": {
+            "type": "object",
+            "required": ["changed", "from", "to", "reason"],
+            "properties": {
+              "changed": { "type": "array", "items": { "type": "string" } },
+              "from": { "type": "object" },
+              "to": { "type": "object" },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "simulation_result": { "type": "object", "additionalProperties": true },
+          "errors": { "type": "array", "items": { "type": "object" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "final_result": {
+      "type": "object",
+      "properties": {
+        "success": { "type": "boolean" },
+        "converged": { "type": "boolean" },
+        "final_iteration": { "type": "integer" },
+        "best_program_version": { "type": "integer" },
+        "best_cycle_time_s": { "type": "number" },
+        "constraint_check": { "type": "object", "additionalProperties": true },
+        "optimization_strategy_used": { "type": "array", "items": { "type": "string" } },
+        "summary": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

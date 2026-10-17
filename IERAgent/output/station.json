@@ -1,0 +1,657 @@
+{
+  "schema_version": "0.1.0",
+  "station_id": "er60_palletizing",
+  "name": "ER60-2000-PL 码垛机器人工作站",
+  "unit": "mm",
+  "coordinate_system": "WORLD",
+  "convention": "right_handed_z_up",
+  "source": "engineering_documents",
+  "sources": [
+    {
+      "file": "robot/设备坐标参数表.xlsx",
+      "type": "engineering_document"
+    },
+    {
+      "file": "robot/码垛机器人工作站平面布置图.pdf",
+      "type": "engineering_drawing",
+      "note": "无文本层，尺寸以坐标参数表为准"
+    }
+  ],
+  "layout_transform": {
+    "source": "ENGINEERING_DRAWING",
+    "target": "WORLD",
+    "translation_mm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation_deg": {
+      "rx": 0,
+      "ry": 0,
+      "rz": 0
+    },
+    "scale": 1.0
+  },
+  "devices": [
+    {
+      "id": "robot_er60",
+      "name": "码垛机器人",
+      "seq": 1,
+      "type": "robot",
+      "spec": "ESTUN iER60-2000-PL 四轴",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_CAD",
+      "position": [
+        4400.0,
+        3300.0,
+        0.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        700.0,
+        700.0,
+        2500.0
+      ],
+      "shape": "glb",
+      "elevation": "±0.000",
+      "note": "4轴/60kg/臂展2000mm"
+    },
+    {
+      "id": "robot_foundation",
+      "name": "机器人设备基础",
+      "seq": 2,
+      "type": "obstacle",
+      "spec": "C30混凝土+预埋地脚螺栓",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4400.0,
+        3300.0,
+        -150.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        1000.0,
+        1000.0,
+        300.0
+      ],
+      "shape": "box",
+      "elevation": "-0.3",
+      "note": "承载≥2000kg"
+    },
+    {
+      "id": "conveyor_infeed",
+      "name": "来料输送线",
+      "seq": 3,
+      "type": "conveyor",
+      "spec": "皮带输送机 B=600",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4400.0,
+        1300.0,
+        325.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        600.0,
+        2600.0,
+        650.0
+      ],
+      "shape": "box",
+      "elevation": "顶面+650",
+      "note": "变频调速含挡停"
+    },
+    {
+      "id": "pick_station",
+      "name": "取料定位工位",
+      "seq": 4,
+      "type": "obstacle",
+      "spec": "挡料停止器+感应开关",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4400.0,
+        2200.0,
+        600.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        540.0,
+        300.0,
+        100.0
+      ],
+      "shape": "box",
+      "elevation": "顶面+650",
+      "note": "3D视觉取料位"
+    },
+    {
+      "id": "camera_3d",
+      "name": "3D视觉相机",
+      "seq": 5,
+      "type": "obstacle",
+      "spec": "3D结构光相机+支架",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4400.0,
+        2200.0,
+        2800.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        120.0,
+        80.0,
+        60.0
+      ],
+      "shape": "box",
+      "elevation": "2800",
+      "note": "俯视识别/引导"
+    },
+    {
+      "id": "conveyor_pallet",
+      "name": "托盘输送线",
+      "seq": 6,
+      "type": "conveyor",
+      "spec": "链式托盘输送机 B=1400",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4950.0,
+        4600.0,
+        300.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        5900.0,
+        1400.0,
+        600.0
+      ],
+      "shape": "box",
+      "elevation": "顶面+600",
+      "note": "含阻挡器/移载"
+    },
+    {
+      "id": "pallet_01",
+      "name": "码垛工位托盘",
+      "seq": 7,
+      "type": "pallet",
+      "spec": "木托盘 1200x1000",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4400.0,
+        4600.0,
+        525.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        1200.0,
+        1000.0,
+        150.0
+      ],
+      "shape": "box",
+      "elevation": "顶面+600",
+      "note": "码垛中心位"
+    },
+    {
+      "id": "pallet_magazine",
+      "name": "空托盘库",
+      "seq": 8,
+      "type": "obstacle",
+      "spec": "叠盘式自动供托机",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        2500.0,
+        4600.0,
+        1200.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        1500.0,
+        1450.0,
+        2400.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "容量10托"
+    },
+    {
+      "id": "full_pallet_output",
+      "name": "满垛输出位",
+      "seq": 9,
+      "type": "obstacle",
+      "spec": "满垛暂存(无动力段)",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        6300.0,
+        4600.0,
+        575.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        1200.0,
+        1000.0,
+        50.0
+      ],
+      "shape": "box",
+      "elevation": "顶面+600",
+      "note": "等待缠膜"
+    },
+    {
+      "id": "pallet_wrapper",
+      "name": "自动缠膜机",
+      "seq": 10,
+      "type": "obstacle",
+      "spec": "转盘式 TP-2000",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        7350.0,
+        4600.0,
+        1300.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        1100.0,
+        1400.0,
+        2600.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "含预拉伸膜架"
+    },
+    {
+      "id": "forklift_area",
+      "name": "叉车取货区",
+      "seq": 11,
+      "type": "obstacle",
+      "spec": "地面标识+防撞护栏",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        8700.0,
+        4600.0,
+        5.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        1600.0,
+        1400.0,
+        10.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "成品垛外运"
+    },
+    {
+      "id": "safety_fence",
+      "name": "安全围栏",
+      "seq": 12,
+      "type": "safety_zone",
+      "spec": "网片式 高2000",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4750.0,
+        3850.0,
+        1000.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        2700.0,
+        3700.0,
+        2000.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "GB11291/ISO10218"
+    },
+    {
+      "id": "safety_door",
+      "name": "安全门(带门锁)",
+      "seq": 13,
+      "type": "safety_zone",
+      "spec": "安全门锁+插片",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        3400.0,
+        2850.0,
+        1000.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        900.0,
+        120.0,
+        2000.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "西侧检修进入"
+    },
+    {
+      "id": "light_curtain_a",
+      "name": "安全光栅A(来料口)",
+      "seq": 14,
+      "type": "safety_zone",
+      "spec": "安全光幕 1800mm",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        4400.0,
+        2000.0,
+        1100.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        600.0,
+        80.0,
+        1800.0
+      ],
+      "shape": "box",
+      "elevation": "+200~+2000",
+      "note": "南侧开口"
+    },
+    {
+      "id": "light_curtain_b",
+      "name": "安全光栅B(满垛口)",
+      "seq": 15,
+      "type": "safety_zone",
+      "spec": "安全光幕 1400mm",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        6100.0,
+        4600.0,
+        1100.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        80.0,
+        1400.0,
+        1800.0
+      ],
+      "shape": "box",
+      "elevation": "+200~+2000",
+      "note": "东侧开口"
+    },
+    {
+      "id": "robot_cabinet",
+      "name": "机器人控制柜",
+      "seq": 16,
+      "type": "obstacle",
+      "spec": "ESTUN ERC 控制柜",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        2600.0,
+        2200.0,
+        900.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        700.0,
+        600.0,
+        1800.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "含示教器 IP54"
+    },
+    {
+      "id": "plc_cabinet",
+      "name": "主控柜/安全PLC",
+      "seq": 17,
+      "type": "obstacle",
+      "spec": "PLC+安全继电器",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        1500.0,
+        2200.0,
+        1000.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        800.0,
+        600.0,
+        2000.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "预留WMS/WCS接口"
+    },
+    {
+      "id": "hmi_station",
+      "name": "操作台 HMI",
+      "seq": 18,
+      "type": "obstacle",
+      "spec": "触摸屏操作台",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        3100.0,
+        1400.0,
+        600.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        800.0,
+        600.0,
+        1200.0
+      ],
+      "shape": "box",
+      "elevation": "±0.000",
+      "note": "垛型配方/急停"
+    },
+    {
+      "id": "beacon",
+      "name": "三色警示灯",
+      "seq": 19,
+      "type": "obstacle",
+      "spec": "塔式三色灯 φ120",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        3400.0,
+        5700.0,
+        2400.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        120.0,
+        120.0,
+        300.0
+      ],
+      "shape": "cylinder",
+      "elevation": "2400",
+      "note": "围栏顶部"
+    },
+    {
+      "id": "e_stop",
+      "name": "急停按钮盒",
+      "seq": 20,
+      "type": "obstacle",
+      "spec": "急停 φ40 自锁",
+      "source": "设备坐标参数表",
+      "data_source": "modeling_team",
+      "data_class": "REAL_LAYOUT",
+      "position": [
+        6100.0,
+        2000.0,
+        1200.0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "orientation": "UNRESOLVED",
+      "dimensions": [
+        40.0,
+        40.0,
+        80.0
+      ],
+      "shape": "cylinder",
+      "elevation": "1200",
+      "note": "围栏四周共4处"
+    }
+  ]
+}

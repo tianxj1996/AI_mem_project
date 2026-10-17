@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.command text eol=lf
+*.glb binary
+*.gz binary
+*.pdf binary
+*.STEP binary
+*.STL binary
+*.SLDASM binary
+*.SLDPRT binary
+IERAgent/source-archives/** binary

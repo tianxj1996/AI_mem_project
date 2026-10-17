@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1.0",
+  "id": "task_palletize_01",
+  "name": "传送带 → 托盘 码垛任务",
+  "source": "mock",
+  "product_ref": "product_box_01",
+  "gripper_ref": "gripper_01",
+  "pallet_ref": "pallet_01",
+  "pick": {
+    "station": "conveyor_a",
+    "position": [3000, 4600, 1000],
+    "rotation": { "rotation_euler_zyx_deg": [180, 0, 0] },
+    "approach_direction": "top",
+    "approach_dist_mm": 100,
+    "depart_dist_mm": 100
+  },
+  "place": {
+    "station": "pallet_01",
+    "approach_direction": "top",
+    "approach_dist_mm": 100,
+    "depart_dist_mm": 100
+  },
+  "pattern": {
+    "type": "grid",
+    "rows": 3,
+    "columns": 3,
+    "layers": 5,
+    "row_pitch_mm": 300,
+    "column_pitch_mm": 400,
+    "layer_height_mm": 200,
+    "first_box_offset_mm": [200, 150, 100],
+    "layer_offset_mm": [0, 0, 0],
+    "total_boxes": 45
+  },
+  "motion": {
+    "joint_speed_pct": 50,
+    "linear_speed_mm_s": 800,
+    "acceleration_pct": 50,
+    "zone_mm": 20,
+    "pick_linear_speed_mm_s": 200,
+    "place_linear_speed_mm_s": 200
+  },
+  "io": {
+    "grasp": { "action": "set_do", "signal": "DO_GRIPPER_CLOSE", "value": true },
+    "release": { "action": "set_do", "signal": "DO_GRIPPER_OPEN", "value": true },
+    "grasp_confirm": { "action": "wait_di", "signal": "DI_GRIPPER_CLOSED", "value": true }
+  },
+  "constraints": {
+    "target_cycle_time_s": 10.0,
+    "max_cycle_time_s": 15.0,
+    "collision": false,
+    "reachability": true,
+    "pick_success": true,
+    "place_success": true,
+    "joint_limit_violation": false,
+    "safety_violation": false
+  }
+}

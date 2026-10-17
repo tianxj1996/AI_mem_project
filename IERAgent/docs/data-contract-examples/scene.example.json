@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1.0",
+  "name": "minimal_mock_scene",
+  "description": "最小场景数据示例（含厂房、机器人、传送带、托盘、工件；夹具/安全区见各自示例文件）",
+  "source": "mock",
+  "units": { "length": "mm", "angle": "deg", "mass": "kg", "time": "s" },
+  "world_frame": {
+    "id": "world",
+    "position": [0, 0, 0],
+    "rotation_euler_zyx_deg": [0, 0, 0],
+    "convention": "right_handed_z_up"
+  },
+  "objects": [
+    {
+      "id": "warehouse_01",
+      "type": "warehouse",
+      "name": "厂房",
+      "parent": "world",
+      "position": [6000, 4500, 3250],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "dimensions": [12000, 9000, 6500],
+      "model": "warehouse.glb",
+      "source": "mock"
+    },
+    {
+      "id": "robot_01",
+      "type": "robot",
+      "name": "码垛机器人",
+      "parent": "world",
+      "position": [3500, 2000, 0],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "model": "robot",
+      "source": "mock",
+      "properties": {
+        "payload_kg": 180.0,
+        "reach_mm": 3200.0,
+        "axes": [],
+        "tcp": { "id": "tcp_01", "parent": "robot_flange", "position": [0, 0, 250] }
+      }
+    },
+    {
+      "id": "conveyor_a",
+      "type": "conveyor",
+      "name": "进料传送带",
+      "parent": "world",
+      "position": [3000, 4600, 400],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "dimensions": [6000, 1200, 800],
+      "model": "conveyor.glb",
+      "source": "mock"
+    },
+    {
+      "id": "pallet_01",
+      "type": "pallet",
+      "name": "托盘",
+      "parent": "world",
+      "position": [5100, 1500, 75],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "dimensions": [1200, 1000, 150],
+      "model": "pallet.glb",
+      "source": "mock"
+    },
+    {
+      "id": "product_box_01",
+      "type": "product",
+      "name": "纸箱",
+      "parent": "world",
+      "position": [3000, 4600, 900],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "dimensions": [400, 300, 200],
+      "model": "box.glb",
+      "source": "mock",
+      "properties": { "mass_kg": 10.0 }
+    }
+  ],
+  "frames": [
+    {
+      "id": "robot_base",
+      "type": "reference_frame",
+      "parent": "world",
+      "position": [3500, 2000, 0],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "properties": { "note": "机器人安装底座中心" }
+    },
+    {
+      "id": "pallet_frame",
+      "type": "reference_frame",
+      "parent": "world",
+      "position": [4500, 1000, 150],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "properties": { "note": "托盘货位原点（左下角上表面）" }
+    }
+  ],
+  "constraints": {
+    "safety_zones": ["safety_zone_01"],
+    "work_envelope": { "center": [3500, 2000, 0], "radius_mm": 3200.0 }
+  }
+}

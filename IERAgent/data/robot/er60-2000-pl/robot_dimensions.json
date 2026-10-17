@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "robot_ref": "robot_er60",
+  "model": "ER60-2000-PL",
+  "manufacturer": "Estun",
+  "source": "manual",
+  "units": "mm",
+  "axis_count": 4,
+  "joint_limits_deg": { "J1": [-180, 180], "J2": [-35, 90], "J3": [-10, 110], "J4": [-360, 360] },
+  "max_velocity_deg_s": { "J1": 170, "J2": 148, "J3": 185, "J4": 285 },
+  "payload_kg": 60,
+  "reach_mm": 2010,
+  "total_height_mm": 1730,
+  "base_height_mm": 550,
+  "repeatability_mm": 0.03,
+  "mass_kg": 500,
+  "flange_interface": {
+    "outer_dia_mm": 130,
+    "center_bore_dia_mm": 35,
+    "screw_pcd_mm": 115,
+    "screws": "6-M8 EQS",
+    "pin_dia_mm": 8,
+    "thickness_mm": 24.5
+  },
+  "cad_model": {
+    "file": "assets/robot/er60-2000-pl/robot.glb",
+    "source_file": "robot/iER60-2000-PL Model(STP)/iER60-2000-PL  Model(STP).STEP",
+    "source_units": "m",
+    "scale_to_mm": 1000.0,
+    "bbox_m": { "min": [-2.01, -2.01, -0.372], "max": [2.01, 2.01, 1.367] },
+    "bbox_mm": { "min": [-2010, -2010, -372], "max": [2010, 2010, 1367] },
+    "note": "STEP 原点≈J1轴/底座中心，Z 最低点约 -372mm（待图1.25底座安装图确认贴地偏移）"
+  },
+  "unresolved": ["dh_link_lengths", "tcp", "controller_model", "io_addresses", "base_mounting_fig1_25"]
+}

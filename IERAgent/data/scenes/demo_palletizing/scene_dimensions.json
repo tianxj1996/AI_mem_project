@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "scene_id": "demo_palletizing",
+  "name": "ER60-2000-PL 码垛演示场景",
+  "source": "mock",
+  "units": "mm",
+  "note": "夹爪/传送带/工件/托盘为通用 MOCK 尺寸，仅用于场景布局与空间关系验证；真实尺寸待提供。",
+  "conveyor_a": { "length": 3000, "width": 600, "height": 800 },
+  "conveyor_b": { "length": 3000, "width": 600, "height": 800 },
+  "workpiece": { "length": 400, "width": 300, "height": 250 },
+  "pallet": { "length": 1200, "width": 1000, "height": 150 },
+  "gripper": {
+    "body": { "length": 300, "width": 180, "height": 100 },
+    "finger": { "length": 180, "width": 30, "height": 80 },
+    "opening": 350
+  },
+  "layout": {
+    "robot_base": [0, 0, 0],
+    "conveyor_a_position": [0, 1400, 400],
+    "workpiece_position": [0, 1400, 925],
+    "pallet_position": [0, -1100, 75],
+    "conveyor_b_position": [0, -2200, 400],
+    "safety_zone_position": [0, 0, 0],
+    "safety_zone_dimensions": [4200, 4000, 2600]
+  }
+}

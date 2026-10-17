@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "results": [
+    {
+      "device_id": "robot_er60",
+      "geometry_status": "REAL_CAD",
+      "engineering_dim_mm": [
+        700.0,
+        700.0,
+        2500.0
+      ],
+      "cad_bbox_mm": [
+        4020.0,
+        4020.0,
+        1739.7
+      ],
+      "max_dim_error_pct": 60.8,
+      "status": "CONFLICT"
+    },
+    {
+      "device_id": "conveyor_infeed",
+      "geometry_status": "REFERENCE_CAD",
+      "engineering_dim_mm": [
+        600.0,
+        2600.0,
+        650.0
+      ],
+      "cad_bbox_mm": [
+        2800.0,
+        800.0,
+        850.0
+      ],
+      "max_dim_error_pct": 7.7,
+      "status": "WARNING"
+    },
+    {
+      "device_id": "pallet_01",
+      "geometry_status": "REFERENCE_CAD",
+      "engineering_dim_mm": [
+        1200.0,
+        1000.0,
+        150.0
+      ],
+      "cad_bbox_mm": [
+        1200.0,
+        940.0,
+        150.0
+      ],
+      "max_dim_error_pct": 0.0,
+      "status": "PASS"
+    },
+    {
+      "device_id": "safety_fence",
+      "geometry_status": "REFERENCE_CAD",
+      "engineering_dim_mm": [
+        2700.0,
+        3700.0,
+        2000.0
+      ],
+      "cad_bbox_mm": [
+        8320.0,
+        5440.0,
+        1800.0
+      ],
+      "max_dim_error_pct": 124.9,
+      "status": "REFERENCE_MODEL_DIMENSION_MISMATCH"
+    },
+    {
+      "device_id": "robot_cabinet",
+      "geometry_status": "REAL_CAD",
+      "engineering_dim_mm": [
+        700.0,
+        600.0,
+        1800.0
+      ],
+      "cad_bbox_mm": [
+        1581.1,
+        1072.7,
+        1133.2
+      ],
+      "max_dim_error_pct": 12.2,
+      "status": "CONFLICT"
+    }
+  ]
+}

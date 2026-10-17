@@ -1,0 +1,70 @@
+{
+  "$template": "IERAgent 数据总模板（结构参考，非校验对象）",
+  "$usage": "本文件定义 IERAgent 涉及的全部数据分区与关键字段结构；各分区的正式字段以 schemas/ 为准（见 docs/IERAgent-data-interface.md §8）。null 表示该值待提供；不要在本模板填真实数据。",
+  "project": {
+    "project_id": null,
+    "name": null,
+    "robot_ref": null,
+    "scene_ref": null,
+    "models": []
+  },
+  "robot": {
+    "robot_ref": null,
+    "model": null,
+    "manufacturer": null,
+    "controller": { "name": null, "software_version": null },
+    "axis_count": null,
+    "payload_kg": null,
+    "reach_mm": null,
+    "repeatability_mm": null,
+    "joints": [],
+    "kinematics": { "representation": null, "params": null },
+    "tcp": { "id": null, "parent": null, "position": [null, null, null], "rotation": null, "tool_mass_kg": null, "tool_cog": null, "trusted": false },
+    "tool": { "ref": null, "kind": null },
+    "io": { "digital_outputs": [], "digital_inputs": [] },
+    "supported_features": [],
+    "completeness": "partial",
+    "missing_params": [],
+    "source": "mock"
+  },
+  "scene": {
+    "world_frame": { "id": "world", "convention": "right_handed_z_up" },
+    "objects": [],
+    "frames": []
+  },
+  "devices": [],
+  "tools": [],
+  "workpieces": [],
+  "frames": [],
+  "process": {
+    "steps": []
+  },
+  "robot_task": {
+    "schema_version": null,
+    "id": null,
+    "name": null,
+    "source": null,
+    "project_ref": null,
+    "robot_ref": null,
+    "scene_ref": null,
+    "tool_ref": null,
+    "tcp_ref": null,
+    "frame_ref": null,
+    "steps": [],
+    "constraints": {}
+  },
+  "io": {
+    "io_map": {}
+  },
+  "simulation": {
+    "program_ref": null,
+    "scene_ref": null,
+    "expected_feedback": []
+  },
+  "ier_agent": {
+    "program": null,
+    "validation": null,
+    "human_confirmation": [],
+    "unresolved": []
+  }
+}

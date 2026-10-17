@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "process-task.schema.json",
+  "title": "IERAgent Process Task（工艺 Agent 输出）",
+  "description": "工艺 Agent 向 IERAgent 交付的机器人工艺任务。描述『做什么』（步骤、点位、姿态、约束），不包含 iER 程序语法。单位与坐标系沿用 common.schema.json：长度 mm、角度 deg、右手系 Z 向上。",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "source", "project_ref", "robot_ref", "steps"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/Source" },
+    "project_ref": { "type": "string" },
+    "robot_ref": { "type": "string" },
+    "scene_ref": { "type": "string" },
+    "tool_ref": { "type": "string" },
+    "tcp_ref": { "type": "string" },
+    "frame_ref": { "type": "string" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/ProcessStep" }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "target_cycle_time_s": { "type": "number" },
+        "max_cycle_time_s": { "type": "number" },
+        "reachability": { "type": "boolean" },
+        "safety": { "type": "boolean" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "ProcessStep": {
+      "type": "object",
+      "required": ["step_id", "name", "type"],
+      "properties": {
+        "step_id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "enum": ["pick", "place", "move", "io", "wait", "home"] },
+        "depends_on": { "type": "array", "items": { "type": "string" } },
+        "station_ref": { "type": "string" },
+        "object_ref": { "type": "string" },
+        "tool_ref": { "type": "string" },
+        "tcp_ref": { "type": "string" },
+        "frame_ref": { "type": "string" },
+        "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+        "approach_direction": { "enum": ["top", "side"] },
+        "approach_dist_mm": { "type": "number" },
+        "depart_dist_mm": { "type": "number" },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "move_type": { "enum": ["joint", "linear"] },
+            "joint_speed_pct": { "type": "number" },
+            "linear_speed_mm_s": { "type": "number" },
+            "accel_pct": { "type": "number" },
+            "zone_mm": { "type": "number" }
+          },
+          "additionalProperties": true
+        },
+        "io_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["action", "signal"],
+            "properties": {
+              "action": { "enum": ["set_do", "wait_di", "pulse_do"] },
+              "signal": { "type": "string" },
+              "value": { "type": "boolean" },
+              "timeout_s": { "type": "number" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

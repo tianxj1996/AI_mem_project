@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0",
+  "id": "warehouse_01",
+  "name": "物流厂房示例",
+  "type": "warehouse",
+  "parent": "world",
+  "position": [6000, 4500, 3250],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [12000, 9000, 6500],
+  "model": "warehouse.glb",
+  "source": "mock",
+  "properties": {
+    "floor_z_mm": 0,
+    "ceiling_z_mm": 6500,
+    "note": "position=包围盒中心；厂房占地 X[0,12000]·Y[0,9000]·Z[0,6500]，地面一角即世界原点。"
+  }
+}

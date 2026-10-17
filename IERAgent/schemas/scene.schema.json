@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene.schema.json",
+  "title": "IERAgent Unified Scene Specification",
+  "type": "object",
+  "required": ["schema_version", "name", "source", "world_frame", "objects"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/Source" },
+    "units": {
+      "type": "object",
+      "properties": {
+        "length": { "const": "mm" },
+        "angle": { "const": "deg" },
+        "mass": { "const": "kg" },
+        "time": { "const": "s" }
+      },
+      "additionalProperties": true
+    },
+    "world_frame": {
+      "type": "object",
+      "required": ["id", "convention"],
+      "properties": {
+        "id": { "const": "world" },
+        "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "rotation_euler_zyx_deg": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "convention": { "const": "right_handed_z_up" }
+      },
+      "additionalProperties": true
+    },
+    "objects": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/SceneObjectBase" }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "parent", "position", "rotation"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "const": "reference_frame" },
+          "parent": { "type": "string" },
+          "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+          "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+          "properties": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

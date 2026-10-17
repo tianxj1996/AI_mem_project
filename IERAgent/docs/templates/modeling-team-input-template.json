@@ -1,0 +1,76 @@
+{
+  "$template": "建模组交付模板（直接交给建模组填写）",
+  "$usage": "建模组需提供三维模型文件 + 本 JSON。STEP/STL 只提供几何；安装位姿、朝向、坐标系、语义名称、部件→关节映射必须在此 JSON 中补充。单位统一 mm / deg，世界坐标右手系 Z 向上。",
+  "$convention": {
+    "length_unit": "mm",
+    "angle_unit": "deg",
+    "world_frame": "right_handed_z_up",
+    "box_position_semantics": "盒状对象 position=包围盒中心；点位对象 position=该点坐标",
+    "rotation": "rotation_euler_zyx_deg=[rx,ry,rz] 内旋 ZYX，或 rotation_quaternion=[x,y,z,w]"
+  },
+  "scene": {
+    "name": null,
+    "scene_origin": null,
+    "description": null
+  },
+  "robots": [
+    {
+      "robot_id": null,
+      "robot_model": null,
+      "model_file": null,
+      "install_pose": { "position": [null, null, null], "rotation": { "rotation_euler_zyx_deg": [null, null, null] } },
+      "orientation_note": null,
+      "mount_type": null,
+      "base_frame": null,
+      "part_to_joint_map": []
+    }
+  ],
+  "devices": [
+    {
+      "device_id": null,
+      "device_type": null,
+      "device_model_file": null,
+      "device_pose": { "position": [null, null, null], "rotation": { "rotation_euler_zyx_deg": [null, null, null] } },
+      "device_size": [null, null, null],
+      "device_frame": null,
+      "orientation_note": null
+    }
+  ],
+  "workpieces": [
+    {
+      "workpiece_id": null,
+      "workpiece_model_file": null,
+      "workpiece_size": [null, null, null],
+      "workpiece_pose": { "position": [null, null, null], "rotation": { "rotation_euler_zyx_deg": [null, null, null] } },
+      "workpiece_frame": null
+    }
+  ],
+  "tools": [
+    {
+      "tool_id": null,
+      "tool_model_file": null,
+      "tool_type": null,
+      "tool_size": [null, null, null]
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": null,
+      "frame_parent": null,
+      "frame_position": [null, null, null],
+      "frame_rotation": { "rotation_euler_zyx_deg": [null, null, null] },
+      "frame_usage": null
+    }
+  ],
+  "poses": [],
+  "collision_models": [],
+  "model_metadata": {
+    "$note": "每个模型文件必须附带以下元数据，否则模型可能单位/原点错误导致装配错位",
+    "units": null,
+    "origin": null,
+    "local_axis": null,
+    "version": null,
+    "owner": null,
+    "format": null
+  }
+}

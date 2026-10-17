@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1.0",
+  "robot_ref": "robot_er60",
+  "model": "ER60-2000-PL",
+  "manufacturer": "Estun",
+  "convention": "standard_dh",
+  "axis_count": 4,
+  "links": [
+    { "index": 1, "name": "J1", "joint_type": "revolute", "a_mm": 0, "alpha_deg": -90, "d_mm": 520, "theta_offset_deg": 0, "limit_min_deg": -180.0, "limit_max_deg": 180.0, "note": "关节限位=官方值；d1 底座高度为 MOCK 占位" },
+    { "index": 2, "name": "J2", "joint_type": "revolute", "a_mm": 900, "alpha_deg": 0, "d_mm": 0, "theta_offset_deg": 0, "limit_min_deg": -35.0, "limit_max_deg": 90.0, "note": "关节限位=官方值；a2 大臂长度为 MOCK 占位" },
+    { "index": 3, "name": "J3", "joint_type": "revolute", "a_mm": 1100, "alpha_deg": 0, "d_mm": 0, "theta_offset_deg": 0, "limit_min_deg": -10.0, "limit_max_deg": 110.0, "note": "关节限位=官方值；a3 小臂长度为 MOCK 占位" },
+    { "index": 4, "name": "J4", "joint_type": "revolute", "a_mm": 0, "alpha_deg": -90, "d_mm": 300, "theta_offset_deg": 0, "limit_min_deg": -360.0, "limit_max_deg": 360.0, "note": "关节限位=官方值；d4 腕部偏移为 MOCK 占位" }
+  ],
+  "flange": {
+    "id": "robot_flange",
+    "parent": "J4",
+    "position": [0, 0, 0],
+    "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] }
+  },
+  "tcp": {
+    "id": "tcp_01",
+    "parent": "robot_flange",
+    "position": [0, 0, 0],
+    "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+    "status": "unresolved",
+    "trusted": false,
+    "note": "真实 TCP 待现场标定"
+  },
+  "source": "manual",
+  "status": "partial",
+  "note": "关节数量/限位/负载/臂展/速度为官方值（码垛系列本体使用说明书 表3.1）；DH 连杆长度(a/d)与 alpha 为 MOCK 占位，需从外形尺寸图/动作范围图或 STEP 模型提取后替换。"
+}

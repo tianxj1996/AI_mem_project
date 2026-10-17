@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "IERAgent Common Types",
+  "description": "Shared primitive types for all IERAgent schemas. Lengths in mm, angles in deg, right-handed Z-up world frame.",
+  "$defs": {
+    "Vector3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "[x, y, z] in mm"
+    },
+    "Quaternion": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x, y, z, w]"
+    },
+    "Rotation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "rotation_euler_zyx_deg": { "$ref": "#/$defs/Vector3" }
+          },
+          "required": ["rotation_euler_zyx_deg"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rotation_quaternion": { "$ref": "#/$defs/Quaternion" }
+          },
+          "required": ["rotation_quaternion"],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Euler ZYX (intrinsic) in degrees, or quaternion [x,y,z,w]."
+    },
+    "Source": {
+      "type": "string",
+      "enum": ["mock", "measured", "cad", "manual", "assumed", "confirmed"]
+    },
+    "SceneObjectType": {
+      "type": "string",
+      "enum": [
+        "warehouse", "robot", "conveyor", "pallet", "product", "gripper",
+        "safety_zone", "obstacle", "reference_frame", "external_axis", "io_point", "tcp"
+      ]
+    },
+    "Transform": {
+      "type": "object",
+      "properties": {
+        "position": { "$ref": "#/$defs/Vector3" },
+        "rotation": { "$ref": "#/$defs/Rotation" }
+      },
+      "required": ["position", "rotation"],
+      "additionalProperties": false
+    },
+    "SceneObjectBase": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "$ref": "#/$defs/SceneObjectType" },
+        "name": { "type": "string" },
+        "parent": { "type": "string" },
+        "position": { "$ref": "#/$defs/Vector3" },
+        "rotation": { "$ref": "#/$defs/Rotation" },
+        "scale": { "$ref": "#/$defs/Vector3" },
+        "dimensions": { "$ref": "#/$defs/Vector3" },
+        "model": { "type": "string" },
+        "coordinate_frame": { "type": "string" },
+        "properties": { "type": "object" },
+        "source": { "$ref": "#/$defs/Source" }
+      },
+      "required": ["id", "type", "parent", "position", "rotation", "source"],
+      "additionalProperties": true
+    }
+  }
+}

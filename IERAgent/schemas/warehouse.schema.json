@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "warehouse.schema.json",
+  "title": "IERAgent Warehouse Specification",
+  "type": "object",
+  "required": ["schema_version", "id", "type", "parent", "position", "rotation", "dimensions", "source"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "type": { "const": "warehouse" },
+    "parent": { "type": "string" },
+    "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+    "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+    "dimensions": { "$ref": "common.schema.json#/$defs/Vector3" },
+    "model": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/Source" },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "floor_z_mm": { "type": "number" },
+        "ceiling_z_mm": { "type": "number" },
+        "columns": { "type": "array", "items": { "type": "object" } },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

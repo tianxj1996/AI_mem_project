@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "name": "invalid_demo_scene",
+  "source": "unknown_source",
+  "world_frame": { "id": "world", "convention": "right_handed_z_up" },
+  "objects": [
+    {
+      "type": "conveyor",
+      "position": [0, 0, 0],
+      "dimensions": "6000x1200x800"
+    }
+  ]
+}

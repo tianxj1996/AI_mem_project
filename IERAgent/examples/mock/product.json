@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0",
+  "id": "product_box_01",
+  "name": "纸箱（货物）",
+  "type": "product",
+  "parent": "world",
+  "position": [3000, 4600, 900],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [400, 300, 200],
+  "model": "box",
+  "source": "mock",
+  "properties": {
+    "mass_kg": 10.0,
+    "grasp_surface": "top",
+    "note": "MOCK：400x300x200 mm 纸箱，质量 10kg。初始静止于传送带 A 上（箱体中心 Z=900mm，顶面 Z=1000mm）。"
+  }
+}

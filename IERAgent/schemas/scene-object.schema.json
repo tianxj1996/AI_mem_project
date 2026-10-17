@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene-object.schema.json",
+  "title": "IERAgent Generic Scene Object",
+  "description": "Used by conveyor / pallet / product / gripper / obstacle / safety_zone / reference_frame / external_axis / io_point input fragments.",
+  "type": "object",
+  "required": ["schema_version", "id", "type", "parent", "position", "rotation", "source"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "type": { "$ref": "common.schema.json#/$defs/SceneObjectType" },
+    "parent": { "type": "string" },
+    "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+    "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+    "scale": { "$ref": "common.schema.json#/$defs/Vector3" },
+    "dimensions": { "$ref": "common.schema.json#/$defs/Vector3" },
+    "model": { "type": "string" },
+    "coordinate_frame": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/Source" },
+    "properties": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
+}

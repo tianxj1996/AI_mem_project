@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "name": "MOCK Robot Instruction Set",
+  "source": "mock",
+  "note": "MOCK：模拟机器人指令集，仅用于 Phase 0 验证数据链路与 RAG 结构。严禁用于真实机器人。",
+  "robot_ref": "robot_01",
+  "instructions": [
+    {
+      "name": "MOVJ",
+      "category": "motion",
+      "syntax": "MOVJ P#<target>, VJ=<speed_pct>%, Z=<zone_mm>",
+      "description": "关节插补运动到目标点（TCP 姿态可用）。",
+      "parameters": [
+        { "name": "target", "type": "position_variable", "required": true },
+        { "name": "speed_pct", "type": "percent(0-100)", "required": true },
+        { "name": "zone_mm", "type": "mm", "required": false, "default": 0 }
+      ]
+    },
+    {
+      "name": "MOVL",
+      "category": "motion",
+      "syntax": "MOVL P#<target>, V=<speed_mm_s> mm/s, Z=<zone_mm>",
+      "description": "直线插补运动到目标点。",
+      "parameters": [
+        { "name": "target", "type": "position_variable", "required": true },
+        { "name": "speed_mm_s", "type": "mm/s", "required": true },
+        { "name": "zone_mm", "type": "mm", "required": false, "default": 0 }
+      ]
+    },
+    {
+      "name": "SET_DO",
+      "category": "io",
+      "syntax": "SET_DO <signal>, <value>",
+      "description": "置位数字输出。",
+      "parameters": [
+        { "name": "signal", "type": "signal_id", "required": true },
+        { "name": "value", "type": "bool", "required": true }
+      ]
+    },
+    {
+      "name": "WAIT_DI",
+      "category": "io",
+      "syntax": "WAIT_DI <signal>, <value>, TIMEOUT=<timeout_s>s",
+      "description": "等待数字输入达到指定值。",
+      "parameters": [
+        { "name": "signal", "type": "signal_id", "required": true },
+        { "name": "value", "type": "bool", "required": true },
+        { "name": "timeout_s", "type": "seconds", "required": false }
+      ]
+    },
+    {
+      "name": "WAIT_TIME",
+      "category": "flow",
+      "syntax": "WAIT_TIME <seconds>s",
+      "description": "等待指定时间。",
+      "parameters": [ { "name": "seconds", "type": "seconds", "required": true } ]
+    },
+    {
+      "name": "CALL",
+      "category": "flow",
+      "syntax": "CALL <subprogram>",
+      "description": "调用子程序。",
+      "parameters": [ { "name": "subprogram", "type": "string", "required": true } ]
+    },
+    {
+      "name": "LOOP",
+      "category": "flow",
+      "syntax": "LOOP <count> ... END_LOOP",
+      "description": "循环。",
+      "parameters": [ { "name": "count", "type": "integer", "required": true } ]
+    },
+    {
+      "name": "SET_SPEED",
+      "category": "param",
+      "syntax": "SET_SPEED VJ=<joint_speed_pct>%, V=<linear_speed_mm_s> mm/s",
+      "description": "设置运动速度。",
+      "parameters": [
+        { "name": "joint_speed_pct", "type": "percent(0-100)", "required": false },
+        { "name": "linear_speed_mm_s", "type": "mm/s", "required": false }
+      ]
+    }
+  ],
+  "program_structure": {
+    "main": "Main 程序：初始化 → HOME → 循环调用 Pick/Move/Place/Palletize",
+    "subprograms": ["Pick", "Move", "Place", "Palletize"],
+    "comment_syntax": "' 注释（单引号开头）",
+    "program_header": "NAME=<name>; VERSION=<version>; TOOL=<tool>; FRAME=<frame>"
+  },
+  "coordinate_systems": ["world", "robot_base", "robot_flange", "tcp_frame", "pallet_frame"],
+  "error_codes": [
+    { "code": "E0001", "meaning": "关节超限", "mock": true },
+    { "code": "E0002", "meaning": "目标不可达", "mock": true },
+    { "code": "E0003", "meaning": "奇异点", "mock": true }
+  ]
+}

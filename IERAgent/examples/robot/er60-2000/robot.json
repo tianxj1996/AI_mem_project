@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1.0",
+  "id": "robot_er60",
+  "name": "iER60-2000-PL 码垛机器人",
+  "type": "robot",
+  "manufacturer": "Estun",
+  "model": "ER60-2000-PL",
+  "robot_type": "articulated_4_axis_palletizing",
+  "source": "manual",
+  "base_frame": {
+    "parent": "world",
+    "position": [0, 0, 0],
+    "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] }
+  },
+  "payload_kg": 60.0,
+  "reach_mm": 2000.0,
+  "repeatability_mm": 0.03,
+  "robot_mass_kg": 500.0,
+  "axes": [
+    { "index": 1, "name": "J1", "type": "revolute", "limit_min_deg": -180.0, "limit_max_deg": 180.0, "max_velocity_deg_s": 170.0 },
+    { "index": 2, "name": "J2", "type": "revolute", "limit_min_deg": -35.0,  "limit_max_deg": 90.0,  "max_velocity_deg_s": 148.0 },
+    { "index": 3, "name": "J3", "type": "revolute", "limit_min_deg": -10.0,  "limit_max_deg": 110.0, "max_velocity_deg_s": 185.0 },
+    { "index": 4, "name": "J4", "type": "revolute", "limit_min_deg": -360.0, "limit_max_deg": 360.0, "max_velocity_deg_s": 285.0 }
+  ],
+  "tcp": {
+    "id": "tcp_01",
+    "parent": "robot_flange",
+    "position": [0, 0, 0],
+    "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+    "status": "unresolved",
+    "trusted": false,
+    "note": "真实 TCP 需现场标定；TOOL 变量结构见操作手册 iEPM01V30401-01 第126~127页"
+  },
+  "tool": { "ref": "gripper_01" },
+  "io": {
+    "digital_outputs": [],
+    "digital_inputs": []
+  },
+  "external_axes": [],
+  "controller": {
+    "name": "ERC3 系列（具体型号待确认）",
+    "post_processor": "TODO_confirm"
+  },
+  "knowledge_refs": [
+    "Robot/iEBM08101-ZH-01 ESTUN机器人（iER）码垛系列本体使用说明书.pdf",
+    "Robot/iER系列操作手册 iEPM01V30401-01.pdf",
+    "Robot/iER系列指令系统使用手册iEPM01V30402-01.pdf",
+    "Robot/iER系列ERC3-S1AS2AS3A控制柜使用手册 iECM04107-ZH-09.pdf",
+    "Robot/044797A 1-iER60-2000-PL 运动空间包络图/iER60-2000-PL 运动空间包络图.pdf"
+  ],
+  "note": "官方规格来源：码垛系列本体使用说明书 表3.1（第44页）。4轴 J1~J4；负载60kg；臂展2000mm；重复定位±0.03mm；机器人质量500kg。DH/连杆长度与法兰接口尺寸在图纸（外形尺寸图/法兰安装接口图）中，需进一步提取或人工确认。"
+}

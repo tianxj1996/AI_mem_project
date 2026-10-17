@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "name": "modeling_doc_twin_structure_report",
+  "generated_at": "2026-10-17T10:26:14+08:00",
+  "scene": "modeling_doc_palletizing_twin",
+  "source": "cad",
+  "source_sha256": "d5d46eacabc65c8f8f0de859fb49d0a97ed1282b067f38b748d05a95cb8a9d80",
+  "stats": {
+    "object_count": 9,
+    "frame_count": 1,
+    "resolved_count": 9,
+    "unresolved_count": 0
+  },
+  "validation": {
+    "scene": {
+      "valid": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    },
+    "schema": {
+      "valid": true,
+      "errors": []
+    },
+    "cad_import": {
+      "passed": true,
+      "source_glb_mesh_instances": 2057,
+      "split_glb_mesh_instances": 2057,
+      "source_glb_triangle_instances": 1382563,
+      "split_glb_triangle_instances": 1382563,
+      "max_world_bounds_error_mm": 0.0,
+      "max_part_world_bounds_error_mm": 0.0,
+      "geometry_accessors_byte_exact": true,
+      "all_source_top_level_instances_preserved": true,
+      "materials_preserved": true,
+      "source_expanded_instance_count": 2337,
+      "exported_descendant_node_count": 2337,
+      "source_instances_without_display_mesh": 11,
+      "source_native_units": "SI_UNIT(.MILLI.,.METRE.)",
+      "glb_units": "metres",
+      "basis_verification": "STEPCAFControl/OCP top-level instance matrices agree with GLB after converting translations from mm to m; no axis conversion.",
+      "limitations": "Some source instances were skipped by the GLB exporter without a displayable mesh. This validation proves split/reassembly equivalence to the converted GLB, not completeness of every analytic object in the STEP source."
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "CAD_EXPORT_SKIPPED_NODES",
+      "count": 11,
+      "message": "11 个源节点未生成可显示网格",
+      "nodes": [
+        {
+          "name": "车体前端板",
+          "count": 1,
+          "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+        },
+        {
+          "name": "HB362-65端部并紧磨平支承1圈17×25．78",
+          "count": 1,
+          "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+        },
+        {
+          "name": "辊筒底座 方钢 003",
+          "count": 4,
+          "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+        },
+        {
+          "name": "JSK-ZX.7.5-1(转盘连接板)",
+          "count": 1,
+          "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+        },
+        {
+          "name": "D加高MSBMF8_L35_F12C_MSBMF8-L35-F12",
+          "count": 4,
+          "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "模型、颜色、零件和相对装配位姿来自建模组完整 STEP 总装；未读取旧场景布局或占位模型。",
+    "坐标为 CAD 装配坐标，长度 mm，Z 向上；保留原始装配原点和标高，不宣称已与车间或控制器标定。",
+    "设备坐标表和布置说明作为独立资料保留，未将其车间坐标强行叠加到 CAD 装配。",
+    "结构校验只覆盖数据、坐标与资源完整性；尚未连接现场遥测、控制器、TCP 或运动学模型。",
+    "不包含机器人碰撞、可达性、负载、节拍或安全认证结论。",
+    "本次 STEP 导出有 11 个源节点未生成可显示网格：车体前端板 ×1、HB362-65端部并紧磨平支承1圈17×25．78 ×1、辊筒底座 方钢 003 ×4、JSK-ZX.7.5-1(转盘连接板) ×1、D加高MSBMF8_L35_F12C_MSBMF8-L35-F12 ×4。详见源导入清单；不将这些节点称为已完整还原。"
+  ]
+}

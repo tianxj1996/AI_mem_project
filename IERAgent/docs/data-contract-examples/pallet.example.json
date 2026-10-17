@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "id": "pallet_01",
+  "name": "码垛托盘",
+  "type": "pallet",
+  "parent": "world",
+  "position": [5100, 1500, 75],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [1200, 1000, 150],
+  "model": "pallet.glb",
+  "source": "mock",
+  "properties": {
+    "pallet_frame": {
+      "id": "pallet_frame",
+      "parent": "world",
+      "position": [4500, 1000, 150],
+      "rotation_euler_zyx_deg": [0, 0, 0],
+      "note": "托盘左下角上表面，用于码垛 pattern 索引"
+    },
+    "note": "position=包围盒中心 [5100,1500,75]；顶面 Z=150mm。"
+  }
+}

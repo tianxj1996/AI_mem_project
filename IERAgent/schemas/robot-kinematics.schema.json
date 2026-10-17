@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot-kinematics.schema.json",
+  "title": "IERAgent Robot Kinematics Specification",
+  "description": "Additive schema for robot kinematic chain (standard DH) + flange + TCP. Does not replace robot.schema.json; robot.schema.json still holds identity/axes/io/controller. Real ER60-2000 parameters are UNRESOLVED until provided; example data uses source=mock.",
+  "type": "object",
+  "required": ["schema_version", "robot_ref", "convention", "links", "source"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "robot_ref": { "type": "string" },
+    "model": { "type": "string" },
+    "manufacturer": { "type": "string" },
+    "convention": { "const": "standard_dh" },
+    "axis_count": { "type": "integer" },
+    "links": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "name", "joint_type", "a_mm", "alpha_deg", "d_mm", "theta_offset_deg"],
+        "properties": {
+          "index": { "type": "integer" },
+          "name": { "type": "string" },
+          "joint_type": { "enum": ["revolute", "prismatic"] },
+          "a_mm": { "type": "number" },
+          "alpha_deg": { "type": "number" },
+          "d_mm": { "type": "number" },
+          "theta_offset_deg": { "type": "number" },
+          "limit_min_deg": { "type": ["number", "null"] },
+          "limit_max_deg": { "type": ["number", "null"] },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "flange": {
+      "type": "object",
+      "required": ["id", "parent", "position", "rotation"],
+      "properties": {
+        "id": { "type": "string" },
+        "parent": { "type": "string" },
+        "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Rotation" }
+      },
+      "additionalProperties": true
+    },
+    "tcp": {
+      "type": "object",
+      "required": ["id", "parent", "position", "rotation", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "parent": { "type": "string" },
+        "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+        "tool_mass_kg": { "type": ["number", "null"] },
+        "tool_cog": { "oneOf": [ { "$ref": "common.schema.json#/$defs/Vector3" }, { "type": "null" } ] },
+        "status": { "enum": ["resolved", "unresolved", "mock"] },
+        "trusted": { "type": "boolean" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "source": { "$ref": "common.schema.json#/$defs/Source" },
+    "status": { "enum": ["resolved", "partial", "unresolved", "mock"] },
+    "note": { "type": "string" }
+  },
+  "additionalProperties": true
+}

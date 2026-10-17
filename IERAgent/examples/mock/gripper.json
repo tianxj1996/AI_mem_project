@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "id": "gripper_01",
+  "name": "吸盘夹具",
+  "type": "gripper",
+  "parent": "robot_flange",
+  "position": [0, 0, 250],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [400, 300, 250],
+  "model": "box",
+  "source": "mock",
+  "properties": {
+    "tcp_ref": "tcp_01",
+    "kind": "vacuum",
+    "grasp_signal_close": "DO_GRIPPER_CLOSE",
+    "grasp_signal_open": "DO_GRIPPER_OPEN",
+    "note": "MOCK：吸盘夹具，安装在机器人法兰上，TCP 位于法兰下方 250mm。"
+  }
+}

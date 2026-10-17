@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ieragent-request.schema.json",
+  "title": "IERAgent Request（IERAgent 输入）",
+  "description": "IERAgent 的统一输入：项目基础数据 + 机器人能力描述 + 工艺任务（工艺 Agent 输出）。场景数据（scene）为可选，MVP 程序生成阶段可只通过引用传入，仿真阶段再由 Scene Builder / 仿真模块按 scene_ref 加载。单位/坐标系沿用 common.schema.json。",
+  "type": "object",
+  "required": ["schema_version", "request_id", "project", "robot", "process_task"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "request_id": { "type": "string" },
+    "project": {
+      "type": "object",
+      "required": ["project_id", "name", "robot_ref"],
+      "properties": {
+        "project_id": { "type": "string" },
+        "name": { "type": "string" },
+        "robot_ref": { "type": "string" },
+        "scene_ref": { "type": "string" },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "asset_id": { "type": "string" },
+              "file": { "type": "string" },
+              "format": { "enum": ["step", "stp", "stl", "glb", "gltf", "obj"] },
+              "units": { "type": "string" },
+              "origin": { "type": "string" },
+              "local_axis": { "type": "string" },
+              "version": { "type": "string" },
+              "source": { "$ref": "common.schema.json#/$defs/Source" },
+              "owner": { "type": "string" },
+              "status": { "type": "string" },
+              "applies_to": { "type": "string" },
+              "note": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "robot": { "$ref": "#/$defs/RobotCapability" },
+    "scene": { "$ref": "scene.schema.json" },
+    "process_task": { "$ref": "process-task.schema.json" },
+    "options": {
+      "type": "object",
+      "properties": {
+        "program_name": { "type": "string" },
+        "language": { "type": "string" },
+        "language_version": { "type": "string" },
+        "comment_style": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "RobotCapability": {
+      "type": "object",
+      "description": "IERAgent 输入专用的机器人能力描述。字段与 robot.schema.json（场景侧机器人规格）对齐；参数未知时用 null 并在 missing_params 中登记，由谁提供。待参数齐全后可整体落到 robot.schema.json。",
+      "required": ["robot_ref", "model", "manufacturer", "completeness", "missing_params", "source"],
+      "properties": {
+        "robot_ref": { "type": "string" },
+        "model": { "type": "string" },
+        "manufacturer": { "type": "string" },
+        "controller": {
+          "type": "object",
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "software_version": { "type": ["string", "null"] },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "axis_count": { "type": ["integer", "null"] },
+        "payload_kg": { "type": ["number", "null"] },
+        "reach_mm": { "type": ["number", "null"] },
+        "repeatability_mm": { "type": ["number", "null"] },
+        "joints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": { "type": ["integer", "null"] },
+              "name": { "type": "string" },
+              "type": { "enum": ["revolute", "prismatic"] },
+              "limit_min_deg": { "type": ["number", "null"] },
+              "limit_max_deg": { "type": ["number", "null"] },
+              "max_velocity_deg_s": { "type": ["number", "null"] },
+              "max_acceleration_deg_s2": { "type": ["number", "null"] },
+              "note": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "kinematics": {
+          "type": ["object", "null"],
+          "properties": {
+            "representation": { "type": "string" },
+            "params": { "type": ["object", "null"] },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "tcp": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "parent": { "type": "string" },
+            "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+            "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+            "tool_mass_kg": { "type": ["number", "null"] },
+            "tool_cog": { "$ref": "common.schema.json#/$defs/Vector3" },
+            "trusted": { "type": "boolean" },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "tool": {
+          "type": "object",
+          "properties": {
+            "ref": { "type": "string" },
+            "kind": { "type": "string" },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "io": {
+          "type": "object",
+          "properties": {
+            "digital_outputs": { "type": "array", "items": { "type": "object" } },
+            "digital_inputs": { "type": "array", "items": { "type": "object" } },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "supported_features": { "type": "array", "items": { "type": "string" } },
+        "completeness": { "enum": ["partial", "complete"] },
+        "missing_params": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "param": { "type": "string" },
+              "reason": { "type": "string" },
+              "owner": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "source": { "$ref": "common.schema.json#/$defs/Source" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

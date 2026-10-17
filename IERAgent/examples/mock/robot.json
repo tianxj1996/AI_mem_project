@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "robot_01",
+  "name": "MOCK Palletizing Robot",
+  "type": "robot",
+  "manufacturer": "Estun",
+  "model": "ER180-4-3200",
+  "robot_type": "articulated_6_axis",
+  "source": "mock",
+  "base_frame": {
+    "parent": "world",
+    "position": [3500, 2000, 0],
+    "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] }
+  },
+  "payload_kg": 180.0,
+  "reach_mm": 3200.0,
+  "repeatability_mm": 0.15,
+  "axes": [
+    { "index": 1, "name": "J1", "type": "revolute", "limit_min_deg": -180.0, "limit_max_deg": 180.0, "max_velocity_deg_s": 120.0, "max_acceleration_deg_s2": 300.0 },
+    { "index": 2, "name": "J2", "type": "revolute", "limit_min_deg": -50.0,  "limit_max_deg": 95.0,  "max_velocity_deg_s": 110.0, "max_acceleration_deg_s2": 280.0 },
+    { "index": 3, "name": "J3", "type": "revolute", "limit_min_deg": -200.0, "limit_max_deg": 80.0,  "max_velocity_deg_s": 120.0, "max_acceleration_deg_s2": 300.0 },
+    { "index": 4, "name": "J4", "type": "revolute", "limit_min_deg": -360.0, "limit_max_deg": 360.0, "max_velocity_deg_s": 180.0, "max_acceleration_deg_s2": 400.0 },
+    { "index": 5, "name": "J5", "type": "revolute", "limit_min_deg": -130.0, "limit_max_deg": 130.0, "max_velocity_deg_s": 180.0, "max_acceleration_deg_s2": 400.0 },
+    { "index": 6, "name": "J6", "type": "revolute", "limit_min_deg": -360.0, "limit_max_deg": 360.0, "max_velocity_deg_s": 220.0, "max_acceleration_deg_s2": 500.0 }
+  ],
+  "tcp": {
+    "id": "tcp_01",
+    "parent": "robot_flange",
+    "position": [0, 0, 250],
+    "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+    "tool_mass_kg": 35.0,
+    "tool_cog": [0, 0, 120],
+    "note": "MOCK：TCP 相对法兰中心偏移（法兰下方 250mm），需现场示教确认。"
+  },
+  "tool": { "ref": "gripper_01" },
+  "io": {
+    "digital_outputs": [
+      { "id": "DO_GRIPPER_CLOSE", "address": 1, "default": false },
+      { "id": "DO_GRIPPER_OPEN", "address": 2, "default": false }
+    ],
+    "digital_inputs": [
+      { "id": "DI_GRIPPER_CLOSED", "address": 1 },
+      { "id": "DI_PALLET_READY", "address": 2 }
+    ]
+  },
+  "external_axes": [],
+  "controller": { "name": "MOCK_CTRL", "post_processor": "TODO_confirm" },
+  "knowledge_refs": ["mock_robot_manual.md", "mock_robot_instruction.json"]
+}

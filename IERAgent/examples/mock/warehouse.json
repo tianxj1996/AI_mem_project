@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0",
+  "id": "warehouse_01",
+  "name": "Mock 物流厂房",
+  "type": "warehouse",
+  "parent": "world",
+  "position": [6000, 4500, 3250],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [12000, 9000, 6500],
+  "model": "box",
+  "source": "mock",
+  "properties": {
+    "floor_z_mm": 0,
+    "ceiling_z_mm": 6500,
+    "note": "MOCK：虚构厂房。position=包围盒中心，尺寸 12000x9000x6500 mm，占地 X[0,12000]·Y[0,9000]·Z[0,6500]（地面一角即世界原点 [0,0,0]，顶面 Z=6500）。"
+  }
+}

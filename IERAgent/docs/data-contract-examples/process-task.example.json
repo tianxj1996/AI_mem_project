@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1.0",
+  "id": "process_task_conv_a_to_b",
+  "name": "传送带 A → 传送带 B 搬运任务",
+  "description": "ER60-2000 固定安装，从传送带 A 抓取工件，搬运并放置到传送带 B。MVP 固定工艺：固定工具/TCP、固定抓取/放置姿态。",
+  "source": "mock",
+  "project_ref": "PRJ-ER60-001",
+  "robot_ref": "robot_er60",
+  "scene_ref": "scene_er60_conv",
+  "tool_ref": "tool_gripper_01",
+  "tcp_ref": "tcp_01",
+  "frame_ref": "world",
+  "steps": [
+    {
+      "step_id": "st_home",
+      "name": "回安全点",
+      "type": "home",
+      "motion": { "move_type": "joint", "joint_speed_pct": 30, "zone_mm": 50 },
+      "note": "初始安全点，避免启动时与设备干涉（点位由工艺 Agent 给定）"
+    },
+    {
+      "step_id": "st_pick",
+      "name": "从传送带 A 抓取工件",
+      "type": "pick",
+      "depends_on": ["st_home"],
+      "station_ref": "conveyor_a",
+      "object_ref": "workpiece_01",
+      "tool_ref": "tool_gripper_01",
+      "tcp_ref": "tcp_01",
+      "frame_ref": "world",
+      "position": [1500, 1200, 600],
+      "rotation": { "rotation_euler_zyx_deg": [180, 0, 0] },
+      "approach_direction": "top",
+      "approach_dist_mm": 100,
+      "depart_dist_mm": 100,
+      "motion": { "move_type": "linear", "linear_speed_mm_s": 200, "zone_mm": 20 },
+      "io_actions": [
+        { "action": "set_do", "signal": "DO_GRIPPER_CLOSE", "value": true },
+        { "action": "wait_di", "signal": "DI_GRIPPER_CLOSED", "value": true, "timeout_s": 2.0 }
+      ],
+      "note": "抓取点 position/rotation 为示例占位值（source=mock），真实值由工艺 Agent 结合建模组数据确定，并经现场确认"
+    },
+    {
+      "step_id": "st_place",
+      "name": "放置到传送带 B",
+      "type": "place",
+      "depends_on": ["st_pick"],
+      "station_ref": "conveyor_b",
+      "object_ref": "workpiece_01",
+      "tool_ref": "tool_gripper_01",
+      "tcp_ref": "tcp_01",
+      "frame_ref": "world",
+      "position": [1500, -800, 500],
+      "rotation": { "rotation_euler_zyx_deg": [180, 0, 0] },
+      "approach_direction": "top",
+      "approach_dist_mm": 100,
+      "depart_dist_mm": 100,
+      "motion": { "move_type": "linear", "linear_speed_mm_s": 200, "zone_mm": 20 },
+      "io_actions": [
+        { "action": "set_do", "signal": "DO_GRIPPER_OPEN", "value": true }
+      ],
+      "note": "放置点 position/rotation 为示例占位值（source=mock）"
+    }
+  ],
+  "constraints": {
+    "target_cycle_time_s": 8.0,
+    "max_cycle_time_s": 12.0,
+    "reachability": true,
+    "safety": true,
+    "note": "节拍为示例占位值，验收口径待工艺组确认"
+  }
+}

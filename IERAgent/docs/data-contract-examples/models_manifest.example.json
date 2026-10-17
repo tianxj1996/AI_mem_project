@@ -1,0 +1,32 @@
+{
+  "note": "建议扩展结构（非现行 Schema）。当前 IERAgent 没有“模型文件清单”对应的 JSON Schema，本文件仅作为给建模组/机器人软件组的建议格式，不作为现行数据契约，也不参与 Schema 校验。",
+  "suggested_schema_version": "0.2.0（待定义）",
+  "models": [
+    {
+      "asset_id": "robot_er180",
+      "file": "models/robot/er180.glb",
+      "format": "glb",
+      "units": "mm",
+      "origin": "base_center",
+      "local_axis": "right_handed_z_up",
+      "version": "1.0",
+      "source": "cad",
+      "owner": "建模组",
+      "status": "confirmed",
+      "applies_to": "robot_01"
+    },
+    {
+      "asset_id": "conveyor_a",
+      "file": "models/conveyor/conveyor_a.step",
+      "format": "step",
+      "units": "mm",
+      "origin": "bbox_center",
+      "local_axis": "right_handed_z_up",
+      "version": "1.2",
+      "source": "cad",
+      "owner": "建模组",
+      "status": "confirmed",
+      "applies_to": "conveyor_a"
+    }
+  ]
+}

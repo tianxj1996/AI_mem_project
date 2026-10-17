@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "id": "conveyor_b",
+  "name": "出料传送带 B",
+  "type": "conveyor",
+  "parent": "world",
+  "position": [3000, 7600, 200],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [6000, 1200, 400],
+  "model": "box",
+  "source": "mock",
+  "properties": {
+    "belt_surface_z_mm": 400,
+    "direction": "-X",
+    "speed_mm_s": 200,
+    "note": "MOCK：成品托盘出料传送带。position=包围盒中心 [3000,7600,200]，顶面 Z=400。Phase 1 仅展示，不参与码垛循环。"
+  }
+}

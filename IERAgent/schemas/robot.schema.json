@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot.schema.json",
+  "title": "IERAgent Robot Specification",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "type", "manufacturer", "model",
+    "base_frame", "payload_kg", "reach_mm", "axes", "tcp", "source"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "type": { "const": "robot" },
+    "manufacturer": { "type": "string" },
+    "model": { "type": "string" },
+    "robot_type": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/Source" },
+    "base_frame": {
+      "type": "object",
+      "required": ["parent", "position", "rotation"],
+      "properties": {
+        "parent": { "type": "string" },
+        "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Rotation" }
+      },
+      "additionalProperties": false
+    },
+    "payload_kg": { "type": "number" },
+    "reach_mm": { "type": "number" },
+    "repeatability_mm": { "type": "number" },
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "name", "type", "limit_min_deg", "limit_max_deg"],
+        "properties": {
+          "index": { "type": "integer" },
+          "name": { "type": "string" },
+          "type": { "enum": ["revolute", "prismatic"] },
+          "limit_min_deg": { "type": "number" },
+          "limit_max_deg": { "type": "number" },
+          "max_velocity_deg_s": { "type": "number" },
+          "max_acceleration_deg_s2": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tcp": {
+      "type": "object",
+      "required": ["id", "parent", "position", "rotation"],
+      "properties": {
+        "id": { "type": "string" },
+        "parent": { "type": "string" },
+        "position": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Rotation" },
+        "tool_mass_kg": { "type": "number" },
+        "tool_cog": { "$ref": "common.schema.json#/$defs/Vector3" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "ref": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "io": {
+      "type": "object",
+      "properties": {
+        "digital_outputs": { "type": "array", "items": { "type": "object" } },
+        "digital_inputs": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": true
+    },
+    "external_axes": { "type": "array", "items": { "type": "object" } },
+    "controller": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "post_processor": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "knowledge_refs": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

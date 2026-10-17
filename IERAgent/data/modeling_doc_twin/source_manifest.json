@@ -1,0 +1,664 @@
+{
+  "source_path": "Robot/建模组DOC/码垛机器人工作站 .STEP",
+  "source_sha256": "d5d46eacabc65c8f8f0de859fb49d0a97ed1282b067f38b748d05a95cb8a9d80",
+  "source_bytes": 113943078,
+  "source_format": "STEP AP214 / SolidWorks 2022",
+  "assembly_name": "码垛机器人工作站",
+  "unit": "mm",
+  "up_axis": "Z",
+  "glb_scale_to_mm": 1000,
+  "coordinate_basis": "Original STEP XYZ. No recentering, rotation or layout-table placement applied.",
+  "glb_sha256": "f27fa8a7a09a6a82fae88409763ebece0babbdb6b5d6658aaf9326d9d9eab46a",
+  "tessellation": {
+    "linear_tolerance_mm": 1.5,
+    "angular_tolerance_rad": 1.0
+  },
+  "parts": [
+    {
+      "id": "robot",
+      "name": "iER60-2000-PL  Model",
+      "instance_path": "/码垛机器人工作站/NAUO1",
+      "occurrence": "NAUO1",
+      "step_entity": 1237859,
+      "product_definition": 1009743,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/robot.glb",
+      "glb_sha256": "d53241a505762aa93a037c06c94cb60912c32ac8598c31cc466e79df65d81608",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        1.0474444154097515e-14,
+        -1.0,
+        0.0,
+        0.0,
+        -3.491481243527014e-15,
+        -3.657132723216124e-29,
+        1.0,
+        0.0,
+        -1.0,
+        -1.0474444154097515e-14,
+        -3.491481243527014e-15,
+        0.0,
+        -470.459520816803,
+        -294.22980546951294,
+        3135.0743770599365,
+        1.0
+      ],
+      "world_position": [
+        -470.459520816803,
+        -294.22980546951294,
+        3135.0743770599365
+      ],
+      "world_rotation_quaternion": [
+        0.5000000000000034,
+        -0.49999999999999833,
+        -0.49999999999999645,
+        0.5000000000000018
+      ],
+      "world_bounds_mm": {
+        "min": [
+          -750.4595220088983,
+          -704.7038972377791,
+          3135.074377059935
+        ],
+        "max": [
+          -76.81053876877259,
+          1340.7701998949074,
+          4831.729680299755
+        ]
+      },
+      "mesh_count": 22,
+      "triangle_count": 201358,
+      "node_count": 24,
+      "vertex_count": 199184,
+      "bytes": 6050928
+    },
+    {
+      "id": "robot_base",
+      "name": "码垛机器人底座",
+      "instance_path": "/码垛机器人工作站/NAUO2",
+      "occurrence": "NAUO2",
+      "step_entity": 1237860,
+      "product_definition": 1231677,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/robot_base.glb",
+      "glb_sha256": "9083f7b1df10c3ddf1b40a3542d49805d081278a2891516fe5da3b472460a3bd",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -470.459520816803,
+        -294.22980546951294,
+        3105.074405670166,
+        1.0
+      ],
+      "world_position": [
+        -470.459520816803,
+        -294.22980546951294,
+        3105.074405670166
+      ],
+      "world_rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_bounds_mm": {
+        "min": [
+          -870.4595267772675,
+          -694.2298114299774,
+          2735.0744009017944
+        ],
+        "max": [
+          -70.4595148563385,
+          105.77020049095154,
+          3135.0744049996138
+        ]
+      },
+      "mesh_count": 1,
+      "triangle_count": 2112,
+      "node_count": 1,
+      "vertex_count": 2544,
+      "bytes": 81096
+    },
+    {
+      "id": "infeed_conveyor",
+      "name": "来料输送线",
+      "instance_path": "/码垛机器人工作站/NAUO3",
+      "occurrence": "NAUO3",
+      "step_entity": 1237861,
+      "product_definition": 343983,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/infeed_conveyor.glb",
+      "glb_sha256": "0cff5e4cd112ffa22366ee46f9d93baad79d94a7761036f320bfe42cb701be54",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        -3.491481243527014e-15,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        -3.491481243527014e-15,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -567.7076578140259,
+        -2594.8398113250732,
+        -993.1232333183289,
+        1.0
+      ],
+      "world_position": [
+        -567.7076578140259,
+        -2594.8398113250732,
+        -993.1232333183289
+      ],
+      "world_rotation_quaternion": [
+        0.0,
+        0.0,
+        0.7071067811865487,
+        0.7071067811865462
+      ],
+      "world_bounds_mm": {
+        "min": [
+          -1270.4595103859979,
+          -4872.427463531496,
+          2735.0742816924953
+        ],
+        "max": [
+          229.5404672622774,
+          -884.2296600341771,
+          3445.0745731592187
+        ]
+      },
+      "mesh_count": 5,
+      "triangle_count": 2028,
+      "node_count": 6,
+      "vertex_count": 2204,
+      "bytes": 48812
+    },
+    {
+      "id": "vision_camera_support",
+      "name": "视觉相机安装支架",
+      "instance_path": "/码垛机器人工作站/NAUO4",
+      "occurrence": "NAUO4",
+      "step_entity": 1237862,
+      "product_definition": 420285,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/vision_camera_support.glb",
+      "glb_sha256": "69204a178f258b93ade6e65d25a995fa72563cea5548844e6fc64c354d90e52f",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        -3.491481243527014e-15,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        -3.491481243527014e-15,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2429.5403957366943,
+        -1894.229769706726,
+        2735.074520111084,
+        1.0
+      ],
+      "world_position": [
+        2429.5403957366943,
+        -1894.229769706726,
+        2735.074520111084
+      ],
+      "world_rotation_quaternion": [
+        0.0,
+        0.0,
+        0.7071067811865487,
+        0.7071067811865462
+      ],
+      "world_bounds_mm": {
+        "min": [
+          -3170.4595088958777,
+          -1894.2297697067456,
+          2735.074520111084
+        ],
+        "max": [
+          2429.5403957366943,
+          -894.2297697067261,
+          6135.074615478516
+        ]
+      },
+      "mesh_count": 1,
+      "triangle_count": 752,
+      "node_count": 1,
+      "vertex_count": 804,
+      "bytes": 32984
+    },
+    {
+      "id": "partial_pallet",
+      "name": "半满垛",
+      "instance_path": "/码垛机器人工作站/NAUO5",
+      "occurrence": "NAUO5",
+      "step_entity": 1237863,
+      "product_definition": 290346,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/partial_pallet.glb",
+      "glb_sha256": "ce4a9ab069cf96ed5a204c5afeb712010661d2d3066a6f91daea7abfaa0d1674",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        -3.491481243527014e-15,
+        1.0,
+        0.0,
+        0.0,
+        3.491481243527014e-15,
+        1.2190442159948285e-29,
+        1.0,
+        0.0,
+        1.0,
+        3.491481243527014e-15,
+        -3.491481243527014e-15,
+        0.0,
+        -1470.4595804214478,
+        1057.9804182052612,
+        3295.947790145874,
+        1.0
+      ],
+      "world_position": [
+        -1470.4595804214478,
+        1057.9804182052612,
+        3295.947790145874
+      ],
+      "world_rotation_quaternion": [
+        0.5,
+        0.5000000000000017,
+        0.5,
+        0.49999999999999817
+      ],
+      "world_bounds_mm": {
+        "min": [
+          -970.4595804214496,
+          485.7701957225817,
+          3250.0745244324153
+        ],
+        "max": [
+          29.540419578554356,
+          1485.7701957225852,
+          3730.0745248794537
+        ]
+      },
+      "mesh_count": 11,
+      "triangle_count": 2932,
+      "node_count": 12,
+      "vertex_count": 3144,
+      "bytes": 26128
+    },
+    {
+      "id": "ptp_roller_conveyor",
+      "name": "PTP滚筒输送机（HSBT）",
+      "instance_path": "/码垛机器人工作站/NAUO6",
+      "occurrence": "NAUO6",
+      "step_entity": 1237864,
+      "product_definition": 687650,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/ptp_roller_conveyor.glb",
+      "glb_sha256": "43144920c8b2665c11eade2f909164aeef768f0b1d824ee93e17fef19926e353",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        0.23414897918701172,
+        1.6324136485306308e-15,
+        0.9722007513046265,
+        0.0,
+        6.9716880550095995e-15,
+        -1.0,
+        6.623914428465513e-31,
+        0.0,
+        0.9722007513046265,
+        6.7778801404142375e-15,
+        -0.23414897918701172,
+        0.0,
+        902.2144079208374,
+        1065.6845569610596,
+        3972.7799892425537,
+        1.0
+      ],
+      "world_position": [
+        902.2144079208374,
+        1065.6845569610596,
+        3972.7799892425537
+      ],
+      "world_rotation_quaternion": [
+        -0.7855408881415787,
+        -2.7480673520810433e-15,
+        -0.6188097551410605,
+        2.15707421766381e-15
+      ],
+      "world_bounds_mm": {
+        "min": [
+          -2470.4596571211496,
+          306.3887000632174,
+          2735.074466948837
+        ],
+        "max": [
+          3433.5406504657526,
+          1705.1517724442535,
+          3297.074569228248
+        ]
+      },
+      "mesh_count": 600,
+      "triangle_count": 437076,
+      "node_count": 613,
+      "vertex_count": 386368,
+      "bytes": 714456
+    },
+    {
+      "id": "wrapping_machine",
+      "name": "在线缠绕机20160817",
+      "instance_path": "/码垛机器人工作站/NAUO7",
+      "occurrence": "NAUO7",
+      "step_entity": 1237865,
+      "product_definition": 505780,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/wrapping_machine.glb",
+      "glb_sha256": "e3734070bfa01b5cb1b99b6836ef4bc555d1d27bda363af07757ec72ee66b892",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        -1.0,
+        -6.982962487054028e-15,
+        -2.802596928649634e-45,
+        0.0,
+        7.314265446432248e-29,
+        -1.0474444154097515e-14,
+        -1.0,
+        0.0,
+        6.982962487054028e-15,
+        -1.0,
+        1.0474444154097515e-14,
+        0.0,
+        4381.974220275879,
+        1500.1144409179688,
+        3118.0248260498047,
+        1.0
+      ],
+      "world_position": [
+        4381.974220275879,
+        1500.1144409179688,
+        3118.0248260498047
+      ],
+      "world_rotation_quaternion": [
+        -2.46885006368358e-15,
+        0.7071067811865439,
+        -0.7071067811865513,
+        2.489248254557435e-15
+      ],
+      "world_bounds_mm": {
+        "min": [
+          3412.3012253847032,
+          -12.090314445000306,
+          2735.074501484628
+        ],
+        "max": [
+          5412.287233600394,
+          3120.2594876966673,
+          5789.935307577242
+        ]
+      },
+      "mesh_count": 1382,
+      "triangle_count": 726401,
+      "node_count": 1641,
+      "vertex_count": 716901,
+      "bytes": 7800388
+    },
+    {
+      "id": "full_pallet",
+      "name": "满垛",
+      "instance_path": "/码垛机器人工作站/NAUO8",
+      "occurrence": "NAUO8",
+      "step_entity": 1237866,
+      "product_definition": 582262,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/full_pallet.glb",
+      "glb_sha256": "fa69f3f13a331272777364208b8dc1dac778ca30585a79a09addb99fc0d19dc7",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        1.0474444154097515e-14,
+        -1.0,
+        -1.3965924974108056e-14,
+        0.0,
+        -1.7457406641151543e-14,
+        -1.3965924974108056e-14,
+        1.0,
+        0.0,
+        -1.0,
+        -1.0474444154097515e-14,
+        -1.7457406641151543e-14,
+        0.0,
+        4733.5405349731445,
+        913.5599732398987,
+        3295.947790145874,
+        1.0
+      ],
+      "world_position": [
+        4733.5405349731445,
+        913.5599732398987,
+        3295.947790145874
+      ],
+      "world_rotation_quaternion": [
+        0.5000000000000103,
+        -0.49999999999999817,
+        -0.4999999999999965,
+        0.49999999999999467
+      ],
+      "world_bounds_mm": {
+        "min": [
+          3233.5405349731373,
+          485.7701957225635,
+          3250.074524432389
+        ],
+        "max": [
+          4233.54053497315,
+          1485.7701957225754,
+          3930.0745278596855
+        ]
+      },
+      "mesh_count": 19,
+      "triangle_count": 5140,
+      "node_count": 20,
+      "vertex_count": 5448,
+      "bytes": 30432
+    },
+    {
+      "id": "empty_pallet_magazine",
+      "name": "空托盘库装配体",
+      "instance_path": "/码垛机器人工作站/NAUO9",
+      "occurrence": "NAUO9",
+      "step_entity": 1237867,
+      "product_definition": 544008,
+      "glb_path": "../../src/ieragent/web/public/assets/modeling-doc/d5d46eacabc6/empty_pallet_magazine.glb",
+      "glb_sha256": "744a977b486b0dcac3c02be3ebeaeaed5a290c76c61e7247decaa29a635a7ffb",
+      "glb_scale_to_mm": 1000,
+      "glb_root_transform": "identity",
+      "glb_basis": "STEP native XYZ",
+      "world_matrix": [
+        -1.0,
+        -6.982962487054028e-15,
+        -1.401298464324817e-45,
+        0.0,
+        -2.438088431989657e-29,
+        3.491481243527014e-15,
+        1.0,
+        0.0,
+        -6.982962487054028e-15,
+        1.0,
+        -3.491481243527014e-15,
+        0.0,
+        -3581.278085708618,
+        -994.229793548584,
+        3016.852855682373,
+        1.0
+      ],
+      "world_position": [
+        -3581.278085708618,
+        -994.229793548584,
+        3016.852855682373
+      ],
+      "world_rotation_quaternion": [
+        2.466755740498455e-15,
+        -0.7071067811865488,
+        -0.7071067811865462,
+        2.468850063683585e-15
+      ],
+      "world_bounds_mm": {
+        "min": [
+          -4470.459423959275,
+          239.27019163966378,
+          2735.0743710994625
+        ],
+        "max": [
+          -1970.4594016075246,
+          1772.270221263172,
+          4180.124379694456
+        ]
+      },
+      "mesh_count": 16,
+      "triangle_count": 4764,
+      "node_count": 19,
+      "vertex_count": 5972,
+      "bytes": 111368
+    }
+  ],
+  "skipped_source_nodes": [
+    {
+      "name": "车体前端板",
+      "count": 1,
+      "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+    },
+    {
+      "name": "HB362-65端部并紧磨平支承1圈17×25．78",
+      "count": 1,
+      "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+    },
+    {
+      "name": "辊筒底座 方钢 003",
+      "count": 4,
+      "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+    },
+    {
+      "name": "JSK-ZX.7.5-1(转盘连接板)",
+      "count": 1,
+      "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+    },
+    {
+      "name": "D加高MSBMF8_L35_F12C_MSBMF8-L35-F12",
+      "count": 4,
+      "reason": "OpenCascade exporter skipped this source instance without generating displayable mesh geometry; source geometry has not been classified."
+    }
+  ],
+  "skipped_source_instances": [
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO47/NAUO561/NAUO731",
+      "name": "车体前端板",
+      "step_entity": 1238589
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO48/NAUO460/NAUO470/NAUO498",
+      "name": "HB362-65端部并紧磨平支承1圈17×25．78",
+      "step_entity": 1238356
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO50/NAUO312/NAUO346",
+      "name": "辊筒底座 方钢 003",
+      "step_entity": 1238204
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO50/NAUO312/NAUO353",
+      "name": "辊筒底座 方钢 003",
+      "step_entity": 1238211
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO50/NAUO312/NAUO355",
+      "name": "辊筒底座 方钢 003",
+      "step_entity": 1238213
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO50/NAUO312/NAUO357",
+      "name": "辊筒底座 方钢 003",
+      "step_entity": 1238215
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO50/NAUO312/NAUO402",
+      "name": "JSK-ZX.7.5-1(转盘连接板)",
+      "step_entity": 1238260
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO51/NAUO64/NAUO262",
+      "name": "D加高MSBMF8_L35_F12C_MSBMF8-L35-F12",
+      "step_entity": 1238120
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO51/NAUO64/NAUO264",
+      "name": "D加高MSBMF8_L35_F12C_MSBMF8-L35-F12",
+      "step_entity": 1238122
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO51/NAUO75/NAUO246",
+      "name": "D加高MSBMF8_L35_F12C_MSBMF8-L35-F12",
+      "step_entity": 1238104
+    },
+    {
+      "instance_path": "/码垛机器人工作站/NAUO7/NAUO51/NAUO84",
+      "name": "D加高MSBMF8_L35_F12C_MSBMF8-L35-F12",
+      "step_entity": 1237942
+    }
+  ],
+  "world_bounds_mm": {
+    "min": [
+      -4470.459423959275,
+      -4872.427463531496,
+      2735.0742816924953
+    ],
+    "max": [
+      5412.287233600394,
+      3120.2594876966673,
+      6135.074615478516
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "source_glb_mesh_instances": 2057,
+    "split_glb_mesh_instances": 2057,
+    "source_glb_triangle_instances": 1382563,
+    "split_glb_triangle_instances": 1382563,
+    "max_world_bounds_error_mm": 0.0,
+    "max_part_world_bounds_error_mm": 0.0,
+    "geometry_accessors_byte_exact": true,
+    "all_source_top_level_instances_preserved": true,
+    "materials_preserved": true,
+    "source_expanded_instance_count": 2337,
+    "exported_descendant_node_count": 2337,
+    "source_instances_without_display_mesh": 11,
+    "source_native_units": "SI_UNIT(.MILLI.,.METRE.)",
+    "glb_units": "metres",
+    "basis_verification": "STEPCAFControl/OCP top-level instance matrices agree with GLB after converting translations from mm to m; no axis conversion.",
+    "limitations": "Some source instances were skipped by the GLB exporter without a displayable mesh. This validation proves split/reassembly equivalence to the converted GLB, not completeness of every analytic object in the STEP source."
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "REQ-ER60-CONV-AB-001",
+  "verified": false,
+  "note": "Demo 示例（禁止用于真实工程）：型号/4轴/负载/臂展/关节限位/速度为官方手册确认值(source=manual)；DH/TCP/IO 地址/出料带位置为占位(source=mock)，见 robot.missing_params 与各对象 note。",
+  "project": {
+    "project_id": "PRJ-ER60-001",
+    "name": "ER60-2000 传送带A→传送带B 搬运（MVP）",
+    "robot_ref": "robot_er60",
+    "scene_ref": "scene_er60_conv_ab",
+    "models": [
+      {
+        "asset_id": "robot_er60",
+        "file": "Robot/iER60-2000-PL Model(STP)/*.STEP",
+        "format": "stp",
+        "units": "mm",
+        "origin": "base_center",
+        "local_axis": "right_handed_z_up",
+        "version": "待建模组提供",
+        "source": "cad",
+        "owner": "建模组",
+        "status": "已提供 STEP，GLB 已转换",
+        "applies_to": "robot_er60",
+        "note": "STEP 提供几何；运动学/关节零位/法兰/TCP 需另行补充（见 robot.missing_params）"
+      },
+      {
+        "asset_id": "robot_er60_glb",
+        "file": "/assets/robot/er60-2000-pl/robot.glb",
+        "format": "glb",
+        "units": "mm",
+        "origin": "base_center",
+        "local_axis": "right_handed_z_up",
+        "version": "converted",
+        "source": "cad",
+        "owner": "建模组",
+        "status": "已转换",
+        "applies_to": "robot_er60",
+        "note": "STEP 离线转换的 GLB，供 Three.js；cad_to_world 见 scene"
+      }
+    ],
+    "note": "模型清单结构正式化为 ieragent-request.project.models；独立 Schema 待建模组确认"
+  },
+  "robot": {
+    "robot_ref": "robot_er60",
+    "model": "ER60-2000-PL",
+    "manufacturer": "Estun",
+    "controller": { "name": "ERC3 系列（具体型号待确认）", "software_version": null, "note": "控制器具体型号与软件版本待机器人软件组提供" },
+    "axis_count": 4,
+    "payload_kg": 60.0,
+    "reach_mm": 2000.0,
+    "repeatability_mm": 0.03,
+    "joints": [
+      { "index": 1, "name": "J1", "type": "revolute", "limit_min_deg": -180.0, "limit_max_deg": 180.0, "max_velocity_deg_s": 170.0, "max_acceleration_deg_s2": null, "note": "官方值（表3.1）" },
+      { "index": 2, "name": "J2", "type": "revolute", "limit_min_deg": -35.0, "limit_max_deg": 90.0, "max_velocity_deg_s": 148.0, "max_acceleration_deg_s2": null, "note": "官方值（表3.1）" },
+      { "index": 3, "name": "J3", "type": "revolute", "limit_min_deg": -10.0, "limit_max_deg": 110.0, "max_velocity_deg_s": 185.0, "max_acceleration_deg_s2": null, "note": "官方值（表3.1）" },
+      { "index": 4, "name": "J4", "type": "revolute", "limit_min_deg": -360.0, "limit_max_deg": 360.0, "max_velocity_deg_s": 285.0, "max_acceleration_deg_s2": null, "note": "官方值（表3.1）" }
+    ],
+    "kinematics": {
+      "representation": "standard_dh",
+      "params": null,
+      "note": "DH a/α/d 与关节零位偏置待从外形尺寸图/动作范围图或 STEP 提取（当前 MOCK 占位见 examples/robot/er60-2000/robot_kinematics.MOCK.json）"
+    },
+    "tcp": {
+      "id": "tcp_01",
+      "parent": "robot_flange",
+      "position": [0, 0, 0],
+      "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+      "tool_mass_kg": null,
+      "tool_cog": [0, 0, 0],
+      "trusted": false,
+      "note": "TCP 偏移为 0 占位，真实值需现场标定（TOOL 变量结构见操作手册 iEPM01V30401-01 第126~127页）"
+    },
+    "tool": { "ref": "gripper_01", "kind": "待确认（吸盘/夹爪）", "note": "工具结构与安装偏移待机器人软件组提供" },
+    "io": {
+      "digital_outputs": [
+        { "id": "DO_GRIPPER_CLOSE", "address": null, "default": false, "note": "地址待 I/O 表" },
+        { "id": "DO_GRIPPER_OPEN", "address": null, "default": false, "note": "地址待 I/O 表" }
+      ],
+      "digital_inputs": [
+        { "id": "DI_GRIPPER_CLOSED", "address": null, "note": "地址待 I/O 表" }
+      ],
+      "note": "信号 id 为占位，真实 I/O 表待机器人软件组提供"
+    },
+    "supported_features": [],
+    "completeness": "partial",
+    "missing_params": [
+      { "param": "kinematics.params (DH a/α/d/θ_offset)", "reason": "真实 FK 依赖", "owner": "机器人软件组（图纸/STEP 提取）" },
+      { "param": "tcp.position/rotation", "reason": "程序点位基准", "owner": "现场标定" },
+      { "param": "io 地址", "reason": "I/O 指令依赖", "owner": "机器人软件组" },
+      { "param": "controller.software_version", "reason": "后处理/指令版本", "owner": "机器人软件组" },
+      { "param": "tool.kind / 工具结构", "reason": "工具链", "owner": "机器人软件组" }
+    ],
+    "source": "manual",
+    "note": "确认项来自官方手册（码垛系列本体使用说明书 表3.1，第44页）；DH/TCP/IO 为占位并在 missing_params 登记"
+  },
+  "process_task": {
+    "schema_version": "0.1.0",
+    "id": "process_task_conv_a_to_b",
+    "name": "传送带 A → 传送带 B 搬运任务",
+    "description": "ER60-2000 固定安装，从传送带 A（来料输送线）抓取工件，搬运并放置到传送带 B（出料输送线）。MVP 固定工具/TCP、固定姿态。",
+    "source": "mock",
+    "project_ref": "PRJ-ER60-001",
+    "robot_ref": "robot_er60",
+    "scene_ref": "scene_er60_conv_ab",
+    "tool_ref": "gripper_01",
+    "tcp_ref": "tcp_01",
+    "frame_ref": "world",
+    "steps": [
+      {
+        "step_id": "st_home",
+        "name": "回安全点",
+        "type": "home",
+        "motion": { "move_type": "joint", "joint_speed_pct": 30, "zone_mm": 50 },
+        "note": "安全点关节角待运动学与现场确认"
+      },
+      {
+        "step_id": "st_pick",
+        "name": "从传送带 A 抓取工件",
+        "type": "pick",
+        "depends_on": ["st_home"],
+        "station_ref": "conveyor_a",
+        "object_ref": "workpiece_01",
+        "tool_ref": "gripper_01",
+        "tcp_ref": "tcp_01",
+        "frame_ref": "world",
+        "position": [4400, 2200, 775],
+        "rotation": { "rotation_euler_zyx_deg": [180, 0, 0] },
+        "approach_direction": "top",
+        "approach_dist_mm": 100,
+        "depart_dist_mm": 100,
+        "motion": { "move_type": "linear", "linear_speed_mm_s": 200, "zone_mm": 20 },
+        "io_actions": [
+          { "action": "set_do", "signal": "DO_GRIPPER_CLOSE", "value": true },
+          { "action": "wait_di", "signal": "DI_GRIPPER_CLOSED", "value": true, "timeout_s": 2.0 }
+        ],
+        "note": "抓取点由 3D 视觉引导（本项目取料工位）；示例值为占位"
+      },
+      {
+        "step_id": "st_place",
+        "name": "放置到传送带 B",
+        "type": "place",
+        "depends_on": ["st_pick"],
+        "station_ref": "conveyor_b",
+        "object_ref": "workpiece_01",
+        "tool_ref": "gripper_01",
+        "tcp_ref": "tcp_01",
+        "frame_ref": "world",
+        "position": [4950, 4600, 675],
+        "rotation": { "rotation_euler_zyx_deg": [180, 0, 0] },
+        "approach_direction": "top",
+        "approach_dist_mm": 100,
+        "depart_dist_mm": 100,
+        "motion": { "move_type": "linear", "linear_speed_mm_s": 200, "zone_mm": 20 },
+        "io_actions": [
+          { "action": "set_do", "signal": "DO_GRIPPER_OPEN", "value": true }
+        ],
+        "note": "放置点为示例占位"
+      }
+    ],
+    "constraints": {
+      "target_cycle_time_s": 8.0,
+      "max_cycle_time_s": 12.0,
+      "reachability": true,
+      "safety": true,
+      "note": "节拍为示例占位，验收口径待用户确认"
+    }
+  },
+  "scene": {
+    "schema_version": "0.1.0",
+    "name": "scene_er60_conv_ab",
+    "description": "ER60-2000 传送带A→传送带B 最小场景（Demo；真实布局见 output/scene.json）",
+    "source": "manual",
+    "units": { "length": "mm", "angle": "deg", "mass": "kg", "time": "s" },
+    "world_frame": {
+      "id": "world",
+      "position": [0, 0, 0],
+      "rotation_euler_zyx_deg": [0, 0, 0],
+      "convention": "right_handed_z_up"
+    },
+    "objects": [
+      {
+        "id": "robot_er60",
+        "type": "robot",
+        "name": "ER60-2000-PL 码垛机器人",
+        "parent": "world",
+        "position": [4400, 3300, 0],
+        "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+        "source": "manual",
+        "data_class": "REAL_CAD",
+        "model": "/assets/robot/er60-2000-pl/robot.glb",
+        "properties": {
+          "device_type": "码垛机器人",
+          "shape": "glb",
+          "orientation": "UNRESOLVED",
+          "cad_to_world": { "scale": [1000, 1000, 1000], "z_offset_mm": 372.0 },
+          "working_envelope": { "radius_mm": 2010, "height_mm": 1730, "base_height_mm": 550, "source": "REAL_CAD" },
+          "note": "4轴/60kg/臂展2000mm"
+        }
+      },
+      {
+        "id": "conveyor_a",
+        "type": "conveyor",
+        "name": "来料输送线（传送带 A）",
+        "parent": "world",
+        "position": [4400, 1300, 325],
+        "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+        "dimensions": [600, 2600, 650],
+        "source": "manual",
+        "data_class": "REAL_LAYOUT",
+        "model": "box",
+        "properties": { "device_type": "来料输送线", "shape": "box", "orientation": "UNRESOLVED", "note": "变频调速含挡停" }
+      },
+      {
+        "id": "conveyor_b",
+        "type": "conveyor",
+        "name": "出料输送线（传送带 B）",
+        "parent": "world",
+        "position": [4950, 4600, 300],
+        "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+        "dimensions": [5900, 1400, 600],
+        "source": "mock",
+        "data_class": "MOCK",
+        "model": "box",
+        "properties": { "device_type": "出料输送线", "shape": "box", "orientation": "UNRESOLVED", "note": "出料带位置为示例占位，真实位置待建模组" }
+      },
+      {
+        "id": "workpiece_01",
+        "type": "product",
+        "name": "纸箱工件",
+        "parent": "world",
+        "position": [4400, 2200, 775],
+        "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+        "dimensions": [400, 300, 250],
+        "source": "mock",
+        "data_class": "MOCK",
+        "model": "box",
+        "properties": { "note": "MOCK 工件，位于取料工位上方；真实位姿由 3D 视觉引导" }
+      },
+      {
+        "id": "gripper_01",
+        "type": "gripper",
+        "name": "平行夹爪",
+        "parent": "world",
+        "position": [4400, 3300, 900],
+        "rotation": { "rotation_euler_zyx_deg": [0, 0, 180] },
+        "source": "mock",
+        "data_class": "MOCK",
+        "model": "gripper",
+        "properties": {
+          "gripper": { "body": { "length": 300, "width": 180, "height": 100 }, "finger": { "length": 180, "width": 30, "height": 80 }, "opening": 350 },
+          "note": "MOCK 夹爪；真实工具结构与安装偏移待机器人软件组"
+        }
+      }
+    ],
+    "frames": [
+      {
+        "id": "robot_base",
+        "type": "reference_frame",
+        "parent": "world",
+        "position": [4400, 3300, 0],
+        "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+        "properties": { "note": "机器人底座中心（J1 轴）" }
+      },
+      {
+        "id": "tcp_01",
+        "type": "reference_frame",
+        "parent": "robot_flange",
+        "position": [0, 0, 0],
+        "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+        "properties": { "trusted": false, "status": "unresolved" }
+      }
+    ],
+    "constraints": {
+      "work_envelope": { "center": [4400, 3300, 0], "radius_mm": 2010.0 }
+    }
+  },
+  "options": {
+    "program_name": "ER60_CONV_A_B",
+    "language": "iER",
+    "language_version": "待确认",
+    "comment_style": "待 iER 手册确认",
+    "note": "MVP：固定工具/TCP、固定姿态，不启用视觉识别与自动标定"
+  }
+}

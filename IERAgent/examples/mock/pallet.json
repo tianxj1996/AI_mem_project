@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "id": "pallet_01",
+  "name": "码垛托盘",
+  "type": "pallet",
+  "parent": "world",
+  "position": [5100, 1500, 75],
+  "rotation": { "rotation_euler_zyx_deg": [0, 0, 0] },
+  "dimensions": [1200, 1000, 150],
+  "model": "box",
+  "source": "mock",
+  "properties": {
+    "pallet_frame": {
+      "id": "pallet_frame",
+      "parent": "world",
+      "position": [4500, 1000, 150],
+      "rotation_euler_zyx_deg": [0, 0, 0],
+      "note": "托盘左下角上表面，用于码垛 pattern 索引（first_box_offset 相对此点）"
+    },
+    "note": "MOCK：1200x1000x150 mm 托盘。position=包围盒中心 [5100,1500,75]，顶面 Z=150（75+75），占地 X[4500,5700]·Y[1000,2000]。"
+  }
+}
