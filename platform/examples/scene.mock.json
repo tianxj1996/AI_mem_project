@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1.0",
+  "name": "palletizing",
+  "source": "mock",
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "mass": "kg",
+    "time": "s"
+  },
+  "world_frame": {
+    "id": "world",
+    "convention": "right_handed_z_up",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation_euler_zyx_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "objects": [
+    {
+      "id": "robot_1",
+      "type": "robot",
+      "parent": "world",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": {
+        "rotation_euler_zyx_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "source": "mock"
+    }
+  ]
+}

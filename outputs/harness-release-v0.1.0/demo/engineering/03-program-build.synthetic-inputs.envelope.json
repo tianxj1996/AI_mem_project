@@ -1,0 +1,86 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_e5d1c3a5dba1498184876dcba79640b1",
+  "invocation_id": "invocation_e5d1c3a5dba1498184876dcba79640b1",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "program_ir",
+      "artifact": {
+        "artifact_id": "artifact_9424cab16fdc409db778cf26debdae2c",
+        "sha256": "2647206f806c69dce6b1efb5ecc1846fa4bb16b1b9d7591e90856797accfc926",
+        "media_type": "application/json",
+        "size_bytes": 2787
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "reachability",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "collision",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "joint_limits",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "tcp_calibration",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "payload",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "io_sequence",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "cycle_time",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "controller_compatibility",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Draft IR has not been simulated or commissioned",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:19.966832+00:00"
+}

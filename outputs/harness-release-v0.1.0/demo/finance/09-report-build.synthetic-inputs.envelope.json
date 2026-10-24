@@ -1,0 +1,38 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_27efcc9e1bf2441e9cb71e67b4b9979f",
+  "invocation_id": "invocation_27efcc9e1bf2441e9cb71e67b4b9979f",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "report",
+      "artifact": {
+        "artifact_id": "artifact_d66fb91cb3d74fa4836a4699b6b93f17",
+        "sha256": "ac46a544896d952e06ec8dd9496feba3e8ff6ff8f9e580c92462aca02936b685",
+        "media_type": "text/markdown",
+        "size_bytes": 671
+      }
+    },
+    {
+      "role": "report_manifest",
+      "artifact": {
+        "artifact_id": "artifact_c46e7b82147f424db6d89ca662fba67c",
+        "sha256": "d1cbda5544e145c8b0bf39a21da3e4b02f300835746b72ea0cb44cb5b6baebc4",
+        "media_type": "application/json",
+        "size_bytes": 1166
+      }
+    }
+  ],
+  "domain_checks": [],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:20.152074+00:00"
+}

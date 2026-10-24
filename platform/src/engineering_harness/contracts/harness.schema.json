@@ -1,0 +1,1079 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-engineering:harness:1.0.0",
+  "title": "AI Engineering Harness Common Contracts - proposed v1",
+  "description": "Internal envelopes. IDs and authorization context are injected by trusted services. Domain authorization and content validity require separate checks.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/BaselineManifest"
+    },
+    {
+      "$ref": "#/$defs/ToolRequest"
+    },
+    {
+      "$ref": "#/$defs/ToolResult"
+    },
+    {
+      "$ref": "#/$defs/ApprovalDecision"
+    },
+    {
+      "$ref": "#/$defs/EventEnvelope"
+    },
+    {
+      "$ref": "#/$defs/PublicationManifest"
+    }
+  ],
+  "$defs": {
+    "ArtifactRef": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "size_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "ArtifactBinding": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "$ref": "#/$defs/ArtifactRef"
+        }
+      },
+      "required": [
+        "role",
+        "artifact"
+      ],
+      "additionalProperties": false
+    },
+    "Context": {
+      "type": "object",
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "baseline_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "trace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "policy_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "project_id",
+        "baseline_id",
+        "task_id",
+        "run_id",
+        "actor_id",
+        "trace_id",
+        "policy_snapshot_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "MissingField": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "field",
+        "owner_role",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "DomainCheck": {
+      "type": "object",
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          }
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "scope",
+        "reason",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "POLICY",
+            "TRANSIENT",
+            "PERMANENT",
+            "OUTCOME_UNKNOWN"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "category",
+        "message",
+        "retryable",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    "ExternalJob": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "job_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "provider_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "provider",
+        "job_id",
+        "provider_status"
+      ],
+      "additionalProperties": false
+    },
+    "Budget": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "const": "CNY"
+        },
+        "max_cost": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "max_duration_s": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "currency",
+        "max_cost",
+        "max_duration_s"
+      ],
+      "additionalProperties": false
+    },
+    "ToolIdentity": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z]+\\.[a-z_]+$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "BaselineManifest": {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "baseline_manifest"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "baseline_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "parent_baseline_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_kind": {
+          "enum": [
+            "INITIAL",
+            "STAGE_EXTENSION",
+            "DESIGN_CHANGE",
+            "DATA_CORRECTION",
+            "FINANCE_CONDITION"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactBinding"
+          },
+          "minItems": 1
+        },
+        "fact_revision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        },
+        "rule_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "contract_type",
+        "schema_version",
+        "tenant_id",
+        "project_id",
+        "baseline_id",
+        "parent_baseline_id",
+        "change_kind",
+        "purpose",
+        "inputs",
+        "fact_revision_ids",
+        "rule_versions",
+        "created_at",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "ToolRequest": {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "tool_request"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "invocation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 256
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "tool": {
+          "$ref": "#/$defs/ToolIdentity"
+        },
+        "input_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactBinding"
+          },
+          "uniqueItems": true
+        },
+        "params": {
+          "type": "object"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "contract_type",
+        "schema_version",
+        "request_id",
+        "invocation_id",
+        "idempotency_key",
+        "input_fingerprint",
+        "attempt",
+        "context",
+        "tool",
+        "input_refs",
+        "params",
+        "budget",
+        "deadline"
+      ],
+      "additionalProperties": false
+    },
+    "ToolResult": {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "tool_result"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "invocation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "enum": [
+            "SUCCEEDED",
+            "FAILED",
+            "ACCEPTED",
+            "UNKNOWN"
+          ]
+        },
+        "execution_mode": {
+          "enum": [
+            "mock",
+            "replay",
+            "live"
+          ]
+        },
+        "evidence_class": {
+          "enum": [
+            "MOCK",
+            "PROVIDED",
+            "ENGINEERING_SIMULATION",
+            "CONTROLLER_VERIFIED",
+            "FIELD_MEASURED"
+          ]
+        },
+        "output_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactBinding"
+          },
+          "uniqueItems": true
+        },
+        "domain_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DomainCheck"
+          },
+          "uniqueItems": true
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MissingField"
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Error"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "external_job": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalJob"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "const": "CNY"
+            },
+            "actual_cost": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "currency",
+            "actual_cost"
+          ],
+          "additionalProperties": false
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "contract_type",
+        "schema_version",
+        "request_id",
+        "invocation_id",
+        "status",
+        "execution_mode",
+        "evidence_class",
+        "output_refs",
+        "domain_checks",
+        "missing_fields",
+        "error",
+        "external_job",
+        "usage",
+        "completed_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ACCEPTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "external_job": {
+                "$ref": "#/$defs/ExternalJob"
+              },
+              "completed_at": {
+                "type": "null"
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "$ref": "#/$defs/Error"
+              },
+              "completed_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/Error"
+                  },
+                  {
+                    "properties": {
+                      "category": {
+                        "const": "OUTCOME_UNKNOWN"
+                      },
+                      "retryable": {
+                        "const": false
+                      }
+                    }
+                  }
+                ]
+              },
+              "completed_at": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "SUCCEEDED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "type": "null"
+              },
+              "completed_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_mode": {
+                "const": "mock"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_class": {
+                "const": "MOCK"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "error": {
+                "type": "object",
+                "required": [
+                  "category"
+                ],
+                "properties": {
+                  "category": {
+                    "const": "OUTCOME_UNKNOWN"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "UNKNOWN"
+              },
+              "error": {
+                "properties": {
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ApprovalDecision": {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "approval_decision"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "review_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "decision": {
+          "enum": [
+            "APPROVE",
+            "REJECT",
+            "REQUEST_CHANGES"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactBinding"
+          },
+          "minItems": 1
+        },
+        "target_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dependency_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "expected_row_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "contract_type",
+        "schema_version",
+        "review_id",
+        "context",
+        "decision",
+        "targets",
+        "target_manifest_sha256",
+        "dependency_fingerprint",
+        "expected_row_version",
+        "reviewer_id",
+        "comment",
+        "decided_at"
+      ],
+      "additionalProperties": false
+    },
+    "EventEnvelope": {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "event_envelope"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "aggregate_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aggregate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "aggregate_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "trace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "contract_type",
+        "schema_version",
+        "event_id",
+        "event_type",
+        "occurred_at",
+        "tenant_id",
+        "project_id",
+        "aggregate_type",
+        "aggregate_id",
+        "aggregate_version",
+        "actor_id",
+        "trace_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "PublicationManifest": {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "publication_manifest"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "publication_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target_baseline_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "release_status": {
+          "enum": [
+            "DRAFT",
+            "READY"
+          ]
+        },
+        "audience": {
+          "enum": [
+            "internal",
+            "customer",
+            "bank"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact": {
+                "$ref": "#/$defs/ArtifactRef"
+              },
+              "generated_from_baseline_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "dependency_fingerprint": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "review_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reuse_record_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "role",
+              "artifact",
+              "generated_from_baseline_id",
+              "dependency_fingerprint",
+              "review_id",
+              "reuse_record_id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "authorization_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "contract_type",
+        "schema_version",
+        "publication_id",
+        "tenant_id",
+        "project_id",
+        "target_baseline_id",
+        "release_status",
+        "audience",
+        "items",
+        "authorization_ref",
+        "created_at",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "release_status": {
+                "const": "READY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "properties": {
+                    "review_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "release_status": {
+                "const": "READY"
+              },
+              "audience": {
+                "enum": [
+                  "customer",
+                  "bank"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "authorization_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

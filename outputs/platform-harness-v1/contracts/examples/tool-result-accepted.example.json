@@ -1,0 +1,23 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "request_demo_video",
+  "invocation_id": "invocation_demo_video",
+  "status": "ACCEPTED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [],
+  "domain_checks": [],
+  "missing_fields": [],
+  "error": null,
+  "external_job": {
+    "provider": "fixture_provider_not_called",
+    "job_id": "job_demo_001",
+    "provider_status": "queued"
+  },
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": null
+  },
+  "completed_at": null
+}

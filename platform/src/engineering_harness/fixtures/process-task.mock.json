@@ -1,0 +1,44 @@
+{
+  "home_joint_deg": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "pick_pose": {
+    "position": [
+      500,
+      0,
+      400
+    ],
+    "rotation_euler_zyx_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "place_pose": {
+    "position": [
+      1000,
+      0,
+      400
+    ],
+    "rotation_euler_zyx_deg": [
+      0,
+      0,
+      90
+    ]
+  },
+  "approach_mm": 100,
+  "depart_mm": 100,
+  "linear_speed_mm_s": 200,
+  "joint_speed_pct": 20,
+  "zone_mm": 0,
+  "tool_ref": "gripper_1",
+  "grasp_timeout_s": 2.0,
+  "io_map": {
+    "grasp_do": "DO[1]",
+    "release_do": "DO[2]",
+    "grasp_confirm_di": "DI[1]"
+  }
+}

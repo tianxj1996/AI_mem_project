@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-10-24T03:13:35.868558+00:00",
+  "scope": "Specification contracts and synthetic fixtures only; no platform, provider, engineering or finance integration tests executed.",
+  "summary": {
+    "checks": 70,
+    "passed": 70,
+    "failed": 0,
+    "positive_examples": 8,
+    "registered_proposed_tools": 17,
+    "workflow_nodes": 10
+  },
+  "checks": [
+    {
+      "name": "schema.meta_validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.baseline.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.event.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.publication-draft.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.review-decision.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.tool-request.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.tool-result-accepted.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.tool-result-mock.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "positive.tool-result-unknown.example.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative.missing_tenant",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.unknown_context_field",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.missing_idempotency_key",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.numeric_money",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.exponent_money",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.bad_artifact_hash",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.negative_asset_size",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.zero_attempt",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.bad_deadline",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.accepted_without_job",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.failed_without_error",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.unknown_blind_retry",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.unknown_disguised_as_retryable_failure",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.mock_claims_engineering",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.unknown_check_status",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.empty_review_target",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.invalid_event_version",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.ready_publication_without_review",
+      "passed": true,
+      "detail": "Expected schema rejection"
+    },
+    {
+      "name": "negative.customer_publication_without_authorization",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.unique_names",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.params_schemas",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.proposed_status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.request_params",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative.unregistered_physical_mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.request_input_roles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.validated_emit_requires_frozen_ir",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative.validated_emit_with_only_draft_inputs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.input_role_cardinality",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative.conflicting_duplicate_input_role",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result.unique_check_ids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative.conflicting_duplicate_check_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "registry.paid_submit_one_attempt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.unique_nodes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.known_tools",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.known_dependencies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.acyclic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.review_gates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.io_contracts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.no_automatic_external_submission",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workflow.run_state_vocabulary",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture.content_hash.fixtures/scene.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture.content_hash.fixtures/robot.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture.content_hash.fixtures/program.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture.content_hash.fixtures/simulation.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline.fixture_manifest_digest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline.resolved_fixture_refs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "publication.fixture_manifest_digest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "request.fixture_fingerprint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "request_result.correlation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.mock_blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.mock_booleans_do_not_override_evidence_class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.synthetic_success_shape_accepted",
+      "passed": true,
+      "detail": "Synthetic predicate example only, not real engineering evidence"
+    },
+    {
+      "name": "policy_example.failed_does_not_pass_engineering_gate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.accepted_does_not_pass_engineering_gate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.unknown_does_not_pass_engineering_gate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.duplicate_conflicting_check_not_last_wins",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "review.fixture_dependency_digest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "review.fixture_targets_digest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.changed_review_target_detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.ancestor_reuse_stage_extension",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "policy_example.design_change_invalidates",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

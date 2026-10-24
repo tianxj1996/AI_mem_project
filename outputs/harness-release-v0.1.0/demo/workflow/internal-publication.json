@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "project_bc708eb15b8e4b34af2b9245490af6e8",
+  "baseline_id": "baseline_597da9956b1f45ecb2a26017cf9a250e",
+  "audience": "internal",
+  "bindings": [
+    {
+      "role": "application_evidence",
+      "artifact": {
+        "artifact_id": "artifact_88903a7c30c04ca69eae7d4643c0ddbb",
+        "sha256": "b019a9153fa576f0eec41e172e1967ae91de570ed57854dd8246c7f4b2ef30bb",
+        "media_type": "application/json",
+        "size_bytes": 642
+      }
+    },
+    {
+      "role": "application_package",
+      "artifact": {
+        "artifact_id": "artifact_0548a647111543b892c868f9e30f91d7",
+        "sha256": "774d9b1eacb1f2268a824ba785b7d9814d9fdd2025d85049edc68d50ed891da3",
+        "media_type": "application/json",
+        "size_bytes": 632
+      }
+    },
+    {
+      "role": "approved_video",
+      "artifact": {
+        "artifact_id": "artifact_2a6a9ed27c114c1e9942750a1ca2341d",
+        "sha256": "974ec4ed752608d4be8a452c4588cd0ed0e499be6365495b83d019535a0f6e10",
+        "media_type": "application/json",
+        "size_bytes": 629
+      }
+    },
+    {
+      "role": "bom",
+      "artifact": {
+        "artifact_id": "artifact_104d6d9e90fa4eb8a881759d3ff4ba40",
+        "sha256": "58556af0b4f53955c336ee3dc3e283f390c6ab4b140ef4f83bdac3bccdb790b6",
+        "media_type": "application/json",
+        "size_bytes": 618
+      }
+    },
+    {
+      "role": "cashflow_result",
+      "artifact": {
+        "artifact_id": "artifact_cd946912baab4965a44269d10c3b3bcc",
+        "sha256": "73f079a522bb686167daeb69d054927d9085f694efd7a5a3c5f776964fdd252f",
+        "media_type": "application/json",
+        "size_bytes": 627
+      }
+    },
+    {
+      "role": "cost_result",
+      "artifact": {
+        "artifact_id": "artifact_db1d26e58f0f4fd89ea33c89e1d593c9",
+        "sha256": "a7ca4f078d11d8bc262355d9807065afed88abb235198fbb129404f8dbcdff2a",
+        "media_type": "application/json",
+        "size_bytes": 623
+      }
+    },
+    {
+      "role": "debt_schedule",
+      "artifact": {
+        "artifact_id": "artifact_87d370946da5465baf7429f451a7f9f5",
+        "sha256": "5a9b9c9d02be3335b9b1e807661af47eeea014a82bb0adb98054aeed8e46c407",
+        "media_type": "application/json",
+        "size_bytes": 636
+      }
+    },
+    {
+      "role": "drawdown_plan",
+      "artifact": {
+        "artifact_id": "artifact_970291d24f3f479599c35d0a465a80e7",
+        "sha256": "fb66f10c34d65191c6393910d57a19116aae38609b2cc60c9039c4ff2241fd5e",
+        "media_type": "application/json",
+        "size_bytes": 625
+      }
+    },
+    {
+      "role": "engineering_review",
+      "artifact": {
+        "artifact_id": "artifact_14a87e9a6d694fd0b67f7c7726e80d18",
+        "sha256": "9b18c31a2fa877738ffb3c8a40d80e6e5b272a357984e826e7a46ad454c6c8bf",
+        "media_type": "application/json",
+        "size_bytes": 638
+      }
+    },
+    {
+      "role": "final_cashflow_result",
+      "artifact": {
+        "artifact_id": "artifact_68afd993be3544049c967724a9f459ed",
+        "sha256": "9f3033d52986a1f97c0885ba6b2b695d6c7dacef1b5207f9bc826e814bf42acd",
+        "media_type": "application/json",
+        "size_bytes": 644
+      }
+    },
+    {
+      "role": "final_cost_result",
+      "artifact": {
+        "artifact_id": "artifact_b94fb8b38a284173890e2d665b69daf0",
+        "sha256": "2bd0b3979702c453442ebb6e0e6d867051734a4cbcc0a65e61d0977e43509d37",
+        "media_type": "application/json",
+        "size_bytes": 640
+      }
+    },
+    {
+      "role": "funding_need",
+      "artifact": {
+        "artifact_id": "artifact_b4ed23c66d0e400abd5d646744e159cc",
+        "sha256": "95ef07f3f272fb245cfb0a3f19cb8984b60a0d5e8e8eaa62719f13ad215f606e",
+        "media_type": "application/json",
+        "size_bytes": 624
+      }
+    },
+    {
+      "role": "loan_match_result",
+      "artifact": {
+        "artifact_id": "artifact_e6a2393a9a544d7f91734b320cc22335",
+        "sha256": "c2cbcb949e66dea6d5178e8807d4dd0f2ca7aaf772d9354a721a1fd8766493ad",
+        "media_type": "application/json",
+        "size_bytes": 629
+      }
+    },
+    {
+      "role": "loan_terms",
+      "artifact": {
+        "artifact_id": "artifact_ce4e6d1aa5234e6fbc14ca15dc8a29ca",
+        "sha256": "a04a3e2bc767b77bb52887808424719efed81e6d3b272a8653a7be1d16a05354",
+        "media_type": "application/json",
+        "size_bytes": 622
+      }
+    },
+    {
+      "role": "model_manifest",
+      "artifact": {
+        "artifact_id": "artifact_60bb57e709204e558c164c3990db98c0",
+        "sha256": "65dea3783de8d774f2675563eb01534bf6617a8f88b2f38e7b928d5e151332a9",
+        "media_type": "application/json",
+        "size_bytes": 629
+      }
+    },
+    {
+      "role": "process_task",
+      "artifact": {
+        "artifact_id": "artifact_6202bd625b1a41dea3e181fb8c1129cf",
+        "sha256": "e7d58db046bc397477edc6fece387d46c923864fb6dc6852ffcda80d79338ee8",
+        "media_type": "application/json",
+        "size_bytes": 627
+      }
+    },
+    {
+      "role": "program_ir",
+      "artifact": {
+        "artifact_id": "artifact_22c6fca94f5c4bc9a2970ed2bf397426",
+        "sha256": "90f30690f9a5a3dcda170ced0605a1d860dcd0696be68a3b4e58e2446d61c0f4",
+        "media_type": "application/json",
+        "size_bytes": 630
+      }
+    },
+    {
+      "role": "report",
+      "artifact": {
+        "artifact_id": "artifact_a906e780a82b4eff8665534f59844bf9",
+        "sha256": "c7f8037ce2e25737ffe5a24a8dcd36c1e03a7ae3c084fed773aec9f93ef2da84",
+        "media_type": "application/json",
+        "size_bytes": 619
+      }
+    },
+    {
+      "role": "report_manifest",
+      "artifact": {
+        "artifact_id": "artifact_55f0b29edb374b329d51a2f4566327ed",
+        "sha256": "3a288cde972ac8f800647e16a4a557bd3add960ea95a90913011de8e57e6099f",
+        "media_type": "application/json",
+        "size_bytes": 628
+      }
+    },
+    {
+      "role": "requirements",
+      "artifact": {
+        "artifact_id": "artifact_31c7b7d790174f0b8dfa8ed2be35db12",
+        "sha256": "afabee5705066e3f7a15d1249b3eef9fa63e81adc2ec10e193a7bb84e7da9a80",
+        "media_type": "application/json",
+        "size_bytes": 626
+      }
+    },
+    {
+      "role": "scene",
+      "artifact": {
+        "artifact_id": "artifact_5d50a2c7578245fab663e17debeb1108",
+        "sha256": "c5a2a2e7853ce1b5428fd1ef04287e527d10897675e75cf8e83217e577612e65",
+        "media_type": "application/json",
+        "size_bytes": 620
+      }
+    },
+    {
+      "role": "simulation_result",
+      "artifact": {
+        "artifact_id": "artifact_c4d76fda2446426cbe60ad0ed1e30407",
+        "sha256": "4ceb0170b54b217bdeee1e09ec0a3ee87be9a31aeca75f42f901c78cf4c50595",
+        "media_type": "application/json",
+        "size_bytes": 637
+      }
+    },
+    {
+      "role": "simulation_video",
+      "artifact": {
+        "artifact_id": "artifact_d5782c01646b416d8649b1d778aa619d",
+        "sha256": "22df21b1158146df074e206b2d25b0a92f64c6226e7ae00aedab5ab61832e0fd",
+        "media_type": "application/json",
+        "size_bytes": 636
+      }
+    },
+    {
+      "role": "survey_dataset",
+      "artifact": {
+        "artifact_id": "artifact_a4874ae0c1724b35a9b8b8cb8291ca55",
+        "sha256": "ff25448058c65fddd4019d74f3f947bd8a98e69a279553d2ffda0702bee11af6",
+        "media_type": "application/json",
+        "size_bytes": 622
+      }
+    },
+    {
+      "role": "survey_report",
+      "artifact": {
+        "artifact_id": "artifact_596d0f1dcfa346508bec098d9c47c830",
+        "sha256": "d8a9e0f0f4c6ee338da636528c6e7c81f06c652136e527d4b2178d6927222425",
+        "media_type": "application/json",
+        "size_bytes": 621
+      }
+    },
+    {
+      "role": "technical_package",
+      "artifact": {
+        "artifact_id": "artifact_ee965ecbd9e048ec917a8e1ead9fabb4",
+        "sha256": "ec9a7ec4bd9d3d060abb5fbde1d093c1faa38e97ff762d7a8596d0088ded2b11",
+        "media_type": "application/json",
+        "size_bytes": 632
+      }
+    },
+    {
+      "role": "trajectory",
+      "artifact": {
+        "artifact_id": "artifact_8af648262f4043029ba65e452f26ce8a",
+        "sha256": "5b0743cddb6d990b6404ea3bc0171925eda3b4ae71142b253990504ec3da5c17",
+        "media_type": "application/json",
+        "size_bytes": 630
+      }
+    }
+  ],
+  "review_ids": [
+    "review_3c52a9e43f4c4e94bf7087283eff9c09",
+    "review_431c6fcfffcd4f59b5c45ae65d8b8311",
+    "review_a6edf3a41d554cf38c3e5c887c0a356d",
+    "review_7a7bef356e5d4bd3bacb9a629755bdac",
+    "review_8be36e4c0d07415a8286042f9b1c9164",
+    "review_f8e6343a6c8b4df7b61e30d0b95b3172",
+    "review_6fad09bb88ff4564a433d0b485a47791",
+    "review_724452ad544d49ea909cd6f42d6623d8",
+    "review_05c3acaf4c0649fda0356731fa82eb12",
+    "review_b0ec21fc0785419598cff16fbff517b1"
+  ],
+  "created_by": "user_665d240c2dd049d0b0dbd8b940eb7862",
+  "created_at": "2026-10-24T04:02:20.300077+00:00",
+  "demo_only": true,
+  "disclaimer": "AI 视频仅用于视觉说明；以工程证据和银行正式审批为准。",
+  "manifest_hash": "c6281ad772ffd5d4143258aefbd602c7dbb06f484ae067e30bf0caf5b21b8edc",
+  "delivery_status": "READY_FOR_MANUAL_DELIVERY",
+  "id": "publication_2c3fc5e331de467fbeb30164a4023481",
+  "kind": "publication",
+  "tenant_id": "tenant_9b53cbc00b3149e3a6520d99a64eab68",
+  "revision": 1,
+  "updated_at": "2026-10-24T04:02:20.300077+00:00"
+}

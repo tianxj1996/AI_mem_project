@@ -1,0 +1,37 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_5efef0b463ff418b8d4391ffe3705294",
+  "invocation_id": "invocation_5efef0b463ff418b8d4391ffe3705294",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "cashflow_result",
+      "artifact": {
+        "artifact_id": "artifact_75f2661f041640adae36da7fc176403b",
+        "sha256": "79078332581f527b5f7abcf14b218a25a0527a5844dc63f73610d61df8484273",
+        "media_type": "application/json",
+        "size_bytes": 6856
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "cashflow.capex_reconciliation",
+      "status": "PASS",
+      "reason": "Scheduled capex equals cost result",
+      "scope": "finance",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:20.091462+00:00"
+}

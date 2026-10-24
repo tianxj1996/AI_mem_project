@@ -1,0 +1,45 @@
+{
+  "contract_type": "baseline_manifest",
+  "schema_version": "1.0.0",
+  "tenant_id": "tenant_demo",
+  "project_id": "project_demo",
+  "baseline_id": "baseline_demo_003",
+  "parent_baseline_id": "baseline_demo_002",
+  "change_kind": "STAGE_EXTENSION",
+  "purpose": "contract_fixture_only",
+  "inputs": [
+    {
+      "role": "scene",
+      "artifact": {
+        "artifact_id": "artifact_demo_scene",
+        "sha256": "63ede5e0aa5ab6d708216934844ab2efc1b3d71ef6dd2da9bf053a1b4f01446c",
+        "media_type": "application/json",
+        "size_bytes": 157
+      }
+    },
+    {
+      "role": "robot_profile",
+      "artifact": {
+        "artifact_id": "artifact_demo_robot",
+        "sha256": "0456571205dc800d48a606f0591e560b73a7cbe4870b9bd18ba9466a6dff6623",
+        "media_type": "application/json",
+        "size_bytes": 138
+      }
+    },
+    {
+      "role": "program_ir",
+      "artifact": {
+        "artifact_id": "artifact_demo_program",
+        "sha256": "c8c77ea6eb0043a654027133fb92ab99217c49096faa5d1fd78e7af3331b26f8",
+        "media_type": "application/json",
+        "size_bytes": 85
+      }
+    }
+  ],
+  "fact_revision_ids": [],
+  "rule_versions": {
+    "engineering": "fixture-policy-v1"
+  },
+  "created_at": "2026-10-24T00:00:00Z",
+  "manifest_sha256": "452e2a6db0fa0ce967f4027dfb22955802f8894efabf060f5ebce808039b31ad"
+}

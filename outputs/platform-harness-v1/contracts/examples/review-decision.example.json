@@ -1,0 +1,33 @@
+{
+  "contract_type": "approval_decision",
+  "schema_version": "1.0.0",
+  "review_id": "review_demo_001",
+  "context": {
+    "tenant_id": "tenant_demo",
+    "project_id": "project_demo",
+    "baseline_id": "baseline_demo_003",
+    "task_id": "task_demo_004",
+    "run_id": "run_demo_001",
+    "actor_id": "service_demo_harness",
+    "trace_id": "trace_demo_001",
+    "policy_snapshot_sha256": "116108c75e4f2263a842b35fe0652d123c3830dd5ccb199f128c73f04f7a26c1"
+  },
+  "decision": "REJECT",
+  "targets": [
+    {
+      "role": "simulation_result",
+      "artifact": {
+        "artifact_id": "artifact_demo_simulation",
+        "sha256": "e4c84014dc235290d4fc3a1e8a84e1a6185f4c435407e97ec0e725680abdb435",
+        "media_type": "application/json",
+        "size_bytes": 148
+      }
+    }
+  ],
+  "target_manifest_sha256": "a9e0857bf77139b9390daf819bab85856408b847a33725946798edd3affac517",
+  "dependency_fingerprint": "4dc5dc9f199cb7268f2eeac873367340ceb50f800bc3571e6783e9603dfa496a",
+  "expected_row_version": 1,
+  "reviewer_id": "user_demo_engineer",
+  "comment": "Mock cannot pass engineering review.",
+  "decided_at": "2026-10-24T00:01:00Z"
+}

@@ -1,0 +1,95 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_fb1e0e18114b41b0bfa2dc4ef69c4e77",
+  "invocation_id": "invocation_fb1e0e18114b41b0bfa2dc4ef69c4e77",
+  "status": "SUCCEEDED",
+  "execution_mode": "mock",
+  "evidence_class": "MOCK",
+  "output_refs": [
+    {
+      "role": "simulation_result",
+      "artifact": {
+        "artifact_id": "artifact_c7967f399dd048aebd6412e1aaa88f5d",
+        "sha256": "7c1ae182070fb6dd8cd7392c39bf2ec254e84044eeb342417a08c66ad5dd15a2",
+        "media_type": "application/json",
+        "size_bytes": 2263
+      }
+    },
+    {
+      "role": "trajectory",
+      "artifact": {
+        "artifact_id": "artifact_b36f074f36a24ce5b81b6ba5962fff20",
+        "sha256": "615b1691edf4d57e6a63f7d7b88389ea24214363f4fd8284e2aebde05909b57f",
+        "media_type": "application/json",
+        "size_bytes": 1618
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "reachability",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "collision",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "joint_limits",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "tcp_calibration",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "payload",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "io_sequence",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "cycle_time",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "controller_compatibility",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Mock timings do not establish engineering validity",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:19.980131+00:00"
+}

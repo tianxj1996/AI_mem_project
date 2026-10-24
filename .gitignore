@@ -1,0 +1,13 @@
+.DS_Store
+/iERAgent.tar
+/platform/.venv/
+/.harness/
+/.harness-demo/
+/.work/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+**/.coverage
+**/htmlcov/
+/platform/.env
+/platform/build/

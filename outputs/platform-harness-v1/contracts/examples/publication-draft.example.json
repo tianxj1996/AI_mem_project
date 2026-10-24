@@ -1,0 +1,28 @@
+{
+  "contract_type": "publication_manifest",
+  "schema_version": "1.0.0",
+  "publication_id": "publication_demo_draft",
+  "tenant_id": "tenant_demo",
+  "project_id": "project_demo",
+  "target_baseline_id": "baseline_demo_004",
+  "release_status": "DRAFT",
+  "audience": "internal",
+  "authorization_ref": null,
+  "items": [
+    {
+      "role": "simulation_result",
+      "artifact": {
+        "artifact_id": "artifact_demo_simulation",
+        "sha256": "e4c84014dc235290d4fc3a1e8a84e1a6185f4c435407e97ec0e725680abdb435",
+        "media_type": "application/json",
+        "size_bytes": 148
+      },
+      "generated_from_baseline_id": "baseline_demo_003",
+      "dependency_fingerprint": "4dc5dc9f199cb7268f2eeac873367340ceb50f800bc3571e6783e9603dfa496a",
+      "review_id": null,
+      "reuse_record_id": null
+    }
+  ],
+  "created_at": "2026-10-24T00:02:00Z",
+  "manifest_sha256": "b54f48718e08c3bcc205bda63deaed183358107120d0604c151c70d1f7284d8e"
+}

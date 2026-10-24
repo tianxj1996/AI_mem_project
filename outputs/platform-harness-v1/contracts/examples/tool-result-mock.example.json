@@ -1,0 +1,64 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "request_demo_001",
+  "invocation_id": "invocation_demo_001",
+  "status": "SUCCEEDED",
+  "execution_mode": "mock",
+  "evidence_class": "MOCK",
+  "output_refs": [
+    {
+      "role": "simulation_result",
+      "artifact": {
+        "artifact_id": "artifact_demo_simulation",
+        "sha256": "e4c84014dc235290d4fc3a1e8a84e1a6185f4c435407e97ec0e725680abdb435",
+        "media_type": "application/json",
+        "size_bytes": 148
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "collision",
+      "status": "UNKNOWN",
+      "scope": "fixture",
+      "reason": "No engineering validation was executed.",
+      "evidence_refs": [
+        {
+          "artifact_id": "artifact_demo_simulation",
+          "sha256": "e4c84014dc235290d4fc3a1e8a84e1a6185f4c435407e97ec0e725680abdb435",
+          "media_type": "application/json",
+          "size_bytes": 148
+        }
+      ]
+    },
+    {
+      "check_id": "reachability",
+      "status": "UNKNOWN",
+      "scope": "fixture",
+      "reason": "No engineering validation was executed.",
+      "evidence_refs": [
+        {
+          "artifact_id": "artifact_demo_simulation",
+          "sha256": "e4c84014dc235290d4fc3a1e8a84e1a6185f4c435407e97ec0e725680abdb435",
+          "media_type": "application/json",
+          "size_bytes": 148
+        }
+      ]
+    }
+  ],
+  "missing_fields": [
+    {
+      "field": "robot.kinematics",
+      "owner_role": "control_engineer",
+      "reason": "fixture has no real parameters"
+    }
+  ],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T00:00:01Z"
+}

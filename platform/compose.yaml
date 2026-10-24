@@ -1,0 +1,43 @@
+# Deployment template: Docker/PostgreSQL integration has not been executed by
+# the local test suite. Pin reviewed image digests before an external rollout.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: harness
+      POSTGRES_USER: harness
+      POSTGRES_PASSWORD: ${HARNESS_DB_PASSWORD:?Set a database password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U harness -d harness"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment: &harness-env
+      HARNESS_ENV: pilot
+      HARNESS_DATA_DIR: /data
+      HARNESS_DATABASE_URL: ${HARNESS_DATABASE_URL:?Set postgresql+psycopg://harness:PASSWORD@db/harness with a URL-encoded password}
+    volumes:
+      - harness-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    build: .
+    command: [engineering-harness, worker]
+    environment: *harness-env
+    volumes:
+      - harness-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+volumes:
+  postgres-data:
+  harness-data:

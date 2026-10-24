@@ -1,0 +1,2 @@
+6ef10ff4626046cc8a46dd03343d760ef3b4fe312760eb84bde8a8b1eb58c2a5  AI工程科_完整Harness_v0.1.0.zip
+fdc1547612d58e30ea20337b19c688add0ef322783aab00e8c0ba20e2c0b3f5f  ai_engineering_harness-0.1.0-py3-none-any.whl

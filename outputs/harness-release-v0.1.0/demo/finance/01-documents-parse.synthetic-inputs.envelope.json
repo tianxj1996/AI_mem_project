@@ -1,0 +1,29 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_8ef654aa491748a8955543a1b6743b63",
+  "invocation_id": "invocation_8ef654aa491748a8955543a1b6743b63",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "extracted_document",
+      "artifact": {
+        "artifact_id": "artifact_acb50159660349e1809ef5ee1940e610",
+        "sha256": "f408abc30ea955771cc83eed2e4b01c5c716c1e1d49b3984f5758f0d39e55cfe",
+        "media_type": "application/json",
+        "size_bytes": 1701
+      }
+    }
+  ],
+  "domain_checks": [],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:20.011897+00:00"
+}

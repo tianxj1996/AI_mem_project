@@ -1,0 +1,1219 @@
+{
+  "schema_version": "1.0.0",
+  "environment": "demo",
+  "warning": "All values, identities, approvals, authorizations and bank products are synthetic. Zero hashes are placeholders, not verified citations. Do not use externally. Replace nested intermediate inputs with fresh produced artifacts in real orchestration.",
+  "steps": [
+    {
+      "tool": "documents.parse",
+      "params": {
+        "parser_profile": "utf8-structured-v1"
+      },
+      "inputs": {
+        "source": {
+          "site_id": "demo-site",
+          "request": "码垛线升级，所有数字均为合成测试数据。"
+        }
+      },
+      "expected_output_roles": [
+        "extracted_document"
+      ]
+    },
+    {
+      "tool": "knowledge.retrieve",
+      "params": {
+        "query": "码垛升级贷款",
+        "as_of": "2026-10-24T00:00:00Z",
+        "max_items": 5
+      },
+      "inputs": {},
+      "knowledge_records": [
+        {
+          "id": "demo-product-policy",
+          "source_artifact_id": "demo-policy",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "locator": "section:eligibility",
+          "text": "机械臂码垛产线升级贷款；本条为合成测试资料，不是真实银行产品。",
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "verification_status": "VERIFIED",
+          "tenant_id": "t1",
+          "project_id": "p1",
+          "classification": "INTERNAL"
+        }
+      ],
+      "expected_output_roles": [
+        "evidence_bundle"
+      ]
+    },
+    {
+      "tool": "survey.validate",
+      "params": {
+        "validation_profile": "structural-measurements-v1"
+      },
+      "inputs": {
+        "survey": {
+          "site_id": "demo-site",
+          "collected_at": "2026-10-24T00:00:00Z",
+          "collected_by": "DEMO_ONLY",
+          "method": "SYNTHETIC_FIXTURE",
+          "precision_note": "合成数据；无实测精度承诺。",
+          "frame": {
+            "id": "survey",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axes": [
+              "+X",
+              "+Y",
+              "+Z"
+            ],
+            "length_unit": "mm",
+            "reference_points": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1000,
+                0,
+                0
+              ],
+              [
+                0,
+                1000,
+                0
+              ]
+            ]
+          },
+          "workspace": {
+            "length": "6000",
+            "width": "5000",
+            "clear_height": "4000",
+            "unit": "mm"
+          },
+          "materials": [
+            {
+              "id": "box",
+              "length": {
+                "value": "400",
+                "unit": "mm",
+                "source_artifact_id": "demo-survey-source",
+                "source_locator": "synthetic:sample1",
+                "measured_at": "2026-10-24T00:00:00Z",
+                "uncertainty": null,
+                "confirmed_by": "DEMO_ONLY"
+              },
+              "width": {
+                "value": "300",
+                "unit": "mm",
+                "source_artifact_id": "demo-survey-source",
+                "source_locator": "synthetic:sample1",
+                "measured_at": "2026-10-24T00:00:00Z",
+                "uncertainty": null,
+                "confirmed_by": "DEMO_ONLY"
+              },
+              "height": {
+                "value": "250",
+                "unit": "mm",
+                "source_artifact_id": "demo-survey-source",
+                "source_locator": "synthetic:sample1",
+                "measured_at": "2026-10-24T00:00:00Z",
+                "uncertainty": null,
+                "confirmed_by": "DEMO_ONLY"
+              },
+              "mass": {
+                "value": "10",
+                "unit": "kg",
+                "source_artifact_id": "demo-survey-source",
+                "source_locator": "synthetic:sample1",
+                "measured_at": "2026-10-24T00:00:00Z",
+                "uncertainty": null,
+                "confirmed_by": "DEMO_ONLY"
+              }
+            }
+          ],
+          "pallet": {
+            "length": "1200",
+            "width": "1000",
+            "height": "150",
+            "unit": "mm",
+            "max_load_kg": "1000"
+          },
+          "arrival": {
+            "peak_items_per_hour": "600",
+            "sample_window_minutes": "60"
+          },
+          "operating_baseline": {
+            "shifts_per_day": 1,
+            "hours_per_shift": "8",
+            "workers": 2
+          },
+          "utilities": {
+            "electric": "DEMO_TO_CONFIRM",
+            "air": "DEMO_TO_CONFIRM"
+          },
+          "attachments": [
+            {
+              "artifact_id": "demo-survey-source",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "conveyor",
+              "frame_id": "survey"
+            }
+          ]
+        }
+      },
+      "expected_output_roles": [
+        "survey_report"
+      ]
+    },
+    {
+      "tool": "cost.calculate",
+      "params": {
+        "scenario_id": "base",
+        "calculation_policy": "domain-finance-v1"
+      },
+      "inputs": {
+        "bom": {
+          "items": [
+            {
+              "id": "robot",
+              "quantity": "2",
+              "unit": "ea"
+            }
+          ]
+        },
+        "quotes": {
+          "items": [
+            {
+              "id": "q1",
+              "bom_item_id": "robot",
+              "unit": "ea",
+              "unit_price": "60000",
+              "tax_rate": "0",
+              "price_basis": "NET",
+              "currency": "CNY",
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-12-31",
+              "scope_codes": [
+                "hardware"
+              ]
+            }
+          ]
+        },
+        "cost_parameters": {
+          "currency": "CNY",
+          "as_of": "2026-10-24",
+          "tax_policy": {
+            "recoverable": false
+          },
+          "items": [
+            {
+              "id": "equipment",
+              "pricing_method": "QUANTITY_UNIT_PRICE",
+              "bom_item_id": "robot",
+              "quote_id": "q1"
+            }
+          ]
+        }
+      },
+      "expected_output_roles": [
+        "cost_result"
+      ]
+    },
+    {
+      "tool": "loan.schedule",
+      "params": {
+        "scenario_id": "base",
+        "calculation_policy": "domain-finance-v1"
+      },
+      "inputs": {
+        "loan_terms": {
+          "principal": "120000",
+          "annual_rate": "0.12",
+          "term_months": 12,
+          "principal_grace_months": 2,
+          "repayment_method": "EQUAL_PRINCIPAL",
+          "interest_convention": "NOMINAL_MONTHLY",
+          "currency": "CNY"
+        },
+        "drawdown_plan": {
+          "drawdowns": [
+            {
+              "month": 0,
+              "amount": "120000"
+            }
+          ]
+        }
+      },
+      "expected_output_roles": [
+        "debt_schedule"
+      ]
+    },
+    {
+      "tool": "cashflow.calculate",
+      "params": {
+        "scenario_id": "base",
+        "calculation_policy": "domain-finance-v1"
+      },
+      "inputs": {
+        "cost_result": {
+          "currency": "CNY",
+          "scenario_id": "base",
+          "complete": true,
+          "rounding": "ROUND_HALF_UP; each leaf net/tax rounded to currency cents",
+          "tax_recoverable": false,
+          "known_subtotal": {
+            "net": "120000.00",
+            "tax": "0.00",
+            "gross": "120000.00",
+            "investment": "120000.00"
+          },
+          "total_investment": "120000.00",
+          "items": [
+            {
+              "id": "equipment",
+              "pricing_method": "QUANTITY_UNIT_PRICE",
+              "complete": true,
+              "net": "120000.00",
+              "tax": "0.00",
+              "gross": "120000.00",
+              "investment": "120000.00"
+            }
+          ],
+          "engine_version": "domain-v1.0.0",
+          "input_sources": {
+            "bom": {
+              "artifact_id": "asset-bom",
+              "sha256": "73291ab402e77389b20a527b5fc4c67a7aa6879083e4752a8980eeeae154adef",
+              "locator": "/"
+            },
+            "cost_parameters": {
+              "artifact_id": "asset-cost_parameters",
+              "sha256": "505cb9ab6318ce998be6ba14a086db8ac516e1f0d5962c3b74727b11e3bf41ad",
+              "locator": "/"
+            },
+            "quotes": {
+              "artifact_id": "asset-quotes",
+              "sha256": "37383783ada761d824d394f12ea61580238be3bbd607d1d40079d01917c5e9f5",
+              "locator": "/"
+            }
+          },
+          "requested_policy": {
+            "scenario_id": "base",
+            "calculation_policy": "domain-finance-v1"
+          },
+          "missing_fields": []
+        },
+        "operating_baseline": {
+          "currency": "CNY",
+          "monthly": [
+            {
+              "month": 0,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "0"
+            },
+            {
+              "month": 1,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 2,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 3,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 4,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 5,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 6,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 7,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 8,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 9,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 10,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 11,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            },
+            {
+              "month": 12,
+              "baseline_operating_cash": "0",
+              "proposed_operating_cash": "12000"
+            }
+          ]
+        },
+        "business_assumptions": {
+          "annual_discount_rate": "0",
+          "benefit_scopes": [],
+          "monthly": [
+            {
+              "month": 0,
+              "capex": "120000",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "0"
+            },
+            {
+              "month": 1,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 2,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 3,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 4,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 5,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 6,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 7,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 8,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 9,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 10,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 11,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            },
+            {
+              "month": 12,
+              "capex": "0",
+              "delta_nwc": "0",
+              "tax": "0",
+              "other_cash": "0",
+              "residual": "0",
+              "cfads": "12000"
+            }
+          ]
+        },
+        "debt_schedule": {
+          "currency": "CNY",
+          "scenario_id": "base",
+          "complete": true,
+          "capability": "FIXED_RATE_SINGLE_DRAWDOWN_NOMINAL_MONTHLY",
+          "grace_included_in_term": true,
+          "interest_paid_during_grace": true,
+          "repayment_method": "EQUAL_PRINCIPAL",
+          "monthly_rate": "0.01",
+          "monthly": [
+            {
+              "month": 0,
+              "opening_balance": "0.00",
+              "drawdown": "120000.00",
+              "principal": "0.00",
+              "interest": "0.00",
+              "fees": "0.00",
+              "debt_service": "0.00",
+              "closing_balance": "120000.00"
+            },
+            {
+              "month": 1,
+              "opening_balance": "120000.00",
+              "drawdown": "0.00",
+              "principal": "0.00",
+              "interest": "1200.00",
+              "fees": "0.00",
+              "debt_service": "1200.00",
+              "closing_balance": "120000.00"
+            },
+            {
+              "month": 2,
+              "opening_balance": "120000.00",
+              "drawdown": "0.00",
+              "principal": "0.00",
+              "interest": "1200.00",
+              "fees": "0.00",
+              "debt_service": "1200.00",
+              "closing_balance": "120000.00"
+            },
+            {
+              "month": 3,
+              "opening_balance": "120000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "1200.00",
+              "fees": "0.00",
+              "debt_service": "13200.00",
+              "closing_balance": "108000.00"
+            },
+            {
+              "month": 4,
+              "opening_balance": "108000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "1080.00",
+              "fees": "0.00",
+              "debt_service": "13080.00",
+              "closing_balance": "96000.00"
+            },
+            {
+              "month": 5,
+              "opening_balance": "96000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "960.00",
+              "fees": "0.00",
+              "debt_service": "12960.00",
+              "closing_balance": "84000.00"
+            },
+            {
+              "month": 6,
+              "opening_balance": "84000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "840.00",
+              "fees": "0.00",
+              "debt_service": "12840.00",
+              "closing_balance": "72000.00"
+            },
+            {
+              "month": 7,
+              "opening_balance": "72000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "720.00",
+              "fees": "0.00",
+              "debt_service": "12720.00",
+              "closing_balance": "60000.00"
+            },
+            {
+              "month": 8,
+              "opening_balance": "60000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "600.00",
+              "fees": "0.00",
+              "debt_service": "12600.00",
+              "closing_balance": "48000.00"
+            },
+            {
+              "month": 9,
+              "opening_balance": "48000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "480.00",
+              "fees": "0.00",
+              "debt_service": "12480.00",
+              "closing_balance": "36000.00"
+            },
+            {
+              "month": 10,
+              "opening_balance": "36000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "360.00",
+              "fees": "0.00",
+              "debt_service": "12360.00",
+              "closing_balance": "24000.00"
+            },
+            {
+              "month": 11,
+              "opening_balance": "24000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "240.00",
+              "fees": "0.00",
+              "debt_service": "12240.00",
+              "closing_balance": "12000.00"
+            },
+            {
+              "month": 12,
+              "opening_balance": "12000.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "120.00",
+              "fees": "0.00",
+              "debt_service": "12120.00",
+              "closing_balance": "0.00"
+            }
+          ],
+          "totals": {
+            "drawdown": "120000.00",
+            "principal": "120000.00",
+            "interest": "9000.00",
+            "fees": "0.00",
+            "debt_service": "129000.00",
+            "total_cash_paid": "129000.00"
+          },
+          "engine_version": "domain-v1.0.0",
+          "input_sources": {
+            "drawdown_plan": {
+              "artifact_id": "asset-drawdown_plan",
+              "sha256": "bd07c8ce3c1eb6d03183f3357bf1b4aec74d249d0472163f927863fae02eac13",
+              "locator": "/"
+            },
+            "loan_terms": {
+              "artifact_id": "asset-loan_terms",
+              "sha256": "bee1f6749e2e85333488803b272659409dc03c40823bbd60ab6e6edb563a57e2",
+              "locator": "/"
+            }
+          },
+          "requested_policy": {
+            "scenario_id": "base",
+            "calculation_policy": "domain-finance-v1"
+          },
+          "missing_fields": []
+        },
+        "cfads_policy": {
+          "id": "demo-cfads",
+          "scope": "PROJECT_INCREMENTAL"
+        }
+      },
+      "expected_output_roles": [
+        "cashflow_result"
+      ]
+    },
+    {
+      "tool": "loan.match",
+      "params": {
+        "as_of": "2026-10-24T00:00:00Z",
+        "match_policy": "tri-state-dsl-v1"
+      },
+      "inputs": {
+        "borrower_profile": {
+          "borrower_id": "demo-borrower",
+          "legal_name": "合成演示企业（非真实申请人）",
+          "region": "DEMO",
+          "annual_revenue": "1000000",
+          "documents": [
+            {
+              "document_type": "business_license",
+              "artifact_id": "demo-business-license",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        },
+        "funding_need": {
+          "requested_amount": "120000",
+          "currency": "CNY",
+          "purpose": "equipment_upgrade"
+        },
+        "product_snapshot": {
+          "products": [
+            {
+              "id": "demo-product",
+              "bank_ref": "DEMO_BANK",
+              "demo_only": true,
+              "verification_status": "VERIFIED",
+              "status": "ACTIVE",
+              "effective_from": "2026-01-01",
+              "effective_to": "2026-12-31",
+              "currency": "CNY",
+              "required_documents": [
+                "business_license"
+              ],
+              "eligibility_rule": {
+                "op": "AND",
+                "args": [
+                  {
+                    "op": "EQ",
+                    "field": "borrower.region",
+                    "value": "DEMO",
+                    "source_ref": "demo-policy#section-eligibility"
+                  },
+                  {
+                    "op": "LE",
+                    "field": "funding.requested_amount",
+                    "value": "200000",
+                    "source_ref": "demo-policy#section-eligibility"
+                  }
+                ]
+              },
+              "source_refs": [
+                {
+                  "artifact_id": "demo-policy",
+                  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "locator": "section:eligibility"
+                }
+              ]
+            }
+          ]
+        },
+        "cashflow_result": {
+          "currency": "CNY",
+          "scenario_id": "base",
+          "complete": true,
+          "input_basis": "EXPLICIT_MONTHLY_OPERATING_CASH; capacity/demand/labor assumptions must be separately reviewed",
+          "monthly": [
+            {
+              "month": 0,
+              "delta_operating_cash": "0.00",
+              "capex": "120000.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "-120000.00",
+              "equity_fcf": "0.00",
+              "drawdown": "120000.00",
+              "principal": "0.00",
+              "interest": "0.00",
+              "fees": "0.00",
+              "project_cumulative": "-120000.00",
+              "equity_cumulative": "0.00",
+              "dscr": null,
+              "dscr_status": "NO_DEBT_SERVICE"
+            },
+            {
+              "month": 1,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "10800.00",
+              "drawdown": "0.00",
+              "principal": "0.00",
+              "interest": "1200.00",
+              "fees": "0.00",
+              "project_cumulative": "-108000.00",
+              "equity_cumulative": "10800.00",
+              "dscr": "10.0000",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 2,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "10800.00",
+              "drawdown": "0.00",
+              "principal": "0.00",
+              "interest": "1200.00",
+              "fees": "0.00",
+              "project_cumulative": "-96000.00",
+              "equity_cumulative": "21600.00",
+              "dscr": "10.0000",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 3,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-1200.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "1200.00",
+              "fees": "0.00",
+              "project_cumulative": "-84000.00",
+              "equity_cumulative": "20400.00",
+              "dscr": "0.9091",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 4,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-1080.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "1080.00",
+              "fees": "0.00",
+              "project_cumulative": "-72000.00",
+              "equity_cumulative": "19320.00",
+              "dscr": "0.9174",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 5,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-960.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "960.00",
+              "fees": "0.00",
+              "project_cumulative": "-60000.00",
+              "equity_cumulative": "18360.00",
+              "dscr": "0.9259",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 6,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-840.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "840.00",
+              "fees": "0.00",
+              "project_cumulative": "-48000.00",
+              "equity_cumulative": "17520.00",
+              "dscr": "0.9346",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 7,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-720.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "720.00",
+              "fees": "0.00",
+              "project_cumulative": "-36000.00",
+              "equity_cumulative": "16800.00",
+              "dscr": "0.9434",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 8,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-600.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "600.00",
+              "fees": "0.00",
+              "project_cumulative": "-24000.00",
+              "equity_cumulative": "16200.00",
+              "dscr": "0.9524",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 9,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-480.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "480.00",
+              "fees": "0.00",
+              "project_cumulative": "-12000.00",
+              "equity_cumulative": "15720.00",
+              "dscr": "0.9615",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 10,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-360.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "360.00",
+              "fees": "0.00",
+              "project_cumulative": "0.00",
+              "equity_cumulative": "15360.00",
+              "dscr": "0.9709",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 11,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-240.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "240.00",
+              "fees": "0.00",
+              "project_cumulative": "12000.00",
+              "equity_cumulative": "15120.00",
+              "dscr": "0.9804",
+              "dscr_status": "CALCULATED"
+            },
+            {
+              "month": 12,
+              "delta_operating_cash": "12000.00",
+              "capex": "0.00",
+              "delta_nwc": "0.00",
+              "tax": "0.00",
+              "other_cash": "0.00",
+              "residual": "0.00",
+              "project_fcf": "12000.00",
+              "equity_fcf": "-120.00",
+              "drawdown": "0.00",
+              "principal": "12000.00",
+              "interest": "120.00",
+              "fees": "0.00",
+              "project_cumulative": "24000.00",
+              "equity_cumulative": "15000.00",
+              "dscr": "0.9901",
+              "dscr_status": "CALCULATED"
+            }
+          ],
+          "annual_effective_discount_rate": "0",
+          "monthly_discount_rate": "0E-39",
+          "npv": {
+            "project_fcf": "24000.00",
+            "equity_fcf": "15000.00"
+          },
+          "payback": {
+            "project_fcf": {
+              "months": "10.0000",
+              "status": "RECOVERED"
+            },
+            "equity_fcf": {
+              "months": null,
+              "status": "NO_PAYBACK_WITHIN_HORIZON"
+            }
+          },
+          "funding_gap": {
+            "project": "120000.00",
+            "equity": "0.00"
+          },
+          "minimum_dscr": "0.9091",
+          "dscr_scope": "PROJECT_INCREMENTAL",
+          "borrower_dscr": null,
+          "irr": null,
+          "irr_status": "NOT_IMPLEMENTED",
+          "tax_shield": "NOT_INFERRED",
+          "engine_version": "domain-v1.0.0",
+          "input_sources": {
+            "business_assumptions": {
+              "artifact_id": "asset-business_assumptions",
+              "sha256": "21f89c5ec85f9ad3c7f01a503398fc81a75e7d03039559f3de41881a9b4e3ba3",
+              "locator": "/"
+            },
+            "cfads_policy": {
+              "artifact_id": "asset-cfads_policy",
+              "sha256": "33fe4a51533ec7d78323caac09a9e1b824b4526fde1a9e1fb942cac4135aadc8",
+              "locator": "/"
+            },
+            "cost_result": {
+              "artifact_id": "asset-cost_result",
+              "sha256": "6f244da95d24f5b2e54c6eef85e3473faeff87e61dbf1eab160b1b748a7dc024",
+              "locator": "/"
+            },
+            "debt_schedule": {
+              "artifact_id": "asset-debt_schedule",
+              "sha256": "a2b9bb1d78c0eee9d6496b2a79f6e331a78e1de2531f344c7b8d6f9d1aeab515",
+              "locator": "/"
+            },
+            "operating_baseline": {
+              "artifact_id": "asset-operating_baseline",
+              "sha256": "2f8c9a76d69eec46618610403532af09f49212c5fc3a91f28462890dfa9c0684",
+              "locator": "/"
+            }
+          },
+          "requested_policy": {
+            "scenario_id": "base",
+            "calculation_policy": "domain-finance-v1"
+          },
+          "missing_fields": []
+        }
+      },
+      "expected_output_roles": [
+        "loan_match_result"
+      ]
+    },
+    {
+      "tool": "application.prepare",
+      "params": {
+        "recipient_bank_ref": "DEMO_BANK",
+        "package_profile": "draft-v1"
+      },
+      "inputs": {
+        "borrower_profile": {
+          "borrower_id": "demo-borrower",
+          "legal_name": "合成演示企业（非真实申请人）",
+          "region": "DEMO",
+          "annual_revenue": "1000000",
+          "documents": [
+            {
+              "document_type": "business_license",
+              "artifact_id": "demo-business-license",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        },
+        "loan_match_result": {
+          "as_of": "2026-10-24",
+          "candidates": [
+            {
+              "product_id": "demo-product",
+              "bank_ref": "DEMO_BANK",
+              "status": "PASS",
+              "reasons": [
+                {
+                  "field": "borrower.region",
+                  "op": "EQ",
+                  "status": "PASS",
+                  "reason": "Provided value satisfies evidenced rule",
+                  "source_ref": "demo-policy#section-eligibility"
+                },
+                {
+                  "field": "funding.requested_amount",
+                  "op": "LE",
+                  "status": "PASS",
+                  "reason": "Provided value satisfies evidenced rule",
+                  "source_ref": "demo-policy#section-eligibility"
+                }
+              ],
+              "required_documents": [
+                "business_license"
+              ],
+              "source_refs": [
+                {
+                  "artifact_id": "demo-policy",
+                  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "locator": "section:eligibility"
+                }
+              ],
+              "total_financing_cost": null,
+              "cost_currency": "CNY",
+              "demo_only": true
+            }
+          ],
+          "eligible_product_ids": [
+            "demo-product"
+          ],
+          "decision_type": "RULE_SCREENING_ONLY",
+          "bank_approval": false,
+          "ranking_method": "STATUS_THEN_STABLE_ID; no cross-product cost ranking without comparable terms",
+          "engine_version": "domain-v1.0.0",
+          "input_sources": {
+            "borrower_profile": {
+              "artifact_id": "asset-borrower_profile",
+              "sha256": "603e942fe6c9c0fd6f7ade362f596c19dce19d8d437dfb6b10aa6618ef92ecb5",
+              "locator": "/"
+            },
+            "cashflow_result": {
+              "artifact_id": "asset-cashflow_result",
+              "sha256": "f449b4ad6c0e17a400f300da70e16845fb5cb643731a97046e1140b1594cb58b",
+              "locator": "/"
+            },
+            "funding_need": {
+              "artifact_id": "asset-funding_need",
+              "sha256": "4984ad5d4a7ae69dd798078770406a9d344019eb5e3ecdd7da052b35e2514c0e",
+              "locator": "/"
+            },
+            "product_snapshot": {
+              "artifact_id": "asset-product_snapshot",
+              "sha256": "9dfdf3aa2c43ca45fcf0d6fcd0bf2f1ff888b9d82a95020a5ef040639a288e72",
+              "locator": "/"
+            }
+          },
+          "requested_policy": {
+            "as_of": "2026-10-24T00:00:00Z",
+            "match_policy": "tri-state-dsl-v1"
+          },
+          "missing_fields": []
+        },
+        "approved_plan": {
+          "borrower_id": "demo-borrower",
+          "status": "APPROVED",
+          "approval_ref": "SYNTHETIC_DEMO_REVIEW_NOT_LEGAL_APPROVAL",
+          "title": "合成演示改造方案"
+        },
+        "customer_authorization": {
+          "borrower_id": "demo-borrower",
+          "recipient_bank_ref": "DEMO_BANK",
+          "authorization_ref": "SYNTHETIC_DEMO_AUTHORIZATION_NOT_EXTERNAL_CONSENT"
+        }
+      },
+      "expected_output_roles": [
+        "application_package"
+      ]
+    },
+    {
+      "tool": "report.build",
+      "params": {
+        "template_version": "deterministic-draft-v1",
+        "audience": "internal"
+      },
+      "inputs": {
+        "publication_manifest": {
+          "title": "机械臂码垛改造合成演示草案",
+          "sections": [
+            {
+              "title": "成本与融资",
+              "content": {
+                "investment": "120000.00",
+                "total_interest": "9000.00",
+                "project_npv": "24000.00"
+              },
+              "source_refs": [
+                {
+                  "artifact_id": "demo-cost-result",
+                  "sha256": "95c9af16b19da76289e0f6220cded0ecc28ba07ba610ebc8a0296b3912ed8703",
+                  "locator": "/total_investment"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected_output_roles": [
+        "report",
+        "report_manifest"
+      ]
+    }
+  ],
+  "expected": {
+    "investment": "120000.00",
+    "interest": "9000.00",
+    "project_npv": "24000.00",
+    "equity_npv": "15000.00",
+    "minimum_dscr": "0.9091"
+  }
+}

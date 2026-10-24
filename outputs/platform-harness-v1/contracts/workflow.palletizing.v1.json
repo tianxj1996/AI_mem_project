@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "palletizing_consulting.v1",
+  "implementation_status": "PROPOSED",
+  "maximum_scenario_iterations": 3,
+  "automatic_bank_submission": false,
+  "automatic_physical_control": false,
+  "run_states": [
+    "PENDING",
+    "READY",
+    "RUNNING",
+    "WAITING_INPUT",
+    "WAITING_REVIEW",
+    "WAITING_EXTERNAL",
+    "RETRY_WAIT",
+    "RECONCILING",
+    "SUCCEEDED",
+    "FAILED",
+    "CANCEL_REQUESTED",
+    "CANCELLED"
+  ],
+  "nodes": [
+    {
+      "node_id": "T01",
+      "stage": "requirements",
+      "depends_on": [],
+      "allowed_tools": [
+        "documents.parse",
+        "knowledge.retrieve"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "requirements.review",
+      "required_input_roles": [],
+      "output_roles": [
+        "requirements"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T02",
+      "stage": "survey",
+      "depends_on": [
+        "T01"
+      ],
+      "allowed_tools": [
+        "survey.validate"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "survey.review",
+      "required_input_roles": [
+        "requirements",
+        "survey_sources"
+      ],
+      "output_roles": [
+        "survey_dataset",
+        "survey_report"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T03",
+      "stage": "process_model",
+      "depends_on": [
+        "T02"
+      ],
+      "allowed_tools": [
+        "cad.import",
+        "cad.export",
+        "scene.validate"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "process.review",
+      "required_input_roles": [
+        "survey_dataset"
+      ],
+      "output_roles": [
+        "scene",
+        "model_manifest",
+        "bom",
+        "process_task"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T04",
+      "stage": "control_simulation",
+      "depends_on": [
+        "T03"
+      ],
+      "allowed_tools": [
+        "program.build",
+        "simulation.run"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "engineering.review",
+      "required_input_roles": [
+        "scene",
+        "robot_profile",
+        "process_task"
+      ],
+      "output_roles": [
+        "program_ir",
+        "simulation_result",
+        "trajectory",
+        "simulation_video",
+        "engineering_review"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T05",
+      "stage": "visualization",
+      "depends_on": [
+        "T04"
+      ],
+      "allowed_tools": [
+        "media.prepare",
+        "video.create",
+        "video.get"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "video.review",
+      "required_input_roles": [
+        "engineering_review",
+        "simulation_video"
+      ],
+      "output_roles": [
+        "approved_video",
+        "technical_package"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T06",
+      "stage": "investment",
+      "depends_on": [
+        "T05"
+      ],
+      "allowed_tools": [
+        "cost.calculate",
+        "cashflow.calculate"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "cost.review",
+      "required_input_roles": [
+        "technical_package",
+        "quotes",
+        "operating_baseline"
+      ],
+      "output_roles": [
+        "cost_result",
+        "cashflow_result",
+        "funding_need"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T07",
+      "stage": "loan_match",
+      "depends_on": [
+        "T06"
+      ],
+      "allowed_tools": [
+        "knowledge.retrieve",
+        "loan.match",
+        "loan.schedule"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "finance.review",
+      "required_input_roles": [
+        "funding_need",
+        "cashflow_result",
+        "borrower_profile",
+        "product_snapshot"
+      ],
+      "output_roles": [
+        "loan_match_result",
+        "loan_terms",
+        "drawdown_plan"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T08",
+      "stage": "finance_recalculation",
+      "depends_on": [
+        "T07"
+      ],
+      "allowed_tools": [
+        "cost.calculate",
+        "cashflow.calculate",
+        "loan.schedule"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "finance_final.review",
+      "required_input_roles": [
+        "cost_result",
+        "loan_terms",
+        "drawdown_plan"
+      ],
+      "output_roles": [
+        "final_cost_result",
+        "final_cashflow_result",
+        "debt_schedule"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T09",
+      "stage": "publication",
+      "depends_on": [
+        "T08"
+      ],
+      "allowed_tools": [
+        "application.prepare",
+        "report.build"
+      ],
+      "execution_type": "HUMAN_ASSISTED",
+      "review_gate": "publication.authorize",
+      "required_input_roles": [
+        "technical_package",
+        "approved_video",
+        "final_cost_result",
+        "final_cashflow_result",
+        "loan_match_result"
+      ],
+      "output_roles": [
+        "report",
+        "report_manifest",
+        "application_package"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 12,
+        "max_replans": 2,
+        "max_format_repairs": 2
+      }
+    },
+    {
+      "node_id": "T10",
+      "stage": "application_followup",
+      "depends_on": [
+        "T09"
+      ],
+      "allowed_tools": [],
+      "execution_type": "HUMAN_ONLY",
+      "review_gate": "application.authorize",
+      "required_input_roles": [
+        "application_package",
+        "customer_authorization"
+      ],
+      "output_roles": [
+        "application_evidence"
+      ],
+      "run_policy": {
+        "max_tool_decisions": 0,
+        "max_replans": 0,
+        "max_format_repairs": 0
+      }
+    }
+  ]
+}

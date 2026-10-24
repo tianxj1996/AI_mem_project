@@ -1,0 +1,928 @@
+{
+  "schema_version": "1.0.0",
+  "status": "PROPOSED",
+  "tools": [
+    {
+      "name": "documents.parse",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "ingestion",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "parser_profile": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "parser_profile"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "source"
+      ],
+      "possible_output_roles": [
+        "extracted_document"
+      ],
+      "timeout_s": 300,
+      "maximum_attempts": 3,
+      "policy_id": "policy.documents.parse.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "source": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "knowledge.retrieve",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "agent",
+      "side_effect": "READ_ONLY",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "max_items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "query",
+          "as_of",
+          "max_items"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [],
+      "possible_output_roles": [
+        "evidence_bundle"
+      ],
+      "timeout_s": 60,
+      "maximum_attempts": 3,
+      "policy_id": "policy.knowledge.retrieve.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "knowledge_scope": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "survey.validate",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "engineering",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "validation_profile": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "validation_profile"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "survey"
+      ],
+      "possible_output_roles": [
+        "survey_report"
+      ],
+      "timeout_s": 120,
+      "maximum_attempts": 3,
+      "policy_id": "policy.survey.validate.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "survey": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "cad.import",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "cad-convert",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "import_profile": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "import_profile"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "cad_source"
+      ],
+      "possible_output_roles": [
+        "scene",
+        "model_manifest"
+      ],
+      "timeout_s": 3600,
+      "maximum_attempts": 2,
+      "policy_id": "policy.cad.import.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "cad_source": {
+          "min": 1,
+          "max": 1
+        },
+        "cad_manifest": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "cad.export",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "cad-windows",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "export_profile": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "export_profile"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "cad_assembly"
+      ],
+      "possible_output_roles": [
+        "cad_exchange",
+        "bom"
+      ],
+      "timeout_s": 3600,
+      "maximum_attempts": 2,
+      "policy_id": "policy.cad.export.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "cad_assembly": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "scene.validate",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "engineering",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "validation_profile": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "validation_profile"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "scene"
+      ],
+      "possible_output_roles": [
+        "scene_report"
+      ],
+      "timeout_s": 600,
+      "maximum_attempts": 3,
+      "policy_id": "policy.scene.validate.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "scene": {
+          "min": 1,
+          "max": 1
+        },
+        "robot_profile": {
+          "min": 0,
+          "max": 1
+        },
+        "process_task": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "program.build",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "engineering",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "controller_profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "draft",
+              "validated_emit"
+            ]
+          }
+        },
+        "required": [
+          "controller_profile",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "scene",
+        "robot_profile",
+        "process_task"
+      ],
+      "possible_output_roles": [
+        "program_ir",
+        "controller_program"
+      ],
+      "timeout_s": 600,
+      "maximum_attempts": 2,
+      "policy_id": "policy.program.build.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "scene": {
+          "min": 1,
+          "max": 1
+        },
+        "robot_profile": {
+          "min": 1,
+          "max": 1
+        },
+        "process_task": {
+          "min": 1,
+          "max": 1
+        },
+        "program_ir": {
+          "min": 0,
+          "max": 1
+        },
+        "simulation_result": {
+          "min": 0,
+          "max": 1
+        },
+        "approved_ir_review": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": [
+        {
+          "when_params_equal": {
+            "mode": "validated_emit"
+          },
+          "additional_required_input_roles": [
+            "program_ir",
+            "simulation_result",
+            "approved_ir_review"
+          ],
+          "semantic_checks": [
+            "program_ir_hash_matches_simulation_and_review",
+            "review_is_current_and_authorized",
+            "engineering_checks_pass_for_declared_scope",
+            "do_not_regenerate_or_replace_selected_ir"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "simulation.run",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "simulation",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "mock",
+              "replay",
+              "live"
+            ]
+          },
+          "capture_video": {
+            "type": "boolean"
+          },
+          "max_simulated_cycles": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "mode",
+          "capture_video",
+          "max_simulated_cycles"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "scene",
+        "robot_profile",
+        "program_ir"
+      ],
+      "possible_output_roles": [
+        "simulation_result",
+        "trajectory",
+        "simulation_video"
+      ],
+      "timeout_s": 3600,
+      "maximum_attempts": 2,
+      "policy_id": "policy.simulation.run.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "scene": {
+          "min": 1,
+          "max": 1
+        },
+        "robot_profile": {
+          "min": 1,
+          "max": 1
+        },
+        "program_ir": {
+          "min": 1,
+          "max": 1
+        },
+        "tool_profile": {
+          "min": 0,
+          "max": 1
+        },
+        "io_profile": {
+          "min": 0,
+          "max": 1
+        },
+        "simulation_profile": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "media.prepare",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "media",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "shot_plan_profile": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "shot_plan_profile"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "simulation_result",
+        "simulation_video"
+      ],
+      "possible_output_roles": [
+        "shot_plan",
+        "reference_media"
+      ],
+      "timeout_s": 900,
+      "maximum_attempts": 3,
+      "policy_id": "policy.media.prepare.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "simulation_result": {
+          "min": 1,
+          "max": 1
+        },
+        "simulation_video": {
+          "min": 1,
+          "max": 1
+        },
+        "trajectory": {
+          "min": 0,
+          "max": 1
+        },
+        "scene": {
+          "min": 0,
+          "max": 1
+        },
+        "shot_plan": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "video.create",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "media-provider",
+      "side_effect": "EXTERNAL_PAID",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "capability_profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_type": {
+            "enum": [
+              "reference",
+              "edit",
+              "extend"
+            ]
+          }
+        },
+        "required": [
+          "shot_id",
+          "capability_profile",
+          "task_type"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "shot_plan",
+        "reference_media"
+      ],
+      "possible_output_roles": [
+        "provider_receipt"
+      ],
+      "timeout_s": 60,
+      "maximum_attempts": 1,
+      "policy_id": "policy.video.create.v1",
+      "unknown_outcome_policy": "RECONCILE_NO_RESUBMIT",
+      "external_idempotency_verified": false,
+      "input_role_cardinality": {
+        "shot_plan": {
+          "min": 1,
+          "max": 1
+        },
+        "reference_media": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "video.get",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "media-provider",
+      "side_effect": "READ_ONLY",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "provider_job_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "provider_account_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "provider_job_id",
+          "provider_account_ref"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [],
+      "possible_output_roles": [
+        "provider_receipt"
+      ],
+      "timeout_s": 60,
+      "maximum_attempts": 3,
+      "policy_id": "policy.video.get.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {},
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "cost.calculate",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "finance",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "calculation_policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "scenario_id",
+          "calculation_policy"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "bom",
+        "quotes",
+        "cost_parameters"
+      ],
+      "possible_output_roles": [
+        "cost_result"
+      ],
+      "timeout_s": 300,
+      "maximum_attempts": 3,
+      "policy_id": "policy.cost.calculate.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "bom": {
+          "min": 1,
+          "max": 1
+        },
+        "quotes": {
+          "min": 1,
+          "max": 1
+        },
+        "cost_parameters": {
+          "min": 1,
+          "max": 1
+        },
+        "debt_schedule": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "cashflow.calculate",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "finance",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "calculation_policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "scenario_id",
+          "calculation_policy"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "cost_result",
+        "operating_baseline",
+        "business_assumptions"
+      ],
+      "possible_output_roles": [
+        "cashflow_result"
+      ],
+      "timeout_s": 300,
+      "maximum_attempts": 3,
+      "policy_id": "policy.cashflow.calculate.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "cost_result": {
+          "min": 1,
+          "max": 1
+        },
+        "operating_baseline": {
+          "min": 1,
+          "max": 1
+        },
+        "business_assumptions": {
+          "min": 1,
+          "max": 1
+        },
+        "debt_schedule": {
+          "min": 0,
+          "max": 1
+        },
+        "borrower_profile": {
+          "min": 0,
+          "max": 1
+        },
+        "cfads_policy": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "loan.schedule",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "finance",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "calculation_policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "scenario_id",
+          "calculation_policy"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "loan_terms",
+        "drawdown_plan"
+      ],
+      "possible_output_roles": [
+        "debt_schedule"
+      ],
+      "timeout_s": 300,
+      "maximum_attempts": 3,
+      "policy_id": "policy.loan.schedule.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "loan_terms": {
+          "min": 1,
+          "max": 1
+        },
+        "drawdown_plan": {
+          "min": 1,
+          "max": 1
+        },
+        "fee_schedule": {
+          "min": 0,
+          "max": 1
+        },
+        "repayment_plan": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "loan.match",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "finance",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "match_policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "as_of",
+          "match_policy"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "borrower_profile",
+        "funding_need",
+        "product_snapshot"
+      ],
+      "possible_output_roles": [
+        "loan_match_result"
+      ],
+      "timeout_s": 300,
+      "maximum_attempts": 3,
+      "policy_id": "policy.loan.match.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "borrower_profile": {
+          "min": 1,
+          "max": 1
+        },
+        "funding_need": {
+          "min": 1,
+          "max": 1
+        },
+        "product_snapshot": {
+          "min": 1,
+          "max": 1
+        },
+        "cashflow_result": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "application.prepare",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "report",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "recipient_bank_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "package_profile": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "recipient_bank_ref",
+          "package_profile"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "borrower_profile",
+        "loan_match_result",
+        "approved_plan"
+      ],
+      "possible_output_roles": [
+        "application_package"
+      ],
+      "timeout_s": 600,
+      "maximum_attempts": 3,
+      "policy_id": "policy.application.prepare.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "borrower_profile": {
+          "min": 1,
+          "max": 1
+        },
+        "loan_match_result": {
+          "min": 1,
+          "max": 1
+        },
+        "approved_plan": {
+          "min": 1,
+          "max": 1
+        },
+        "customer_authorization": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "report.build",
+      "version": "1.0.0",
+      "implementation_status": "PROPOSED",
+      "queue": "report",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "template_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audience": {
+            "enum": [
+              "internal",
+              "customer",
+              "bank"
+            ]
+          }
+        },
+        "required": [
+          "template_version",
+          "audience"
+        ],
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "publication_manifest"
+      ],
+      "possible_output_roles": [
+        "report",
+        "report_manifest"
+      ],
+      "timeout_s": 600,
+      "maximum_attempts": 3,
+      "policy_id": "policy.report.build.v1",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "publication_manifest": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    }
+  ]
+}

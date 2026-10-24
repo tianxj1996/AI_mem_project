@@ -1,0 +1,93 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_03991730cd504a128d07ddaf1fedf707",
+  "invocation_id": "invocation_03991730cd504a128d07ddaf1fedf707",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "scene_report",
+      "artifact": {
+        "artifact_id": "artifact_e2b256e3b2904c0cbd4ec1d1a6d7fa5a",
+        "sha256": "d10d080f5cf91200f67c9dc71730ffedaf984126b644ae741ebab6aa19b9b8da",
+        "media_type": "application/json",
+        "size_bytes": 1631
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "scene_structure",
+      "status": "PASS",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Structural validation only",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "reachability",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "collision",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "joint_limits",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "tcp_calibration",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "payload",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "io_sequence",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "cycle_time",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "controller_compatibility",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Not evaluated by structural scene validation",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:19.954332+00:00"
+}

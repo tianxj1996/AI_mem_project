@@ -1,0 +1,731 @@
+{
+  "schema_version": "1.0.0",
+  "demo_only": true,
+  "input_data_class": "SYNTHETIC",
+  "warning": "SYNTHETIC / DEMO ONLY：所有企业、报价、贷款条款和审批示例均为合成数据；不构成工程验收、融资承诺或客户授权。",
+  "created_at": "2026-10-24T04:02:19.906855+00:00",
+  "output_dir": "demo",
+  "tenant_id": "tenant_9b53cbc00b3149e3a6520d99a64eab68",
+  "external_calls": 0,
+  "real_robot_control": false,
+  "bank_submission": false,
+  "engineering": {
+    "project_id": "project_f3fe20bf259e496e859c1282b40487eb",
+    "steps": [
+      {
+        "tool": "cad.import",
+        "run_id": "run_0d86ee7d10094e82b2265094a71ea6db",
+        "invocation_id": "invocation_1df9c333bcf748198139de4148f1bae3",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/engineering/01-cad-import.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "scene",
+            "artifact": {
+              "artifact_id": "artifact_0be4689dc20e4b20b805af0a8474e1b6",
+              "sha256": "ec22cb0e5660c0a1cc7504f5f17a6d6c714ffcd5a571045ef4df33712af57538",
+              "media_type": "application/json",
+              "size_bytes": 425
+            },
+            "path": "demo/engineering/01-cad-import.synthetic-inputs--scene.json"
+          },
+          {
+            "role": "model_manifest",
+            "artifact": {
+              "artifact_id": "artifact_2c8a9d81e7704e1b93b06085e03c9fb3",
+              "sha256": "c77af9701a3ea87e4b0c1b163e50310c190b7a562e376d9feb5bb921bde79557",
+              "media_type": "application/json",
+              "size_bytes": 363
+            },
+            "path": "demo/engineering/01-cad-import.synthetic-inputs--model_manifest.json"
+          }
+        ]
+      },
+      {
+        "tool": "scene.validate",
+        "run_id": "run_ecdc33072bdc428f9c722b34a5490161",
+        "invocation_id": "invocation_03991730cd504a128d07ddaf1fedf707",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/engineering/02-scene-validate.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "scene_report",
+            "artifact": {
+              "artifact_id": "artifact_e2b256e3b2904c0cbd4ec1d1a6d7fa5a",
+              "sha256": "d10d080f5cf91200f67c9dc71730ffedaf984126b644ae741ebab6aa19b9b8da",
+              "media_type": "application/json",
+              "size_bytes": 1631
+            },
+            "path": "demo/engineering/02-scene-validate.synthetic-inputs--scene_report.json"
+          }
+        ]
+      },
+      {
+        "tool": "program.build",
+        "run_id": "run_ddb5045a7feb4bed9ebf110765ba6314",
+        "invocation_id": "invocation_e5d1c3a5dba1498184876dcba79640b1",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/engineering/03-program-build.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "program_ir",
+            "artifact": {
+              "artifact_id": "artifact_9424cab16fdc409db778cf26debdae2c",
+              "sha256": "2647206f806c69dce6b1efb5ecc1846fa4bb16b1b9d7591e90856797accfc926",
+              "media_type": "application/json",
+              "size_bytes": 2787
+            },
+            "path": "demo/engineering/03-program-build.synthetic-inputs--program_ir.json"
+          }
+        ]
+      },
+      {
+        "tool": "simulation.run",
+        "run_id": "run_50ed7cbe68cd4429b3a3bac0b519ac03",
+        "invocation_id": "invocation_fb1e0e18114b41b0bfa2dc4ef69c4e77",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "mock",
+        "evidence_class": "MOCK",
+        "envelope": "demo/engineering/04-simulation-run.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "simulation_result",
+            "artifact": {
+              "artifact_id": "artifact_c7967f399dd048aebd6412e1aaa88f5d",
+              "sha256": "7c1ae182070fb6dd8cd7392c39bf2ec254e84044eeb342417a08c66ad5dd15a2",
+              "media_type": "application/json",
+              "size_bytes": 2263
+            },
+            "path": "demo/engineering/04-simulation-run.synthetic-inputs--simulation_result.json"
+          },
+          {
+            "role": "trajectory",
+            "artifact": {
+              "artifact_id": "artifact_b36f074f36a24ce5b81b6ba5962fff20",
+              "sha256": "615b1691edf4d57e6a63f7d7b88389ea24214363f4fd8284e2aebde05909b57f",
+              "media_type": "application/json",
+              "size_bytes": 1618
+            },
+            "path": "demo/engineering/04-simulation-run.synthetic-inputs--trajectory.json"
+          }
+        ]
+      }
+    ],
+    "physical_engineering_validated": false,
+    "video_generated": false,
+    "limitation": "仅 scene JSON 结构、草稿 IR 与 MOCK 结果；真实 CAD、运动学/动力学、碰撞及视频采集未接通。"
+  },
+  "finance": {
+    "project_id": "project_ee0ae806445141c599cad5f8df71e231",
+    "steps": [
+      {
+        "tool": "documents.parse",
+        "run_id": "run_166464eed4ea4364abfe4429e62915fa",
+        "invocation_id": "invocation_8ef654aa491748a8955543a1b6743b63",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/01-documents-parse.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "extracted_document",
+            "artifact": {
+              "artifact_id": "artifact_acb50159660349e1809ef5ee1940e610",
+              "sha256": "f408abc30ea955771cc83eed2e4b01c5c716c1e1d49b3984f5758f0d39e55cfe",
+              "media_type": "application/json",
+              "size_bytes": 1701
+            },
+            "path": "demo/finance/01-documents-parse.synthetic-inputs--extracted_document.json"
+          }
+        ]
+      },
+      {
+        "tool": "knowledge.retrieve",
+        "run_id": "run_47d3404aff1d4109b0d791b8f9acf4d9",
+        "invocation_id": "invocation_76ed0b223fe94c62898063d486418f70",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/02-knowledge-retrieve.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "evidence_bundle",
+            "artifact": {
+              "artifact_id": "artifact_34b15aed8c474cbab4d6945908a99392",
+              "sha256": "c5d2215914ab43e47d97ccae0eeb431fb51d4f03dc36499774e66f43a1cf51d1",
+              "media_type": "application/json",
+              "size_bytes": 1045
+            },
+            "path": "demo/finance/02-knowledge-retrieve.synthetic-inputs--evidence_bundle.json"
+          }
+        ]
+      },
+      {
+        "tool": "survey.validate",
+        "run_id": "run_f3ca58905a07460c88cb1473018044ea",
+        "invocation_id": "invocation_9eeefc3be7164b2299f6595e5ace528e",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/03-survey-validate.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "survey_report",
+            "artifact": {
+              "artifact_id": "artifact_9260daab17454d0f921af288309f6a42",
+              "sha256": "75d34db4dd2263e92bc1367d0b8d9310a0c2e694ca9155bf9f1f651b40fe8c5d",
+              "media_type": "application/json",
+              "size_bytes": 462
+            },
+            "path": "demo/finance/03-survey-validate.synthetic-inputs--survey_report.json"
+          }
+        ]
+      },
+      {
+        "tool": "cost.calculate",
+        "run_id": "run_427958fdcb4d4041bf226feb30230a10",
+        "invocation_id": "invocation_714deabe0ff940d296954dbe6aae7332",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/04-cost-calculate.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "cost_result",
+            "artifact": {
+              "artifact_id": "artifact_1023943606224c039803e9321d8aff31",
+              "sha256": "51cb5664f05f77f0ed19b091313aff12f64ad8cd66c457753bb7c4f1854e64ee",
+              "media_type": "application/json",
+              "size_bytes": 1140
+            },
+            "path": "demo/finance/04-cost-calculate.synthetic-inputs--cost_result.json"
+          }
+        ]
+      },
+      {
+        "tool": "loan.schedule",
+        "run_id": "run_59b6db8227da4fb8830937d3ff9e2b93",
+        "invocation_id": "invocation_0ed7378b0b904afb842c982a04c3f285",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/05-loan-schedule.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "debt_schedule",
+            "artifact": {
+              "artifact_id": "artifact_af721835c4ec4a85a992a1c9c624ce1f",
+              "sha256": "645caa90738409f88124c43471cc946c83fbe059399d5ca1626af123af4c750a",
+              "media_type": "application/json",
+              "size_bytes": 3357
+            },
+            "path": "demo/finance/05-loan-schedule.synthetic-inputs--debt_schedule.json"
+          }
+        ]
+      },
+      {
+        "tool": "cashflow.calculate",
+        "run_id": "run_8b5a6dd291ee45279119c890981b2bdb",
+        "invocation_id": "invocation_5efef0b463ff418b8d4391ffe3705294",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/06-cashflow-calculate.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "cashflow_result",
+            "artifact": {
+              "artifact_id": "artifact_75f2661f041640adae36da7fc176403b",
+              "sha256": "79078332581f527b5f7abcf14b218a25a0527a5844dc63f73610d61df8484273",
+              "media_type": "application/json",
+              "size_bytes": 6856
+            },
+            "path": "demo/finance/06-cashflow-calculate.synthetic-inputs--cashflow_result.json"
+          }
+        ]
+      },
+      {
+        "tool": "loan.match",
+        "run_id": "run_67bd568f691a4dcba6ca6ffdeadccfda",
+        "invocation_id": "invocation_7aae605463be4901868ca281620c6276",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/07-loan-match.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "loan_match_result",
+            "artifact": {
+              "artifact_id": "artifact_9773f2daa22841428a90596e20e40333",
+              "sha256": "c3b0cafb630a41b831de0a8590397331bfa566beb96bea9ae85a78da9766c2d2",
+              "media_type": "application/json",
+              "size_bytes": 1873
+            },
+            "path": "demo/finance/07-loan-match.synthetic-inputs--loan_match_result.json"
+          }
+        ]
+      },
+      {
+        "tool": "application.prepare",
+        "run_id": "run_613100d981db436e82893378e1ac57c4",
+        "invocation_id": "invocation_33b3af7da02444fd8c4a09bac53091a4",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/08-application-prepare.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "application_package",
+            "artifact": {
+              "artifact_id": "artifact_3dc1f6b9e3294ddba8d68bfb4b6f3353",
+              "sha256": "19483cf2be78e4f09b9293c772023b467f653f3da83011a9b702e2172369c9f4",
+              "media_type": "application/json",
+              "size_bytes": 1986
+            },
+            "path": "demo/finance/08-application-prepare.synthetic-inputs--application_package.json"
+          }
+        ]
+      },
+      {
+        "tool": "report.build",
+        "run_id": "run_b6f9d21e49da4894ba5e0659d5bbba48",
+        "invocation_id": "invocation_27efcc9e1bf2441e9cb71e67b4b9979f",
+        "execution_state": "SUCCEEDED",
+        "run_state": "WAITING_INPUT",
+        "demo_inputs": "SYNTHETIC",
+        "execution_mode": "live",
+        "evidence_class": "PROVIDED",
+        "envelope": "demo/finance/09-report-build.synthetic-inputs.envelope.json",
+        "outputs": [
+          {
+            "role": "report",
+            "artifact": {
+              "artifact_id": "artifact_d66fb91cb3d74fa4836a4699b6b93f17",
+              "sha256": "ac46a544896d952e06ec8dd9496feba3e8ff6ff8f9e580c92462aca02936b685",
+              "media_type": "text/markdown",
+              "size_bytes": 671
+            },
+            "path": "demo/finance/09-report-build.synthetic-inputs--report.md"
+          },
+          {
+            "role": "report_manifest",
+            "artifact": {
+              "artifact_id": "artifact_c46e7b82147f424db6d89ca662fba67c",
+              "sha256": "d1cbda5544e145c8b0bf39a21da3e4b02f300835746b72ea0cb44cb5b6baebc4",
+              "media_type": "application/json",
+              "size_bytes": 1166
+            },
+            "path": "demo/finance/09-report-build.synthetic-inputs--report_manifest.json"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "investment": "120000.00",
+      "interest": "9000.00",
+      "project_npv": "24000.00",
+      "equity_npv": "15000.00",
+      "minimum_dscr": "0.9091"
+    },
+    "actual": {
+      "investment": "120000.00",
+      "interest": "9000.00",
+      "project_npv": "24000.00",
+      "equity_npv": "15000.00",
+      "minimum_dscr": "0.9091"
+    },
+    "fixture_assertions": "PASS",
+    "knowledge_review_recorded": true,
+    "bank_submitted": false,
+    "loan_approved": false,
+    "interpretation": "财务公式真实计算；所有业务假设均为合成测试值。DSCR 是项目增量口径，并非借款人整体偿债能力。"
+  },
+  "workflow": {
+    "project_id": "project_bc708eb15b8e4b34af2b9245490af6e8",
+    "workflow_id": "workflow_70127741e20e426cbc45b15d9bb627f2",
+    "control_flow_state": "SUCCEEDED",
+    "all_reviews_are_demo_exceptions": true,
+    "nodes": [
+      {
+        "node_id": "T01",
+        "stage": "requirements",
+        "run_id": "run_e9e5e07539cb4f2ba9b349559efdd897",
+        "review_id": "review_3c52a9e43f4c4e94bf7087283eff9c09",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "requirements",
+            "artifact": {
+              "artifact_id": "artifact_31c7b7d790174f0b8dfa8ed2be35db12",
+              "sha256": "afabee5705066e3f7a15d1249b3eef9fa63e81adc2ec10e193a7bb84e7da9a80",
+              "media_type": "application/json",
+              "size_bytes": 626
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T02",
+        "stage": "survey",
+        "run_id": "run_d261c44a2ec549bcbf5ce2ade2848df4",
+        "review_id": "review_431c6fcfffcd4f59b5c45ae65d8b8311",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "survey_dataset",
+            "artifact": {
+              "artifact_id": "artifact_a4874ae0c1724b35a9b8b8cb8291ca55",
+              "sha256": "ff25448058c65fddd4019d74f3f947bd8a98e69a279553d2ffda0702bee11af6",
+              "media_type": "application/json",
+              "size_bytes": 622
+            }
+          },
+          {
+            "role": "survey_report",
+            "artifact": {
+              "artifact_id": "artifact_596d0f1dcfa346508bec098d9c47c830",
+              "sha256": "d8a9e0f0f4c6ee338da636528c6e7c81f06c652136e527d4b2178d6927222425",
+              "media_type": "application/json",
+              "size_bytes": 621
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T03",
+        "stage": "process_model",
+        "run_id": "run_74a0c42a5c2341d8b39fc47b2502922a",
+        "review_id": "review_a6edf3a41d554cf38c3e5c887c0a356d",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "scene",
+            "artifact": {
+              "artifact_id": "artifact_5d50a2c7578245fab663e17debeb1108",
+              "sha256": "c5a2a2e7853ce1b5428fd1ef04287e527d10897675e75cf8e83217e577612e65",
+              "media_type": "application/json",
+              "size_bytes": 620
+            }
+          },
+          {
+            "role": "model_manifest",
+            "artifact": {
+              "artifact_id": "artifact_60bb57e709204e558c164c3990db98c0",
+              "sha256": "65dea3783de8d774f2675563eb01534bf6617a8f88b2f38e7b928d5e151332a9",
+              "media_type": "application/json",
+              "size_bytes": 629
+            }
+          },
+          {
+            "role": "bom",
+            "artifact": {
+              "artifact_id": "artifact_104d6d9e90fa4eb8a881759d3ff4ba40",
+              "sha256": "58556af0b4f53955c336ee3dc3e283f390c6ab4b140ef4f83bdac3bccdb790b6",
+              "media_type": "application/json",
+              "size_bytes": 618
+            }
+          },
+          {
+            "role": "process_task",
+            "artifact": {
+              "artifact_id": "artifact_6202bd625b1a41dea3e181fb8c1129cf",
+              "sha256": "e7d58db046bc397477edc6fece387d46c923864fb6dc6852ffcda80d79338ee8",
+              "media_type": "application/json",
+              "size_bytes": 627
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T04",
+        "stage": "control_simulation",
+        "run_id": "run_cfc59e2f1f2c4fe69876fc57dba1d10f",
+        "review_id": "review_7a7bef356e5d4bd3bacb9a629755bdac",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "program_ir",
+            "artifact": {
+              "artifact_id": "artifact_22c6fca94f5c4bc9a2970ed2bf397426",
+              "sha256": "90f30690f9a5a3dcda170ced0605a1d860dcd0696be68a3b4e58e2446d61c0f4",
+              "media_type": "application/json",
+              "size_bytes": 630
+            }
+          },
+          {
+            "role": "simulation_result",
+            "artifact": {
+              "artifact_id": "artifact_c4d76fda2446426cbe60ad0ed1e30407",
+              "sha256": "4ceb0170b54b217bdeee1e09ec0a3ee87be9a31aeca75f42f901c78cf4c50595",
+              "media_type": "application/json",
+              "size_bytes": 637
+            }
+          },
+          {
+            "role": "trajectory",
+            "artifact": {
+              "artifact_id": "artifact_8af648262f4043029ba65e452f26ce8a",
+              "sha256": "5b0743cddb6d990b6404ea3bc0171925eda3b4ae71142b253990504ec3da5c17",
+              "media_type": "application/json",
+              "size_bytes": 630
+            }
+          },
+          {
+            "role": "simulation_video",
+            "artifact": {
+              "artifact_id": "artifact_d5782c01646b416d8649b1d778aa619d",
+              "sha256": "22df21b1158146df074e206b2d25b0a92f64c6226e7ae00aedab5ab61832e0fd",
+              "media_type": "application/json",
+              "size_bytes": 636
+            }
+          },
+          {
+            "role": "engineering_review",
+            "artifact": {
+              "artifact_id": "artifact_14a87e9a6d694fd0b67f7c7726e80d18",
+              "sha256": "9b18c31a2fa877738ffb3c8a40d80e6e5b272a357984e826e7a46ad454c6c8bf",
+              "media_type": "application/json",
+              "size_bytes": 638
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T05",
+        "stage": "visualization",
+        "run_id": "run_132b84a76c254ef19fd81033d3b8fac5",
+        "review_id": "review_8be36e4c0d07415a8286042f9b1c9164",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "approved_video",
+            "artifact": {
+              "artifact_id": "artifact_2a6a9ed27c114c1e9942750a1ca2341d",
+              "sha256": "974ec4ed752608d4be8a452c4588cd0ed0e499be6365495b83d019535a0f6e10",
+              "media_type": "application/json",
+              "size_bytes": 629
+            }
+          },
+          {
+            "role": "technical_package",
+            "artifact": {
+              "artifact_id": "artifact_ee965ecbd9e048ec917a8e1ead9fabb4",
+              "sha256": "ec9a7ec4bd9d3d060abb5fbde1d093c1faa38e97ff762d7a8596d0088ded2b11",
+              "media_type": "application/json",
+              "size_bytes": 632
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T06",
+        "stage": "investment",
+        "run_id": "run_4588e2519ea34cfdac147075da088a91",
+        "review_id": "review_f8e6343a6c8b4df7b61e30d0b95b3172",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "cost_result",
+            "artifact": {
+              "artifact_id": "artifact_db1d26e58f0f4fd89ea33c89e1d593c9",
+              "sha256": "a7ca4f078d11d8bc262355d9807065afed88abb235198fbb129404f8dbcdff2a",
+              "media_type": "application/json",
+              "size_bytes": 623
+            }
+          },
+          {
+            "role": "cashflow_result",
+            "artifact": {
+              "artifact_id": "artifact_cd946912baab4965a44269d10c3b3bcc",
+              "sha256": "73f079a522bb686167daeb69d054927d9085f694efd7a5a3c5f776964fdd252f",
+              "media_type": "application/json",
+              "size_bytes": 627
+            }
+          },
+          {
+            "role": "funding_need",
+            "artifact": {
+              "artifact_id": "artifact_b4ed23c66d0e400abd5d646744e159cc",
+              "sha256": "95ef07f3f272fb245cfb0a3f19cb8984b60a0d5e8e8eaa62719f13ad215f606e",
+              "media_type": "application/json",
+              "size_bytes": 624
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T07",
+        "stage": "loan_match",
+        "run_id": "run_234b5415abe2404fb24197cc5e488fb6",
+        "review_id": "review_6fad09bb88ff4564a433d0b485a47791",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "loan_match_result",
+            "artifact": {
+              "artifact_id": "artifact_e6a2393a9a544d7f91734b320cc22335",
+              "sha256": "c2cbcb949e66dea6d5178e8807d4dd0f2ca7aaf772d9354a721a1fd8766493ad",
+              "media_type": "application/json",
+              "size_bytes": 629
+            }
+          },
+          {
+            "role": "loan_terms",
+            "artifact": {
+              "artifact_id": "artifact_ce4e6d1aa5234e6fbc14ca15dc8a29ca",
+              "sha256": "a04a3e2bc767b77bb52887808424719efed81e6d3b272a8653a7be1d16a05354",
+              "media_type": "application/json",
+              "size_bytes": 622
+            }
+          },
+          {
+            "role": "drawdown_plan",
+            "artifact": {
+              "artifact_id": "artifact_970291d24f3f479599c35d0a465a80e7",
+              "sha256": "fb66f10c34d65191c6393910d57a19116aae38609b2cc60c9039c4ff2241fd5e",
+              "media_type": "application/json",
+              "size_bytes": 625
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T08",
+        "stage": "finance_recalculation",
+        "run_id": "run_cf804779cba944c08fea324bd70e8d9e",
+        "review_id": "review_724452ad544d49ea909cd6f42d6623d8",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "final_cost_result",
+            "artifact": {
+              "artifact_id": "artifact_b94fb8b38a284173890e2d665b69daf0",
+              "sha256": "2bd0b3979702c453442ebb6e0e6d867051734a4cbcc0a65e61d0977e43509d37",
+              "media_type": "application/json",
+              "size_bytes": 640
+            }
+          },
+          {
+            "role": "final_cashflow_result",
+            "artifact": {
+              "artifact_id": "artifact_68afd993be3544049c967724a9f459ed",
+              "sha256": "9f3033d52986a1f97c0885ba6b2b695d6c7dacef1b5207f9bc826e814bf42acd",
+              "media_type": "application/json",
+              "size_bytes": 644
+            }
+          },
+          {
+            "role": "debt_schedule",
+            "artifact": {
+              "artifact_id": "artifact_87d370946da5465baf7429f451a7f9f5",
+              "sha256": "5a9b9c9d02be3335b9b1e807661af47eeea014a82bb0adb98054aeed8e46c407",
+              "media_type": "application/json",
+              "size_bytes": 636
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T09",
+        "stage": "publication",
+        "run_id": "run_bde3b0bd485c4248a08eeb8c94be3bba",
+        "review_id": "review_05c3acaf4c0649fda0356731fa82eb12",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "report",
+            "artifact": {
+              "artifact_id": "artifact_a906e780a82b4eff8665534f59844bf9",
+              "sha256": "c7f8037ce2e25737ffe5a24a8dcd36c1e03a7ae3c084fed773aec9f93ef2da84",
+              "media_type": "application/json",
+              "size_bytes": 619
+            }
+          },
+          {
+            "role": "report_manifest",
+            "artifact": {
+              "artifact_id": "artifact_55f0b29edb374b329d51a2f4566327ed",
+              "sha256": "3a288cde972ac8f800647e16a4a557bd3add960ea95a90913011de8e57e6099f",
+              "media_type": "application/json",
+              "size_bytes": 628
+            }
+          },
+          {
+            "role": "application_package",
+            "artifact": {
+              "artifact_id": "artifact_0548a647111543b892c868f9e30f91d7",
+              "sha256": "774d9b1eacb1f2268a824ba785b7d9814d9fdd2025d85049edc68d50ed891da3",
+              "media_type": "application/json",
+              "size_bytes": 632
+            }
+          }
+        ]
+      },
+      {
+        "node_id": "T10",
+        "stage": "application_followup",
+        "run_id": "run_ef80c9e2674d446c80cbbb068f0a3e78",
+        "review_id": "review_b0ec21fc0785419598cff16fbff517b1",
+        "demo_exception": true,
+        "state": "SUCCEEDED",
+        "artifact_bindings": [
+          {
+            "role": "application_evidence",
+            "artifact": {
+              "artifact_id": "artifact_88903a7c30c04ca69eae7d4643c0ddbb",
+              "sha256": "b019a9153fa576f0eec41e172e1967ae91de570ed57854dd8246c7f4b2ef30bb",
+              "media_type": "application/json",
+              "size_bytes": 642
+            }
+          }
+        ]
+      }
+    ],
+    "publication_id": "publication_2c3fc5e331de467fbeb30164a4023481",
+    "publication_audience": "internal",
+    "real_project_delivered": false,
+    "bank_submitted": false,
+    "real_video_produced": false
+  },
+  "execution_status": "COMPLETED",
+  "runtime_state_included": false
+}

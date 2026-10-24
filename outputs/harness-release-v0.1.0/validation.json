@@ -1,0 +1,53 @@
+{
+  "release": "0.1.0",
+  "verified_at": "2026-10-24T04:02:20.478808+00:00",
+  "python": "3.14.6",
+  "platform": "Darwin",
+  "unit_and_integration_tests": {
+    "tests": 153,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "warnings": [
+    {
+      "kind": "upstream_deprecation",
+      "detail": "Starlette TestClient currently warns about HTTPX transport deprecation; all tests pass."
+    }
+  ],
+  "demo": {
+    "status": "COMPLETED",
+    "engineering_calls": 4,
+    "domain_calls": 9,
+    "external_calls": 0,
+    "workflow_stages": 10,
+    "publication_audience": "internal"
+  },
+  "verified": [
+    "SQLite transactional service",
+    "API boundaries",
+    "scope and role enforcement",
+    "immutable version approvals",
+    "budget concurrency",
+    "lease recovery and fencing",
+    "paid UNKNOWN reconciliation",
+    "local deterministic tools",
+    "HTTPX provider mocks",
+    "Temporal SDK sandbox and ActivityEnvironment",
+    "CLI and isolated demo",
+    "wheel packaging"
+  ],
+  "not_verified": [
+    "Live PostgreSQL instance",
+    "Docker/Compose execution",
+    "Temporal Server integration",
+    "SOLIDWORKS conversion worker",
+    "Live RoboDK/collision simulation",
+    "Certified robot controller output or real robot actuation",
+    "Paid Seedance account/model call and billing",
+    "Generated video binary archival",
+    "Bank submission/approval/disbursement",
+    "Enterprise SSO and high availability"
+  ],
+  "model_integration": "Structured proposal input is implemented; no automatic remote LLM calls in this release."
+}

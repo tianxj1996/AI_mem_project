@@ -1,0 +1,53 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_1df9c333bcf748198139de4148f1bae3",
+  "invocation_id": "invocation_1df9c333bcf748198139de4148f1bae3",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "scene",
+      "artifact": {
+        "artifact_id": "artifact_0be4689dc20e4b20b805af0a8474e1b6",
+        "sha256": "ec22cb0e5660c0a1cc7504f5f17a6d6c714ffcd5a571045ef4df33712af57538",
+        "media_type": "application/json",
+        "size_bytes": 425
+      }
+    },
+    {
+      "role": "model_manifest",
+      "artifact": {
+        "artifact_id": "artifact_2c8a9d81e7704e1b93b06085e03c9fb3",
+        "sha256": "c77af9701a3ea87e4b0c1b163e50310c190b7a562e376d9feb5bb921bde79557",
+        "media_type": "application/json",
+        "size_bytes": 363
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "scene_structure",
+      "status": "PASS",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "Explicit units, frame graph and finite coordinates validated",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "cad_geometry_completeness",
+      "status": "UNKNOWN",
+      "scope": "OFFLINE_ENGINEERING",
+      "reason": "JSON import did not parse CAD solids or load meshes",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:19.942837+00:00"
+}

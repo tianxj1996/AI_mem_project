@@ -1,0 +1,7 @@
+{
+  "id": "robot_1",
+  "axis_count": 4,
+  "tcp": {
+    "status": "unresolved"
+  }
+}

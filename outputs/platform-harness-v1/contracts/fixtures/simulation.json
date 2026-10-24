@@ -1,0 +1,9 @@
+{
+  "fixture_only": true,
+  "source": "mock",
+  "cycle_time_s": null,
+  "checks": {
+    "collision": "UNKNOWN",
+    "reachability": "UNKNOWN"
+  }
+}

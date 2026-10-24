@@ -1,0 +1,79 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_9eeefc3be7164b2299f6595e5ace528e",
+  "invocation_id": "invocation_9eeefc3be7164b2299f6595e5ace528e",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "survey_report",
+      "artifact": {
+        "artifact_id": "artifact_9260daab17454d0f921af288309f6a42",
+        "sha256": "75d34db4dd2263e92bc1367d0b8d9310a0c2e694ca9155bf9f1f651b40fe8c5d",
+        "media_type": "application/json",
+        "size_bytes": 462
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "survey.length_unit",
+      "status": "PASS",
+      "reason": "Supported declared length unit: m or mm",
+      "scope": "survey",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "survey.frame.conveyor",
+      "status": "PASS",
+      "reason": "Equipment frame must match declared survey frame",
+      "scope": "survey",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "survey.measurement.0.length",
+      "status": "PASS",
+      "reason": "Positive measurement with declared supported unit",
+      "scope": "survey",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "survey.measurement.0.width",
+      "status": "PASS",
+      "reason": "Positive measurement with declared supported unit",
+      "scope": "survey",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "survey.measurement.0.height",
+      "status": "PASS",
+      "reason": "Positive measurement with declared supported unit",
+      "scope": "survey",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "survey.measurement.0.mass",
+      "status": "PASS",
+      "reason": "Positive measurement with declared supported unit",
+      "scope": "survey",
+      "evidence_refs": []
+    },
+    {
+      "check_id": "survey.required_fields",
+      "status": "PASS",
+      "reason": "Structural and measurement provenance validation only; no geometry or physical safety certification",
+      "scope": "survey",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:20.040363+00:00"
+}

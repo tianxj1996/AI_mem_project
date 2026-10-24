@@ -1,0 +1,37 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_714deabe0ff940d296954dbe6aae7332",
+  "invocation_id": "invocation_714deabe0ff940d296954dbe6aae7332",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "cost_result",
+      "artifact": {
+        "artifact_id": "artifact_1023943606224c039803e9321d8aff31",
+        "sha256": "51cb5664f05f77f0ed19b091313aff12f64ad8cd66c457753bb7c4f1854e64ee",
+        "media_type": "application/json",
+        "size_bytes": 1140
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "cost.complete",
+      "status": "PASS",
+      "reason": "All required prices, validity and coverage present",
+      "scope": "finance",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:20.056407+00:00"
+}

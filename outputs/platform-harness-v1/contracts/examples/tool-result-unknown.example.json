@@ -1,0 +1,25 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "request_demo_video",
+  "invocation_id": "invocation_demo_video",
+  "status": "UNKNOWN",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [],
+  "domain_checks": [],
+  "missing_fields": [],
+  "error": {
+    "code": "PROVIDER_OUTCOME_UNKNOWN",
+    "category": "OUTCOME_UNKNOWN",
+    "message": "Synthetic response-loss case; no real provider request occurred.",
+    "retryable": false,
+    "details": {}
+  },
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": null
+  },
+  "completed_at": null
+}

@@ -1,0 +1,37 @@
+{
+  "contract_type": "tool_result",
+  "schema_version": "1.0.0",
+  "request_id": "invocation_0ed7378b0b904afb842c982a04c3f285",
+  "invocation_id": "invocation_0ed7378b0b904afb842c982a04c3f285",
+  "status": "SUCCEEDED",
+  "execution_mode": "live",
+  "evidence_class": "PROVIDED",
+  "output_refs": [
+    {
+      "role": "debt_schedule",
+      "artifact": {
+        "artifact_id": "artifact_af721835c4ec4a85a992a1c9c624ce1f",
+        "sha256": "645caa90738409f88124c43471cc946c83fbe059399d5ca1626af123af4c750a",
+        "media_type": "application/json",
+        "size_bytes": 3357
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "check_id": "debt.conservation",
+      "status": "PASS",
+      "reason": "Total principal equals drawdown; final balance is zero",
+      "scope": "finance",
+      "evidence_refs": []
+    }
+  ],
+  "missing_fields": [],
+  "error": null,
+  "external_job": null,
+  "usage": {
+    "currency": "CNY",
+    "actual_cost": "0.00"
+  },
+  "completed_at": "2026-10-24T04:02:20.072887+00:00"
+}

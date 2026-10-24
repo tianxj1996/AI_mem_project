@@ -1,0 +1,7 @@
+{
+  "fixture_only": true,
+  "units": "mm",
+  "axis_convention": "Z_UP",
+  "objects": [],
+  "note": "Contract example only; not an executable robot scene."
+}

@@ -1,0 +1,10 @@
+{
+  "fixture_only": true,
+  "axis_count": 4,
+  "kinematics": null,
+  "tcp": null,
+  "missing_fields": [
+    "kinematics",
+    "tcp"
+  ]
+}

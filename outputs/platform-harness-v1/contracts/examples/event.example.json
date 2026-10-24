@@ -1,0 +1,19 @@
+{
+  "contract_type": "event_envelope",
+  "schema_version": "1.0.0",
+  "event_id": "event_demo_001",
+  "event_type": "run.state_changed",
+  "occurred_at": "2026-10-24T00:00:02Z",
+  "tenant_id": "tenant_demo",
+  "project_id": "project_demo",
+  "aggregate_type": "Run",
+  "aggregate_id": "run_demo_001",
+  "aggregate_version": 2,
+  "actor_id": "service_demo_harness",
+  "trace_id": "trace_demo_001",
+  "payload": {
+    "from": "RUNNING",
+    "to": "WAITING_REVIEW",
+    "result_artifact_id": "artifact_demo_simulation"
+  }
+}
