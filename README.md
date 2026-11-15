@@ -2,7 +2,7 @@
 
 AI+工程科，八个小 AI 人。以机械臂码垛为最小落地场景，连接工厂、快递站的产线升级需求与现场、工艺、控制、媒体、造价、融资、银行服务及项目统筹团队，形成从现场资料到改造方案、贷款申请材料和后续跟进的交付流程。
 
-项目目前由两个模块组成：**Harness 执行与服务平台**负责组织专业任务、资料、计算、复核和交付；**IERAgent 工程模块**提供 CAD 静态数字孪生、三维场景查看及机器人程序与仿真的基础框架。当前已有可运行代码、技术方案和合成演示，真实工程与金融服务能力按接入计划逐步验收。
+项目按分支组织：**Harness 执行与服务平台**负责组织专业任务、资料、计算、复核和交付；**IERAgent 工程模块**提供 CAD 静态数字孪生、三维场景查看及机器人程序与仿真的基础框架；**web_implementation** 引入 Open Industry Project，提供浏览器端工业自动化仿真和内置 PLC。当前已有可运行代码、技术方案和合成演示，真实工程与金融服务能力按接入计划逐步验收。
 
 ## 从这里开始
 
@@ -210,4 +210,4 @@ npm run build --prefix src/ieragent/web
 - [技术方案与契约 ZIP](https://github.com/tianxj1996/AI_mem_project/blob/Harness/outputs/AI工程科_Harness技术方案与契约_V1.zip)
 - [Python wheel](https://github.com/tianxj1996/AI_mem_project/blob/Harness/outputs/harness-release-v0.1.0/ai_engineering_harness-0.1.0-py3-none-any.whl) · [下载校验值](https://github.com/tianxj1996/AI_mem_project/blob/Harness/outputs/harness-release-v0.1.0/SHA256SUMS.txt)
 
-本页核对日期：**2026-10-26**。项目级导航在 `main` 更新，各模块的安装细节与能力说明随对应代码分支维护。
+本页核对日期：**2026-11-15**。项目级导航在 `main` 更新，各模块的安装细节与能力说明随对应代码分支维护。
