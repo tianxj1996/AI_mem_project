@@ -13,6 +13,7 @@ AI+工程科，八个小 AI 人。以机械臂码垛为最小落地场景，连�
 | 开发平台、工具网关与任务执行系统 | [Harness 安装说明](https://github.com/tianxj1996/AI_mem_project/blob/Harness/platform/README.md) · [完整运行规范](https://github.com/tianxj1996/AI_mem_project/blob/Harness/platform/docs/HARNESS.md) |
 | 查看 CAD 工作站、研究建模与机器人基础能力 | [IERAgent 工程说明](https://github.com/tianxj1996/AI_mem_project/blob/mengxing/IERAgent/README.md) |
 | 复核已有交付与验证范围 | [Harness 验证报告](https://github.com/tianxj1996/AI_mem_project/blob/Harness/outputs/harness-release-v0.1.0/验证报告.md) |
+| 运行浏览器端工业仿真与 PLC 编辑器 | [Open Industry Project 本地部署](DEPLOYMENT.md)（`web_implementation` 分支） |
 
 ## 平台如何交付一个项目
 
@@ -46,6 +47,7 @@ AI+工程科，八个小 AI 人。以机械臂码垛为最小落地场景，连�
 | [`main`](https://github.com/tianxj1996/AI_mem_project/tree/main) | 整个项目的总入口与导航 | 本 README |
 | [`Harness`](https://github.com/tianxj1996/AI_mem_project/tree/Harness) | 咨询及内部服务平台的执行核心 | `platform/` 源码、工作台、工具、测试；`outputs/` 方案与交付包 |
 | [`mengxing`](https://github.com/tianxj1996/AI_mem_project/tree/mengxing) | 工程数字孪生与机器人基础模块 | `IERAgent/` 源码、CAD/模型资源、三维查看器和工程文档 |
+| [`web_implementation`](https://github.com/tianxj1996/AI_mem_project/tree/web_implementation) | 浏览器端工业自动化仿真 | `Open-Industry-Project/` 完整源码与资源；[本地部署说明](DEPLOYMENT.md) |
 
 `main` 目前提供跨分支导航。平台与工程模块需要分别检出对应分支；下文的目录树描述各分支中的内容。
 
