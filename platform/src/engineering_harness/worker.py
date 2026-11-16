@@ -27,7 +27,8 @@ def default_handlers():
     from .tools.domain import HANDLERS as domain
     from .tools.engineering import HANDLERS as engineering
     from .tools.video import HANDLERS as video
-    return {**domain, **engineering, **video}
+    from .tools.open_industry import HANDLERS as open_industry
+    return {**domain, **engineering, **video, **open_industry}
 
 
 class Worker:

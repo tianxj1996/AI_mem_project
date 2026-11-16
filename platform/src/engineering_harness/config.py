@@ -2,6 +2,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 import os
+import json
 
 
 @dataclass
@@ -24,6 +25,13 @@ class Settings:
     temporal_task_queue: str = "engineering-harness"
     worker_poll_seconds: float = 1.0
     ieragent_path: str = ""
+    # Retained above only for old callers; the retired IERAgent package is never loaded.
+    oip_enabled: bool = False
+    oip_path: str = ""
+    oip_commit: str = "d04b0012bc4eb697b2641d94dd3f7a8f92d6aacb"
+    oip_node: str = "node"
+    oip_timeout_seconds: int = 120
+    oip_templates: dict = field(default_factory=dict)
 
     @classmethod
     def from_env(cls):
@@ -39,4 +47,9 @@ class Settings:
                    llm_model=os.getenv("HARNESS_LLM_MODEL", ""),
                    temporal_address=os.getenv("TEMPORAL_ADDRESS", "localhost:7233"),
                    temporal_namespace=os.getenv("TEMPORAL_NAMESPACE", "default"),
-                   ieragent_path=os.getenv("IERAGENT_PATH", ""))
+                   oip_enabled=os.getenv("HARNESS_ENABLE_OIP", "false").lower() == "true",
+                   oip_path=os.getenv("HARNESS_OIP_PATH", ""),
+                   oip_commit=os.getenv("HARNESS_OIP_COMMIT", "d04b0012bc4eb697b2641d94dd3f7a8f92d6aacb"),
+                   oip_node=os.getenv("HARNESS_OIP_NODE", "node"),
+                   oip_timeout_seconds=int(os.getenv("HARNESS_OIP_TIMEOUT_SECONDS", "120")),
+                   oip_templates=json.loads(os.getenv("HARNESS_OIP_TEMPLATES", "{}")))

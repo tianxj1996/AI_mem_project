@@ -1,3 +1,5 @@
+> 历史 V1 文档：新交付方式已在 2026-11-16 调整为现场 CAD 入口、后台工程执行、客户只读成果和受控变更；旧 IERAgent 停用，采用 web_implementation 的 Open Industry Project。当前依据请从仓库根 README 进入 V2 方案和 Harness 0.2.0。
+
 # AI 工程科｜平台技术方案与 Harness 开发基线 V1
 
 日期：2026-10-24。依据：已确认的平台业务方案、当前 IERAgent 源码与工程数据、各专业组材料及所引官方技术文档。

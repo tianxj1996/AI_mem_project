@@ -1,24 +1,15 @@
 """Offline engineering adapters; no robot network or controller execution.
 
-JSON input is a versioned interchange boundary. Native CAD export, native STEP
-conversion, certified controller postprocessing and live simulation are explicitly
-unavailable until a separately tested worker is installed.
+JSON input is a versioned interchange boundary. Native CAD export, certified controller postprocessing and live simulation are
+unavailable here. STEP conversion uses the separate Open Industry adapter.
 """
 from __future__ import annotations
 
-import copy
-import hashlib
-import importlib
-import importlib.util
 import math
-from pathlib import Path
-import sys
-import threading
 
 from ..errors import ToolError
 from ..protocol import ToolContext, ToolOutput, ProducedArtifact
 
-_LOCK = threading.Lock()
 _SCENE_KEYS = {"schema_version", "name", "description", "source", "units", "world_frame", "objects", "frames", "constraints"}
 _CHECKS = ("reachability", "collision", "joint_limits", "tcp_calibration", "payload", "io_sequence", "cycle_time", "controller_compatibility")
 
@@ -144,65 +135,12 @@ def _require_scene(scene):
         raise ToolError("SCENE_INVALID", "Scene structure requires correction", details={"issues": issues})
 
 
-def _existing_validator(ctx, scene):
-    """Load only a deployment-configured IERAgent package, under its own namespace.
-
-    This does not call SceneBuilder or CAD scripts that publish global output.
-    """
-    configured = getattr(ctx.config, "ieragent_path", "") if ctx.config else ""
-    if not configured:
-        return None
-    root = Path(configured).resolve()
-    package = root / "src" / "ieragent"
-    if not (package / "__init__.py").is_file():
-        _unavailable("Configured IERAgent installation has no Python package")
-    name = "_harness_ieragent_" + hashlib.sha256(str(root).encode()).hexdigest()[:12]
-    with _LOCK:
-        if name not in sys.modules:
-            spec = importlib.util.spec_from_file_location(name, package / "__init__.py", submodule_search_locations=[str(package)])
-            module = importlib.util.module_from_spec(spec)
-            sys.modules[name] = module
-            try:
-                spec.loader.exec_module(module)
-            except Exception as exc:
-                sys.modules.pop(name, None)
-                raise ToolError("IERAGENT_LOAD_FAILED", "Configured IERAgent package could not be loaded", category="PERMANENT") from exc
-        try:
-            module = importlib.import_module(name + ".scene_builder.validator")
-            transforms = importlib.import_module(name + ".scene_builder.transforms")
-            resolved = copy.deepcopy(scene)
-            nodes = {o["id"]: o for o in resolved.get("objects", []) + resolved.get("frames", [])}
-            world = resolved["world_frame"]
-            matrices = {"world": transforms.compose_matrix(world["position"], {"rotation_euler_zyx_deg": world["rotation_euler_zyx_deg"]})}
-            def matrix(oid):
-                if oid not in matrices:
-                    obj = nodes[oid]
-                    rotation = dict(obj["rotation"])
-                    if "quaternion_xyzw" in rotation:
-                        rotation["rotation_quaternion"] = rotation.pop("quaternion_xyzw")
-                    matrices[oid] = transforms.mat4_mul(matrix(obj["parent"]), transforms.compose_matrix(obj["position"], rotation, obj.get("scale", [1, 1, 1])))
-                return matrices[oid]
-            for oid, obj in nodes.items():
-                m = matrix(oid)
-                computed = [m[r][c] for c in range(4) for r in range(4)]
-                if "world_matrix" in obj and any(abs(a-b) > 1e-6 for a,b in zip(computed, obj["world_matrix"])):
-                    raise ToolError("WORLD_TRANSFORM_MISMATCH", "Provided world transform does not match the frame graph")
-                obj["world_matrix"] = computed
-            return module.SceneValidator(resolved).validate().as_dict()
-        except ToolError:
-            raise
-        except Exception as exc:
-            raise ToolError("IERAGENT_VALIDATION_FAILED", "Existing validator could not evaluate this scene", category="PERMANENT") from exc
-
-
 def cad_import(ctx: ToolContext):
-    if ctx.params["import_profile"] not in ("scene-json.v1", "ieragent-scene-json.v1"):
+    if ctx.params["import_profile"] != "scene-json.v1":
         _unavailable("Native STEP/CAD conversion requires a configured, tested converter; use scene-json.v1 for JSON scenes")
     scene = ctx.json_input("cad_source")
     _require_scene(scene)
-    existing = _existing_validator(ctx, scene)
-    if existing is not None and not existing["valid"]:
-        raise ToolError("SCENE_INVALID", "IERAgent structural validation failed", details={"validation": existing})
+    existing = None  # Historical response field; no retired platform is loaded.
     manifest = ctx.json_input("cad_manifest") if "cad_manifest" in ctx.inputs else {}
     if not isinstance(manifest, dict):
         raise ToolError("MANIFEST_INVALID", "CAD manifest must be an object")
@@ -228,9 +166,7 @@ def cad_export(ctx):
 def scene_validate(ctx):
     scene = ctx.json_input("scene")
     issues = scene_issues(scene)
-    existing = _existing_validator(ctx, scene) if not issues else None
-    if existing and not existing["valid"]:
-        issues += existing["errors"]
+    existing = None
     checks = [_check("scene_structure", "FAIL" if issues else "PASS", "Structural validation only")]
     checks += [_check(k, "UNKNOWN", "Not evaluated by structural scene validation") for k in _CHECKS]
     return ToolOutput(outputs=[ProducedArtifact("scene_report", {"schema_version": "1.0.0", "valid": not issues,

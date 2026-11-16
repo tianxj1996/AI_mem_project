@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "workflow_id": "palletizing_consulting.v1",
-  "implementation_status": "PROPOSED",
+  "workflow_id": "palletizing_consulting.v2",
+  "implementation_status": "IMPLEMENTED_WITH_DECLARED_SCOPE",
   "maximum_scenario_iterations": 3,
   "automatic_bank_submission": false,
   "automatic_physical_control": false,
@@ -74,9 +74,10 @@
       "allowed_tools": [
         "cad.import",
         "cad.export",
-        "scene.validate"
+        "scene.validate",
+        "oip.cad_convert"
       ],
-      "execution_type": "HUMAN_ASSISTED",
+      "execution_type": "BACKGROUND_WITH_INTERNAL_REVIEW",
       "review_gate": "process.review",
       "required_input_roles": [
         "survey_dataset"
@@ -101,9 +102,10 @@
       ],
       "allowed_tools": [
         "program.build",
-        "simulation.run"
+        "simulation.run",
+        "oip.project_test"
       ],
-      "execution_type": "HUMAN_ASSISTED",
+      "execution_type": "BACKGROUND_WITH_INTERNAL_REVIEW",
       "review_gate": "engineering.review",
       "required_input_roles": [
         "scene",
@@ -289,5 +291,7 @@
         "max_format_repairs": 0
       }
     }
-  ]
+  ],
+  "preferred_engineering_backend": "open-industry-project",
+  "customer_access": "PUBLISHED_RESULTS_ONLY"
 }

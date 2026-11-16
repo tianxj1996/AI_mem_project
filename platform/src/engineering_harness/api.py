@@ -154,6 +154,17 @@ class PublicationRequest(RequestModel):
     bindings: list[Binding] = Field(min_length=1, max_length=100)
 
 
+class CustomerChangeRequest(RequestModel):
+    publication_id: str = Field(min_length=1, max_length=200)
+    manifest_hash: str = Field(pattern=r"^[a-f0-9]{64}$")
+    reason: str = Field(min_length=1, max_length=5000)
+
+
+class ChangeDecisionRequest(RevisionRequest):
+    decision: Literal["APPROVE", "REJECT"]
+    comment: str = Field(min_length=1, max_length=5000)
+
+
 class WorkflowRequest(RequestModel):
     baseline_id: str = Field(min_length=1, max_length=200)
     name: str = Field(default="机械臂码垛改造", min_length=1, max_length=200)
@@ -244,13 +255,15 @@ def create_app(settings: Settings | None = None, harness: Any | None = None) -> 
     if harness is None:
         from .service import Harness
         harness = Harness(settings)
-    app = FastAPI(title="AI 工程科 · Engineering Harness", version="0.1.0",
+    app = FastAPI(title="AI 工程科 · Engineering Harness", version="0.2.0",
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(RequestBodyLimit, max_bytes=settings.max_upload_bytes + 1024 * 1024)
     app.state.harness = harness
     app.state.settings = settings
     static_path = Path(__file__).parent / "static" / "index.html"
     source = static_path.read_text(encoding="utf-8") if static_path.exists() else ""
+    customer_path = static_path.with_name("customer.html")
+    source += customer_path.read_text(encoding="utf-8") if customer_path.exists() else ""
     hashes = {tag: ["'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
                     for s in re.findall(rf"<{tag}[^>]*>(.*?)</{tag}>", source, re.S)]
               for tag in ("script", "style")}
@@ -310,10 +323,14 @@ def create_app(settings: Settings | None = None, harness: Any | None = None) -> 
     def index():
         return FileResponse(static_path, media_type="text/html")
 
+    @app.get("/customer", include_in_schema=False)
+    def customer_index():
+        return FileResponse(customer_path, media_type="text/html")
+
     @app.get("/health", include_in_schema=False)
     @app.get("/api/v1/health")
     def health():
-        return {"status": "ok", "environment": settings.environment, "version": "0.1.0",
+        return {"status": "ok", "environment": settings.environment, "version": "0.2.0",
                 "execution": "worker", "bank_submission": "disabled"}
 
     @app.get("/api/v1/tools")
@@ -470,5 +487,45 @@ def create_app(settings: Settings | None = None, harness: Any | None = None) -> 
                        payload=Depends(validated(RevisionRequest)), current=Depends(actor)):
         from .planner import Planner
         return Planner(harness).apply(current, project_id, run_id, proposal_id, payload)
+
+    @app.get("/api/v1/customer/projects")
+    def customer_projects(current=Depends(actor)):
+        return harness.list_customer_projects(current)
+
+    @app.get("/api/v1/customer/projects/{project_id}")
+    def customer_project(project_id: str, current=Depends(actor)):
+        return harness.get_customer_project(current, project_id)
+
+    @app.get("/api/v1/customer/projects/{project_id}/publications/{publication_id}")
+    def customer_publication(project_id: str, publication_id: str, current=Depends(actor)):
+        return harness.get_customer_publication(current, project_id, publication_id)
+
+    @app.get("/api/v1/customer/projects/{project_id}/publications/{publication_id}/artifacts/{artifact_id}/content")
+    def customer_artifact(project_id: str, publication_id: str, artifact_id: str, current=Depends(actor)):
+        metadata, data = harness.read_customer_artifact(current, project_id, publication_id, artifact_id)
+        filename = str(metadata["filename"]).replace("\\", "/").rsplit("/", 1)[-1]
+        filename = "".join(ch for ch in filename if ord(ch) >= 32 and ord(ch) != 127)[:180] or "result.bin"
+        return Response(data, media_type="application/octet-stream",
+                        headers={"Content-Disposition": "attachment; filename=result.bin; filename*=UTF-8''" + quote(filename, safe="")})
+
+    @app.get("/api/v1/customer/projects/{project_id}/change-requests")
+    def customer_changes(project_id: str, current=Depends(actor)):
+        return harness.list_customer_change_requests(current, project_id)
+
+    @app.post("/api/v1/customer/projects/{project_id}/change-requests", status_code=201)
+    def customer_change(project_id: str, payload=Depends(validated(CustomerChangeRequest)),
+                        key=Depends(idempotency_key), current=Depends(actor)):
+        return harness.create_customer_change_request(current, project_id, payload, key)
+
+    @app.get("/api/v1/projects/{project_id}/change-requests")
+    def changes(project_id: str, current=Depends(actor)):
+        return harness.list_change_requests(current, project_id)
+
+    @app.post("/api/v1/projects/{project_id}/change-requests/{request_id}/decision")
+    def change_decision(project_id: str, request_id: str, payload=Depends(validated(ChangeDecisionRequest)), current=Depends(actor)):
+        return harness.decide_change_request(current, project_id, request_id, payload)
+
+    from .intake_api import register_intake_routes
+    register_intake_routes(app, harness, actor, json_payload, idempotency_key)
 
     return app

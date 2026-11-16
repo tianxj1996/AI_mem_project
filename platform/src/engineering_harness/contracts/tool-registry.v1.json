@@ -923,6 +923,74 @@
       },
       "unknown_input_roles_allowed": false,
       "conditional_input_requirements": []
+    },
+    {
+      "name": "oip.cad_convert",
+      "version": "2.0.0",
+      "implementation_status": "IMPLEMENTED_WITH_DECLARED_SCOPE",
+      "queue": "engineering",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "cad_source",
+        "cad_manifest"
+      ],
+      "possible_output_roles": [
+        "model_glb",
+        "cad_conversion_report"
+      ],
+      "timeout_s": 300,
+      "maximum_attempts": 2,
+      "policy_id": "policy.oip.cad_convert.v2",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "cad_source": {
+          "min": 1,
+          "max": 1
+        },
+        "cad_manifest": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
+    },
+    {
+      "name": "oip.project_test",
+      "version": "2.0.0",
+      "implementation_status": "IMPLEMENTED_WITH_DECLARED_SCOPE",
+      "queue": "engineering",
+      "side_effect": "LOCAL_WRITE",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "required_input_roles": [
+        "oip_project"
+      ],
+      "possible_output_roles": [
+        "oip_test_report"
+      ],
+      "timeout_s": 300,
+      "maximum_attempts": 2,
+      "policy_id": "policy.oip.project_test.v2",
+      "unknown_outcome_policy": "CHECK_LEDGER",
+      "external_idempotency_verified": null,
+      "input_role_cardinality": {
+        "oip_project": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unknown_input_roles_allowed": false,
+      "conditional_input_requirements": []
     }
   ]
 }

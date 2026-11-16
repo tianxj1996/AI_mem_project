@@ -21,6 +21,8 @@ from .config import Settings
 from .contracts import (CLEARANCE, NODES, NODE_IDS, REGISTRY, REVIEW_ROLES, ROLES, TERMINAL,
                         WORKFLOW, cents, digest, fingerprint, money, validate_key, validate_tool)
 from .errors import HarnessError
+from .customer import CustomerDeliveryMixin
+from .intake import CadIntakeMixin
 from .storage import Database, events, idempotency, now, uid
 
 
@@ -32,7 +34,7 @@ class Principal:
     tenant_admin: bool = False
 
 
-class Harness:
+class Harness(CadIntakeMixin, CustomerDeliveryMixin):
     def __init__(self, settings: Settings | None = None):
         self.settings = settings or Settings.from_env()
         if self.settings.environment not in {"demo", "pilot", "production"}:
@@ -69,7 +71,7 @@ class Harness:
         return user
 
     def _scope(self, u, actor, project_id, *, write=False):
-        user = self._user(u, actor)
+        user = self._internal_user(u, actor)
         project = u.get(project_id, "project")
         if not project or project["tenant_id"] != actor.tenant_id:
             raise HarnessError("NOT_FOUND", "项目不可访问。", 404)
@@ -174,7 +176,7 @@ class Harness:
 
     def create_project(self, actor, payload):
         with self.db.transaction() as u:
-            self._user(u, actor)
+            self._internal_user(u, actor)
             project = u.add("project", actor.tenant_id, "", {"name": str(payload.get("name", "码垛改造项目"))[:200],
                 "description": str(payload.get("description", ""))[:5000],
                 "owner_id": actor.user_id, "current_baseline_id": None, "currency": "CNY",
@@ -196,7 +198,7 @@ class Harness:
 
     def list_projects(self, actor):
         with self.db.transaction(False) as u:
-            user = self._user(u, actor)
+            user = self._internal_user(u, actor)
             allowed = {m["project_id"] for m in u.find("membership", actor.tenant_id)
                        if m["enabled"] and m["user_id"] == actor.user_id}
             return {"items": [self._project_view(p) for p in u.find("project", actor.tenant_id)
@@ -221,6 +223,7 @@ class Harness:
             clearance = payload.get("clearance", "INTERNAL")
             if not isinstance(roles, list) or not roles or not set(roles) <= ROLES or clearance not in CLEARANCE:
                 raise HarnessError("INVALID_MEMBERSHIP", "角色或密级非法。")
+            self._validate_customer_membership(u, user, roles)
             existing = [m for m in u.find("membership", actor.tenant_id, pid) if m["user_id"] == user["id"]]
             values = {"user_id": user["id"], "roles": sorted(set(roles)), "clearance": clearance,
                       "enabled": bool(payload.get("enabled", True))}
@@ -292,6 +295,9 @@ class Harness:
         if kind not in {"INITIAL", "STAGE_EXTENSION", "REVISION"} or (kind == "INITIAL" and parent):
             raise HarnessError("INVALID_BASELINE", "基线变更类型非法。")
         merged = self._map(parent["bindings"]) if parent else {}
+        # Reserved service-only field: upstream handoffs retire derived bindings.
+        for role in payload.get("_retired_roles", []):
+            merged.pop(role, None)
         for binding in changes:
             if kind == "STAGE_EXTENSION" and binding["role"] in merged and merged[binding["role"]] != binding["artifact"]:
                 raise HarnessError("NOT_AN_EXTENSION", "阶段扩展不能替换已有角色；请创建 REVISION。", 409)
@@ -964,7 +970,8 @@ class Harness:
             self._scope(u, actor, pid, write=True)
             def action():
                 baseline = self._entity(u, actor, pid, payload.get("baseline_id"), "baseline")
-                plans = payload.get("stage_plans", {})
+                from .intake import default_stage_plans
+                plans = payload["stage_plans"] if "stage_plans" in payload else default_stage_plans()
                 if not isinstance(plans, dict) or set(plans) - set(NODE_IDS):
                     raise HarnessError("INVALID_PLAN", "stage_plans 必须按 T01–T10 定义。")
                 wf = u.add("workflow", actor.tenant_id, pid, {"name": str(payload.get("name", "机械臂码垛改造"))[:200],
@@ -1077,8 +1084,11 @@ class Harness:
 
     def list_tools(self, actor):
         with self.db.transaction(False) as u:
-            self._user(u, actor)
+            self._internal_user(u, actor)
+        oip_configured = self.settings.oip_enabled and self.settings.oip_path and self.settings.oip_commit
         capabilities = {
+            "oip.cad_convert": "CONFIGURED_LOCAL" if oip_configured else "DISABLED",
+            "oip.project_test": "TRUSTED_TEMPLATE_ONLY" if oip_configured else "DISABLED",
             "cad.import": "SCENE_JSON_ONLY", "cad.export": "UNAVAILABLE_REQUIRES_CAD_WORKER", "program.build": "DRAFT_IR_ONLY",
             "simulation.run": "MOCK_ONLY", "media.prepare": "MANIFEST_ONLY",
             "video.create": "CONFIGURED_EXTERNAL" if self.settings.seedance_enabled and self.settings.seedance_api_key and self.settings.seedance_model else "DISABLED",

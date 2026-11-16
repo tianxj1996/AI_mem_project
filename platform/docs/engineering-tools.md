@@ -1,3 +1,5 @@
+> V2（2026-11-16）：新工程底座采用 `web_implementation/Open-Industry-Project`。新增 `oip.cad_convert`（真实 STEP→GLB）与 `oip.project_test`（可信模板 headless 控制测试），详细输入、配置与证据范围见 [V2 接入规范](CAD后台交付与Web仿真接入_V2.md)。下文 `cad.import`、草稿 IR 和 Mock 为兼容工具，其能力不能推断为 OIP 客户产线已自动接通。
+
 # 工程与视频适配器运行约定
 
 当前实现可执行 JSON 场景校验、确定性候选 IR 构造、显式 Mock 节拍估计、录屏素材引用整理，以及禁用状态起步的 Seedance 任务创建/查询。工程检查与工具成功状态分开。测试通过不代表设备或控制器已验证。
@@ -8,7 +10,7 @@
 |---|---|---|
 | cad.import | `import_profile=scene-json.v1` / `ieragent-scene-json.v1`：解析已上传 artifact JSON，单位、坐标、ID、父图及有限数验证 | 原生 STEP 转换不运行现有硬编码 CAD 发布脚本，返回 CAPABILITY_UNAVAILABLE |
 | cad.export | 明确报告能力缺失 | 需 Windows SOLIDWORKS 授权 worker，不能在本机伪造 STEP/BOM |
-| scene.validate | 场景结构报告；可调用部署配置指定的现有 IERAgent SceneValidator，先由其纯数学模块求世界矩阵 | 不计算真实碰撞、可达性或安全结论 |
+| scene.validate | 兼容 JSON 场景的本地纯结构报告；不加载旧平台 | 不计算真实碰撞、可达性或安全结论 |
 | program.build | `mode=draft` 构造固定取放循环 IR，所有工程检查 UNKNOWN | `validated_emit` 检查冻结 IR、仿真输入哈希、审批字段和检查状态后，仍拒绝无认证后处理器的生成 |
 | simulation.run | `mode=mock,capture_video=false`：单循环指令时间估算、带 provenance 的结果和 instruction timeline | live、replay、capture_video 均返回 CAPABILITY_UNAVAILABLE；不能把 timeline 当关节轨迹 |
 | media.prepare | 验证视频容器签名、来源 SHA、时长元数据，输出待复核镜头和素材引用 | 不录屏、不上传/转码、不凭视频长度推导产能 |
@@ -25,9 +27,9 @@
 3. `program.build`：roles `scene`,`robot_profile`,`process_task`，params `{"mode":"draft","controller_profile":"unverified"}`。所有长度 mm、角度 deg、时间 s。必须显式提供速度、接近/撤离距离、home 关节、tool_ref、逻辑 I/O 映射及夹持超时。四轴机器人不扩展为六轴；不支持的 roll/pitch 拒绝。候选 IR 不具备控制器可执行授权。
 4. `simulation.run`：roles `scene`,`robot_profile`,`program_ir`，params `{"mode":"mock","capture_video":false,"max_simulated_cycles":1}`。单循环为测试样例的 5.5 秒，仅由固定 move_j 0.8 秒、set_do 0.05 秒、wait_di 假设 0.2 秒及线性距离/速度组成。没有加速度、真实信号、夹持、换托、停机或缓冲模型。输出明确 `cycle_time_source=mock_estimate`、`approved_capacity_assumption=false`，全部工程检查 UNKNOWN。
 
-工程 JSON 固定版本 `0.1.0`、右手 Z-up、`units={length:mm,angle:deg,mass:kg,time:s}`。姿态接受 `rotation_euler_zyx_deg=[rx,ry,rz]` 或 `quaternion_xyzw=[x,y,z,w]`；欧拉角定义为 Rz·Ry·Rx。world_matrix 若提交，必须标 `matrix_layout=column_major`、正交旋转及齐次最后一行。现有 IERAgent 验证开启时，还与父图求解结果比较。既有 GLB 使用 `legacy_step_z_up_m` 元数据，新标准 GLB 使用 `gltf_y_up_m`；本实现不声称已执行几何转换或验证网格完整。
+工程 JSON 固定版本 `0.1.0`、右手 Z-up、`units={length:mm,angle:deg,mass:kg,time:s}`。姿态接受 `rotation_euler_zyx_deg=[rx,ry,rz]` 或 `quaternion_xyzw=[x,y,z,w]`；欧拉角定义为 Rz·Ry·Rx。world_matrix 若提交，必须标 `matrix_layout=column_major`、正交旋转及齐次最后一行。旧 IERAgent 动态验证已停用。既有 GLB 使用 `legacy_step_z_up_m` 元数据，新标准 GLB 使用 `gltf_y_up_m`；兼容 JSON/mock 工具不执行几何转换；新增 OIP 转换的单位、重定位与配准限制以 V2 契约为准。
 
-`IERAGENT_PATH` 对应服务端 `Settings.ieragent_path`，应由部署方指向已审查的 IERAgent 仓库。输入请求不能改变该路径。适配器仅调用 SceneValidator 与 transforms，不启动旧 API、不改动原始模型、不写其 output/public 目录。
+`IERAGENT_PATH` 不再生效；兼容配置字段不会触发旧平台导入。新的生产接入方向统一为 OIP。
 
 ## 冻结 IR 和媒体来源
 

@@ -1,6 +1,8 @@
 # AI 工程科平台 Harness 运行规范
 
-版本：与 `ai-engineering-harness 0.1.0` 代码配套。核对日期：2026-10-24。
+版本：与 `ai-engineering-harness 0.2.0` 代码配套。核对日期：2026-11-16。
+
+V2 的 CAD 受理、后台工艺/控制执行、OIP 适配器、客户只读投影、发布版本与变更状态详见 [CAD 后台交付与 Web 仿真接入](CAD后台交付与Web仿真接入_V2.md)。旧 IERAgent 已停用；此前 V1 档案仅用于追溯。
 
 本规范说明当前可运行的执行核心。业务定位是面向企业产线改造的咨询与内部专业服务平台，最小场景是机械臂码垛；项目依次交给现场、工艺、控制、媒体、造价、融资与银行服务人员。本版本把这条链路落实为有版本、有证据、有权限、有人工复核的任务执行系统。
 
@@ -156,7 +158,7 @@ output_refs[] / domain_checks[] / missing_fields[]
 error / external_job / usage / completed_at
 ```
 
-`execution_mode` 为 `live/mock/replay`，并不意味着所有工具支持这三种方式；当前工程仿真仅支持明确 mock。`evidence_class` 为 `MOCK,PROVIDED,ENGINEERING_SIMULATION,CONTROLLER_VERIFIED,FIELD_MEASURED`。本地财务计算的 `live+PROVIDED` 表示实际运行确定性程序、使用已提供的输入，不表示输入已由银行或审计师确认。
+`execution_mode` 为 `live/mock/replay`，并不意味着所有工具支持这三种方式；兼容 `simulation.run` 仅支持明确 mock；新 `oip.project_test` 真实执行可信模板，仍返回 `PROVIDED` 并保持通用工程判定 UNKNOWN。`evidence_class` 为 `MOCK,PROVIDED,ENGINEERING_SIMULATION,CONTROLLER_VERIFIED,FIELD_MEASURED`。本地财务计算的 `live+PROVIDED` 表示实际运行确定性程序、使用已提供的输入，不表示输入已由银行或审计师确认。
 
 每项检查必须有 `check_id,status,scope,reason,evidence_refs`。缺项必须有 `field,owner_role,reason`。结果信封经 JSON Schema 验证；工具输出角色必须属于注册表、输出角色和检查 ID 不能重复。领域 `FAIL` 或 `missing_fields` 会阻止进入可批准状态；重新绑定同一份存在缺项的工具产物不能消除该障碍。
 
@@ -166,7 +168,7 @@ error / external_job / usage / completed_at
 
 API 使用 Bearer token。最初管理员只能通过本地 CLI 初始化，无 HTTP bootstrap 入口。令牌随机生成、数据库仅存哈希；用户停用或令牌轮换后旧令牌失效。当前未接企业 SSO、OIDC、MFA 或自动到期令牌，部署方不能把这种本地认证形态当成已完成企业身份治理。
 
-客户端不得设置 `tenant_id,actor_id,principal,request_context,context,reviewer_id,operator_id` 或私有下划线字段来伪造上下文。项目成员才能访问项目；跨租户对象按不可访问处理。只读 `viewer` 不能写入。创建/操作阶段任务与绑定交付要求该阶段专业角色；`project_manager` 可以协调全部阶段。项目负责人管理项目成员和角色；租户管理员管理用户。租户管理员在没有显式项目成员记录时获得服务端管理访问，但 pilot/production 中仍不能绕过专业复核与执行/复核分离。
+客户端不得设置 `tenant_id,actor_id,principal,request_context,context,reviewer_id,operator_id` 或私有下划线字段来伪造上下文。项目成员才能访问项目；跨租户对象按不可访问处理。只读 `viewer` 是内部角色，不能写入；独立 `customer` 账号只能使用客户发布投影和变更申请接口，不能进入内部读取或写入作用域。创建/操作阶段任务与绑定交付要求该阶段专业角色；`project_manager` 可以协调全部阶段。项目负责人管理项目成员和角色；租户管理员管理用户。租户管理员在没有显式项目成员记录时获得服务端管理访问，但 pilot/production 中仍不能绕过专业复核与执行/复核分离。
 
 密级从低到高为 `PUBLIC < INTERNAL < CONFIDENTIAL < RESTRICTED`。上传与读取资产都比较成员 clearance；构建模型上下文时隐藏无法读取的资产角色。工具产物的有效密级至少是所消费输入的最高密级；工具可以提高密级，不能降低。知识检索结果另按命中片段保留受限分类。
 
@@ -365,7 +367,8 @@ python3 -m venv .venv
 | `ARK_API_KEY` | 服务端视频凭据，不进入模型输入/资产/错误文本 |
 | `HARNESS_SEEDANCE_MODEL` | 实际获准调用的模型/端点标识；本次未实付费验证 |
 | `HARNESS_MEDIA_HOSTS` | 允许给供应商读取的媒体精确域名列表 |
-| `IERAGENT_PATH` | 部署方审查过的本地 IERAgent 路径；不接受客户端覆盖 |
+| `HARNESS_ENABLE_OIP` / `HARNESS_OIP_PATH` / `HARNESS_OIP_COMMIT` | OIP 开关、部署审查的安装路径与固定提交 |
+| `HARNESS_OIP_TEMPLATES` | 由部署方注册的模板目录和哈希；输入只允许选择模板 |
 | `HARNESS_LLM_BASE_URL / HARNESS_LLM_API_KEY / HARNESS_LLM_MODEL` | 预留配置；当前 Planner 不自动使用它们发起远程请求 |
 | `TEMPORAL_ADDRESS / TEMPORAL_NAMESPACE` | 可选 Temporal 服务地址/namespace |
 
@@ -465,13 +468,13 @@ PostgreSQL 可安装 `.[postgres]` 并设置数据库 URL；这是代码支持�
 
 | 方案能力 | 当前实际实现 | 后续可验收接入点 |
 |---|---|---|
-| 企业项目全链路 | 十阶段状态、冻结输入、人工交付与复核、发布清单 | 真实企业试点、阶段 SLA、客户确认入口 |
+| 企业项目全链路 | 十阶段状态、CAD后台受理、内部复核、客户只读发布与审批变更 | 真实企业试点、阶段 SLA、客户验收确认 |
 | 可恢复 Harness | 持久化队列、幂等、租约/fence、事件、预算、精确审批 | PostgreSQL 实例压测、迁移、监控与灾备 |
 | 多 Agent 智能协作 | 有界工具计划、外部 JSON 提案、人工 apply | 远程模型适配器、权限感知内容供应、LLM 费用证据与评测；未实现自治多 Agent 群 |
 | Temporal 长事务 | 可选 driver/activity，复用权威服务与 Worker | 实连服务、history replay、重启/超时与运维演练 |
 | 测绘与现场建模 | 基础结构、数值单位、来源和 frame 引用检查 | 全量现场 Schema、附件核验、测量精度/校准与现场专业签收 |
-| SOLIDWORKS/STEP | JSON 场景导入与结构检查；CAD export 明确不可用 | 授权 Windows worker、依赖零件、配置/BOM/STEP/网格转换验证 |
-| 控制与仿真 | 固定模板草稿 IR、显式 mock 节拍与指令时间线 | 真实运动学/动力学、碰撞、I/O、机器人厂商控制器、程序仿真一致性 |
+| SOLIDWORKS/STEP | OIP STEP→GLB 真实转换与 CAD 后台受理；原生 CAD export 仍不可用 | 原生装配导出、BOM、现场坐标配准与工艺语义 |
+| 控制与仿真 | OIP 可信模板的真实 headless 控制逻辑测试；旧草稿 IR/mock 保留兼容测试 | 客户布局与程序装配、机器人运动/碰撞/产能验证、厂商控制器与录屏 |
 | 数字孪生展示 | 工程录屏引用/镜头清单、视频创建/查询适配器 | 真实录屏采集、素材存储、正式模型可用性验证、输出视频受控归档 |
 | Seedance 2.5 | 默认关闭的 Ark HTTP 集成；MockTransport 验证 | 实际账户/模型权限、真实付费与账单、临时 URL 归档；无自动实付费验收 |
 | 经营测算 | 明确输入的 Decimal 成本、月度 NPV/回收期、单次提款贷款与项目 DSCR | 税务分项与抵扣时点、实际日计息/多提款/浮动利率、企业全口径 DSCR、IRR、需求与产能模型审查 |
@@ -480,3 +483,11 @@ PostgreSQL 可安装 `.[postgres]` 并设置数据库 URL；这是代码支持�
 | 企业安全与运营 | 本地 token、项目 RBAC/密级、审批/审计、浏览器基本安全 | SSO/MFA、密钥管理、TLS/限流、对象加密、留存/删除、监管及企业安全评审 |
 
 每个后续适配器都应通过同一 `ToolContext → ToolOutput` 边界，声明实际能力、输入/输出角色、重试与副作用策略，提供真实验收样例，并让核心继续负责身份、版本、预算与审批。不能为了让演示流程全绿而跳过缺项、用 Mock 冒充 live，或将用户上传的“已批准”字段提升成系统权限。
+
+### V2 运行增量
+
+新增 `intake.py`、`customer.py`、`tools/open_industry.py`。`customer` 为独立外部账号，所有内部服务作用域拒绝其访问；客户页面只读取获准发布的精简投影，每次下载重新校验成员、密级和发布审批。CAD 受理由现场人员或项目负责人提交，由现有项目负责人身份协调后台转换，现场人员不获得通用工艺/控制角色。
+
+CAD 受理事务固定源资料、manifest、基线和默认 Run；替换输入会清除工艺及下游派生成果的当前绑定，并使旧执行失效。已有客户交付时批准必须绑定最新发布哈希，单次消费，消费前再次检查审批人的当前权限；旧成果保留审计但失效后不再出现在客户当前有效成果列表。幂等重放仍检查读取权限。
+
+新增测试包括 `test_cad_intake.py`、`test_customer_delivery.py`、`test_open_industry.py`。OIP CLI 实测与软件回归记录见 [v0.2.0 验证报告](../../outputs/harness-release-v0.2.0/验证报告.md)。

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-16",
+  "version": "0.2.0",
+  "test_result": {
+    "tests": 199,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser_checks": 9,
+  "browser_status": "PASS",
+  "shell_blocks_checked": 21,
+  "oip": {
+    "runtime": {
+      "engine": "Open-Industry-Project",
+      "commit": "d04b0012bc4eb697b2641d94dd3f7a8f92d6aacb",
+      "node_version": "v24.22.0",
+      "dependency_lock_sha256": "96d4ec2833705ea1a97436a0265ea89bf59927e81b323399c4060c2aeb052ad1"
+    },
+    "source_fixture": "occt-import-js/test/testfiles/simple-basic-cube/cube.stp",
+    "cad_stats": {
+      "solids": 1,
+      "skipped": 0,
+      "meshes": 1,
+      "triangles": 12,
+      "size": [
+        0.29999999701976776,
+        0.30000001192092896,
+        0.29999999701976776
+      ]
+    },
+    "cad_glb_bytes": 1612,
+    "template_sha256": "e164266cee4719ec7cc995fcea95d6ec94a4e26f51a92ad2f03f543b6565ad95",
+    "tests": 4,
+    "assertions": 24,
+    "customer_cad_linked": false
+  },
+  "scope_exclusions": [
+    "customer CAD to automatic process/control generation",
+    "customer scene robot trajectory/collision/capacity certification",
+    "video capture and paid video provider live acceptance",
+    "bank submission",
+    "production OS sandbox, PostgreSQL/Temporal/Docker rollout"
+  ]
+}

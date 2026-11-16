@@ -2,7 +2,62 @@
 
 这是咨询及企业内部服务平台的可运行 Harness：以机械臂码垛改造为起点，将需求、测绘、工艺、控制仿真、展示视频、造价、融资匹配和申请材料组织为可审计的长期任务。它提供持久化 API、队列 Worker、人工审核门、不可变证据、工具适配器，以及轻量中文工作台。
 
-当前版本是本地开发及受控试点的起点。完整业务链路可以用明确标记的合成资料验证；尚未接通的真实 CAD、仿真、视频归档及银行环节会显式报能力缺失或等待人工处理。它没有自动操作真实机械臂、自动提交银行申请或自动保证贷款获批的路径。
+当前版本 **0.2.0** 以现场 CAD 受理、后台计算、客户只读成果和受控变更为默认交付方式。工程底座采用 `web_implementation` 的 Open Industry Project；已有 STEP→GLB 与可信模板控制测试适配器。任意客户 CAD 的自动工艺生成、完整机器人仿真、视频归档及银行环节仍需接入或内部处理。它没有自动操作真实机械臂、自动提交银行申请或自动保证贷款获批的路径。
+
+## V2 使用方式
+
+先读 [业务方案 V2](../outputs/AI工程科_产线升级平台方案_V2.md) 和 [CAD 后台交付与 Web 仿真接入](docs/CAD后台交付与Web仿真接入_V2.md)。旧 IERAgent 不再作为依赖，`IERAGENT_PATH` 已停用；原 JSON/mock 工具仅保留为明确的兼容测试能力。
+
+内部工作台增加“现场 CAD 受理”：选择 STEP/STP、测绘资料和实际轴/单位，提交后冻结基线，后台 Worker 转换几何。转换完成还需内部确认配准、工艺语义和控制配置；不会自动签发工程可行性结论。
+
+客户使用独立 `/customer` 页面及 `customer` 角色账号，仅接收通过精确发布审批的结果。客户账号与内部角色不能混用；普通 `viewer` 是内部只读角色，不应发给客户。示例创建成员请求：`{"user_id":"客户账号ID","roles":["customer"],"clearance":"INTERNAL"}`。
+
+客户修改方案时提交变更申请，由项目负责人审批。已有客户发布的项目重新受理 CAD 时，必须引用一次性批准；新 CAD 会使旧工艺及下游结果失效，旧资产仍保留审计，新结果需重新复核发布。客户门户只展示当前授权有效的版本。
+
+### 新增接口
+
+| 方法与路径（均以 `/api/v1` 为前缀） | 用途 |
+|---|---|
+| `POST /projects/{pid}/cad-intakes` | 现场 CAD 冻结与后台派单，返回 202 |
+| `GET /projects/{pid}/cad-intakes/{id}` | 内部读取受理与后台状态 |
+| `GET /customer/projects`、`GET /customer/projects/{pid}` | 客户项目及精简成果视图 |
+| `GET /customer/projects/{pid}/publications/{id}` | 客户查看精确版本 |
+| `GET /customer/projects/{pid}/publications/{id}/artifacts/{aid}/content` | 经鉴权下载已发布成果 |
+| `GET/POST /customer/projects/{pid}/change-requests` | 客户提交与查看自己的变更申请 |
+| `GET /projects/{pid}/change-requests` | 内部查看变更申请 |
+| `POST /projects/{pid}/change-requests/{id}/decision` | 项目负责人决定变更范围 |
+
+上传文件仍使用既有 `/projects/{pid}/artifacts`。CAD 受理体：
+
+```json
+{
+  "expected_revision": 1,
+  "cad_ref": {"artifact_id": "实际CAD资产ID", "sha256": "实际64位哈希"},
+  "survey_ref": {"artifact_id": "实际测绘资产ID", "sha256": "实际64位哈希"},
+  "source_up_axis": "Z",
+  "declared_length_unit": "mm"
+}
+```
+
+已发布项目另加 `approved_change_request_id`。调用须带 Bearer token 和 `Idempotency-Key`；不得填虚构哈希或猜测源坐标。新建完整 workflow 省略 `stage_plans` 时默认 T03 转换、T04 可信模板测试；显式 `{}` 仍可创建人工交付流程。缺少已冻结输入或完整工艺配置会停在内部补正关口。
+
+### 配置新工程底座
+
+先在独立目录检出 `web_implementation`，使用 Node >=24 执行 `npm ci --prefix Open-Industry-Project`；然后为 API 和 Worker 显式导出配置（程序不自动加载 `.env`）：
+
+```bash
+export HARNESS_ENABLE_OIP=true
+export HARNESS_OIP_PATH=/absolute/path/AI_mem_project-web/Open-Industry-Project
+export HARNESS_OIP_COMMIT=d04b0012bc4eb697b2641d94dd3f7a8f92d6aacb
+export HARNESS_OIP_NODE=node
+export HARNESS_OIP_TIMEOUT_SECONDS=120
+```
+
+安装路径必须是对应干净提交，禁止在执行中修改；项目源码沿用上游 MIT 许可及第三方声明。`oip.cad_convert` 接收 STEP 原文件与冻结 CAD manifest，输出 `model_glb/cad_conversion_report`。原生 SOLIDWORKS 文件需先在授权工具中导出 STEP。转换会重定位原点，必须做现场坐标配准；几何转换不等于控制验证。
+
+`oip.project_test` 只接受 `oip_project={"template_id":"已注册ID","template_sha256":"固定哈希"}`。部署方通过 `HARNESS_OIP_TEMPLATES` 注册 `{ "模板ID": {"path":"绝对目录","sha256":"目录哈希","demo_only":true} }`；目录哈希由 `engineering_harness.tools.open_industry.template_sha256(path)` 生成。该工具拒绝客户上传项目 ZIP 或任意脚本；报告明确 `customer_cad_linked=false`，不会进入完整工程批准。
+
+当前 Docker/Compose 模板仅包含 Python Harness，未安装 Node、OIP 与可信模板。启用真实 CAD Worker 需要单独准备这些依赖及系统层面的进程/网络/文件隔离；不能仅开环境变量就视为容器已具备工程能力。
 
 ## 5 分钟开始
 
@@ -186,7 +241,8 @@ Idempotency-Key: caller-generated-unique-key
 | `HARNESS_DATA_DIR` | 本地对象与作业根目录，默认 `.harness` |
 | `HARNESS_DATABASE_URL` | 默认 SQLite；可配置 PostgreSQL URL |
 | `HARNESS_ENV` | `demo`、`pilot`、`production`，默认 `demo` |
-| `IERAGENT_PATH` | 经审查的旧 IERAgent 仓库路径，仅调用允许的结构校验模块 |
+| `HARNESS_ENABLE_OIP` / `HARNESS_OIP_PATH` / `HARNESS_OIP_COMMIT` | 新工程底座开关、安装目录与固定提交 |
+| `HARNESS_OIP_NODE` / `HARNESS_OIP_TIMEOUT_SECONDS` / `HARNESS_OIP_TEMPLATES` | Node 执行文件、超时与部署批准的模板 |
 | `HARNESS_LLM_BASE_URL` / `HARNESS_LLM_API_KEY` / `HARNESS_LLM_MODEL` | 预留规划模型配置；当前版本不自动调用 LLM，使用外部生成或人工录入的结构化 proposal |
 | `HARNESS_ENABLE_SEEDANCE` | 默认为 false，真实付费调用需部署方显式开启 |
 | `ARK_API_KEY` / `HARNESS_SEEDANCE_MODEL` | Ark 密钥与当前账号已开通的模型/推理接入点 ID；代码不猜测模型 ID |
@@ -200,8 +256,8 @@ Idempotency-Key: caller-generated-unique-key
 ```bash
 python -m pip install -e '.[dev,postgres,temporal]'
 engineering-harness temporal-worker --data-dir .harness
-engineering-harness temporal-start --data-dir .harness <业务_workflow_id>
-engineering-harness temporal-wake --data-dir .harness <业务_workflow_id>
+engineering-harness temporal-start --data-dir .harness WORKFLOW_ID
+engineering-harness temporal-wake --data-dir .harness WORKFLOW_ID
 ```
 
 Temporal 需要另行运行服务，上述命令才会连接它；不会下载或自动启动 Temporal。当前本地测试不等于已完成外部 Temporal 集群、PostgreSQL、高可用或真实供应商集成验收。Worker、API 和 Temporal 必须共享同一业务数据库及工件存储。

@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "name": "Field form submits immutable CAD intake with HTTP 202",
+      "status": "PASS"
+    },
+    {
+      "name": "Background run is READY, no synchronous model execution",
+      "status": "PASS"
+    },
+    {
+      "name": "Field form has no horizontal overflow at 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Field logout clears sensitive result and token",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer sees PREPARING without internal project fields",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer is blocked from internal project API",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer page has no horizontal overflow at 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer logout clears results, selection and access token",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript runtime or CSP console errors",
+      "status": "PASS"
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "scope": "Local browser, synthetic STEP, no Worker execution or external calls",
+  "favicon_404": true,
+  "background_state": "READY",
+  "field_mobile_layout": {
+    "viewport": 390,
+    "scroll": 390,
+    "body": 390
+  },
+  "customer_mobile_layout": {
+    "viewport": 390,
+    "scroll": 390,
+    "body": 390
+  },
+  "status": "PASS"
+}

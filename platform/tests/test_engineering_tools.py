@@ -52,14 +52,18 @@ def test_duplicate_cycle_nan_unit_and_rotation_rejected(tmp_path):
         assert scene_issues(s)
 
 
-def test_existing_ieragent_validator_is_used_without_publishing(tmp_path):
+def test_retired_ieragent_configuration_is_never_loaded(tmp_path):
     c = ctx(tmp_path, {"validation_profile": "structural.v1"}, scene=SCENE)
-    c.config.ieragent_path = str(Path(__file__).resolve().parents[2] / "IERAgent")
-    if not Path(c.config.ieragent_path).is_dir():
-        pytest.skip("Existing IERAgent checkout not present")
+    c.config.ieragent_path = str(tmp_path / "retired-platform")
     out = HANDLERS["scene.validate"](c)
-    assert out.outputs[0].data["existing_validator"]["valid"] is True
+    assert out.outputs[0].data["valid"] is True
+    assert out.outputs[0].data["existing_validator"] is None
     assert all(check["status"] == "UNKNOWN" for check in out.checks[1:])
+    c.params = {"import_profile": "ieragent-scene-json.v1"}
+    c.inputs["cad_source"] = c.inputs["scene"]
+    with pytest.raises(ToolError) as exc:
+        HANDLERS["cad.import"](c)
+    assert exc.value.code == "CAPABILITY_UNAVAILABLE"
 
 
 def test_draft_is_deterministic_four_axis_and_requires_process_values(tmp_path):

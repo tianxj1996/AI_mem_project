@@ -22,7 +22,7 @@ REVIEW_ROLES = {
     "visualization": {"media_reviewer"}, "investment": {"cost_engineer"},
     "loan_match": {"finance_engineer"}, "finance_recalculation": {"finance_engineer"},
     "publication": {"publisher"}, "application_followup": {"bank_operator"}}
-ROLES = {"viewer", "project_manager", "field_engineer", "process_engineer", "control_engineer",
+ROLES = {"customer", "viewer", "project_manager", "field_engineer", "process_engineer", "control_engineer",
          "media_reviewer", "cost_engineer", "finance_engineer", "publisher", "bank_operator"}
 
 
