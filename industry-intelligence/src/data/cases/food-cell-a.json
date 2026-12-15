@@ -1,0 +1,2120 @@
+{
+ "source": "A_南入西进_东出转南_运行版.oip",
+ "name": "食品包装车间 · 箱装成品自动码垛单元 · 路线方案 A_南入西进_东出转南",
+ "scene": {
+  "version": 4,
+  "parts": [
+   {
+    "id": "pal_robot_01",
+    "type": "part",
+    "packageId": "oip.six-axis-robot",
+    "position": [
+     5.6,
+     0,
+     -3.6
+    ],
+    "rotationY": 0,
+    "params": {
+     "speed": 130,
+     "scale": 0.9434,
+     "commandTag": "ArmCmd",
+     "executeTag": "ArmExec",
+     "doneTag": "ArmIdle",
+     "enableTag": "ArmEnable",
+     "waypoints": [
+      [
+       0,
+       -45,
+       90,
+       25,
+       75,
+       0
+      ],
+      [
+       90.382,
+       -32.17,
+       121.478,
+       0,
+       90.692,
+       -89.618
+      ],
+      [
+       -90.382,
+       -33.815,
+       -58.821,
+       0,
+       -87.364,
+       89.618
+      ],
+      [
+       -98.037,
+       2.965,
+       88.159,
+       0,
+       88.876,
+       81.963
+      ],
+      [
+       -98.037,
+       4.742,
+       106.285,
+       0,
+       68.973,
+       81.963
+      ],
+      [
+       -82.85,
+       2.695,
+       88.445,
+       0,
+       88.86,
+       97.15
+      ],
+      [
+       -82.85,
+       4.478,
+       106.573,
+       0,
+       68.948,
+       97.15
+      ],
+      [
+       -99.253,
+       -8.183,
+       98.776,
+       0,
+       89.407,
+       80.747
+      ],
+      [
+       -99.253,
+       -6.474,
+       117.339,
+       0,
+       69.134,
+       80.747
+      ],
+      [
+       -81.763,
+       -8.492,
+       99.035,
+       0,
+       89.456,
+       98.237
+      ],
+      [
+       -81.763,
+       -6.795,
+       117.619,
+       0,
+       69.176,
+       98.237
+      ],
+      [
+       -100.897,
+       -19.337,
+       107.005,
+       0,
+       92.332,
+       79.103
+      ],
+      [
+       -100.897,
+       -18.526,
+       126.45,
+       0,
+       72.076,
+       79.103
+      ],
+      [
+       -80.29,
+       -19.704,
+       107.236,
+       0,
+       92.468,
+       99.71
+      ],
+      [
+       -80.29,
+       -18.941,
+       126.714,
+       0,
+       72.226,
+       99.71
+      ],
+      [
+       -103.237,
+       -30.56,
+       112.927,
+       0,
+       97.633,
+       76.763
+      ],
+      [
+       -103.237,
+       -31.745,
+       133.401,
+       0,
+       78.344,
+       76.763
+      ],
+      [
+       -78.185,
+       -31.01,
+       113.116,
+       0,
+       97.895,
+       101.815
+      ],
+      [
+       -78.185,
+       -32.301,
+       133.63,
+       0,
+       78.671,
+       101.815
+      ],
+      [
+       -102.553,
+       0.972,
+       75.886,
+       0,
+       103.141,
+       -12.553
+      ],
+      [
+       -102.553,
+       -1.681,
+       98.693,
+       0,
+       82.988,
+       -12.553
+      ],
+      [
+       -78.366,
+       0.544,
+       76.323,
+       0,
+       103.133,
+       11.634
+      ],
+      [
+       -78.366,
+       -2.107,
+       99.105,
+       0,
+       83.003,
+       11.634
+      ],
+      [
+       -94.568,
+       -0.764,
+       77.631,
+       0,
+       103.132,
+       -4.568
+      ],
+      [
+       -94.568,
+       -3.418,
+       100.349,
+       0,
+       83.069,
+       -4.568
+      ],
+      [
+       -86.398,
+       -0.908,
+       77.774,
+       0,
+       103.134,
+       3.602
+      ],
+      [
+       -86.398,
+       -3.563,
+       100.485,
+       0,
+       83.078,
+       3.602
+      ],
+      [
+       -107.306,
+       -19.968,
+       92.82,
+       0,
+       107.148,
+       -17.306
+      ],
+      [
+       -107.306,
+       -24.091,
+       115.654,
+       0,
+       88.437,
+       -17.306
+      ],
+      [
+       -73.914,
+       -20.507,
+       93.137,
+       0,
+       107.371,
+       16.086
+      ],
+      [
+       -73.914,
+       -24.712,
+       115.992,
+       0,
+       88.72,
+       16.086
+      ],
+      [
+       -96.381,
+       -22.173,
+       94.076,
+       0,
+       108.097,
+       -6.381
+      ],
+      [
+       -96.381,
+       -26.645,
+       116.998,
+       0,
+       89.647,
+       -6.381
+      ],
+      [
+       -84.962,
+       -22.359,
+       94.177,
+       0,
+       108.181,
+       5.038
+      ],
+      [
+       -84.962,
+       -26.862,
+       117.106,
+       0,
+       89.755,
+       5.038
+      ]
+     ],
+     "waypointNames": "Home\nPickHigh\nPick\nHigh1\nPlace1\nHigh2\nPlace2\nHigh3\nPlace3\nHigh4\nPlace4\nHigh5\nPlace5\nHigh6\nPlace6\nHigh7\nPlace7\nHigh8\nPlace8\nHigh9\nPlace9\nHigh10\nPlace10\nHigh11\nPlace11\nHigh12\nPlace12\nHigh13\nPlace13\nHigh14\nPlace14\nHigh15\nPlace15\nHigh16\nPlace16",
+     "jobs": [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       3,
+       0.4,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       3,
+       1
+      ],
+      [
+       1,
+       1,
+       4,
+       0
+      ],
+      [
+       1,
+       2,
+       0,
+       0
+      ],
+      [
+       1,
+       3,
+       0.4,
+       0
+      ],
+      [
+       1,
+       1,
+       3,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       2,
+       1,
+       5,
+       1
+      ],
+      [
+       2,
+       1,
+       6,
+       0
+      ],
+      [
+       2,
+       2,
+       0,
+       0
+      ],
+      [
+       2,
+       3,
+       0.4,
+       0
+      ],
+      [
+       2,
+       1,
+       5,
+       1
+      ],
+      [
+       2,
+       1,
+       1,
+       1
+      ],
+      [
+       3,
+       1,
+       7,
+       1
+      ],
+      [
+       3,
+       1,
+       8,
+       0
+      ],
+      [
+       3,
+       2,
+       0,
+       0
+      ],
+      [
+       3,
+       3,
+       0.4,
+       0
+      ],
+      [
+       3,
+       1,
+       7,
+       1
+      ],
+      [
+       3,
+       1,
+       1,
+       1
+      ],
+      [
+       4,
+       1,
+       9,
+       1
+      ],
+      [
+       4,
+       1,
+       10,
+       0
+      ],
+      [
+       4,
+       2,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       0.4,
+       0
+      ],
+      [
+       4,
+       1,
+       9,
+       1
+      ],
+      [
+       4,
+       1,
+       1,
+       1
+      ],
+      [
+       5,
+       1,
+       11,
+       1
+      ],
+      [
+       5,
+       1,
+       12,
+       0
+      ],
+      [
+       5,
+       2,
+       0,
+       0
+      ],
+      [
+       5,
+       3,
+       0.4,
+       0
+      ],
+      [
+       5,
+       1,
+       11,
+       1
+      ],
+      [
+       5,
+       1,
+       1,
+       1
+      ],
+      [
+       6,
+       1,
+       13,
+       1
+      ],
+      [
+       6,
+       1,
+       14,
+       0
+      ],
+      [
+       6,
+       2,
+       0,
+       0
+      ],
+      [
+       6,
+       3,
+       0.4,
+       0
+      ],
+      [
+       6,
+       1,
+       13,
+       1
+      ],
+      [
+       6,
+       1,
+       1,
+       1
+      ],
+      [
+       7,
+       1,
+       15,
+       1
+      ],
+      [
+       7,
+       1,
+       16,
+       0
+      ],
+      [
+       7,
+       2,
+       0,
+       0
+      ],
+      [
+       7,
+       3,
+       0.4,
+       0
+      ],
+      [
+       7,
+       1,
+       15,
+       1
+      ],
+      [
+       7,
+       1,
+       1,
+       1
+      ],
+      [
+       8,
+       1,
+       17,
+       1
+      ],
+      [
+       8,
+       1,
+       18,
+       0
+      ],
+      [
+       8,
+       2,
+       0,
+       0
+      ],
+      [
+       8,
+       3,
+       0.4,
+       0
+      ],
+      [
+       8,
+       1,
+       17,
+       1
+      ],
+      [
+       8,
+       1,
+       1,
+       1
+      ],
+      [
+       9,
+       1,
+       19,
+       1
+      ],
+      [
+       9,
+       1,
+       20,
+       0
+      ],
+      [
+       9,
+       2,
+       0,
+       0
+      ],
+      [
+       9,
+       3,
+       0.4,
+       0
+      ],
+      [
+       9,
+       1,
+       19,
+       1
+      ],
+      [
+       9,
+       1,
+       1,
+       1
+      ],
+      [
+       10,
+       1,
+       21,
+       1
+      ],
+      [
+       10,
+       1,
+       22,
+       0
+      ],
+      [
+       10,
+       2,
+       0,
+       0
+      ],
+      [
+       10,
+       3,
+       0.4,
+       0
+      ],
+      [
+       10,
+       1,
+       21,
+       1
+      ],
+      [
+       10,
+       1,
+       1,
+       1
+      ],
+      [
+       11,
+       1,
+       23,
+       1
+      ],
+      [
+       11,
+       1,
+       24,
+       0
+      ],
+      [
+       11,
+       2,
+       0,
+       0
+      ],
+      [
+       11,
+       3,
+       0.4,
+       0
+      ],
+      [
+       11,
+       1,
+       23,
+       1
+      ],
+      [
+       11,
+       1,
+       1,
+       1
+      ],
+      [
+       12,
+       1,
+       25,
+       1
+      ],
+      [
+       12,
+       1,
+       26,
+       0
+      ],
+      [
+       12,
+       2,
+       0,
+       0
+      ],
+      [
+       12,
+       3,
+       0.4,
+       0
+      ],
+      [
+       12,
+       1,
+       25,
+       1
+      ],
+      [
+       12,
+       1,
+       1,
+       1
+      ],
+      [
+       13,
+       1,
+       27,
+       1
+      ],
+      [
+       13,
+       1,
+       28,
+       0
+      ],
+      [
+       13,
+       2,
+       0,
+       0
+      ],
+      [
+       13,
+       3,
+       0.4,
+       0
+      ],
+      [
+       13,
+       1,
+       27,
+       1
+      ],
+      [
+       13,
+       1,
+       1,
+       1
+      ],
+      [
+       14,
+       1,
+       29,
+       1
+      ],
+      [
+       14,
+       1,
+       30,
+       0
+      ],
+      [
+       14,
+       2,
+       0,
+       0
+      ],
+      [
+       14,
+       3,
+       0.4,
+       0
+      ],
+      [
+       14,
+       1,
+       29,
+       1
+      ],
+      [
+       14,
+       1,
+       1,
+       1
+      ],
+      [
+       15,
+       1,
+       31,
+       1
+      ],
+      [
+       15,
+       1,
+       32,
+       0
+      ],
+      [
+       15,
+       2,
+       0,
+       0
+      ],
+      [
+       15,
+       3,
+       0.4,
+       0
+      ],
+      [
+       15,
+       1,
+       31,
+       1
+      ],
+      [
+       15,
+       1,
+       1,
+       1
+      ],
+      [
+       16,
+       1,
+       33,
+       1
+      ],
+      [
+       16,
+       1,
+       34,
+       0
+      ],
+      [
+       16,
+       2,
+       0,
+       0
+      ],
+      [
+       16,
+       3,
+       0.4,
+       0
+      ],
+      [
+       16,
+       1,
+       33,
+       1
+      ],
+      [
+       16,
+       1,
+       1,
+       1
+      ]
+     ],
+     "jobNames": "Pick\nPlace L1 #8\nPlace L1 #7\nPlace L1 #6\nPlace L1 #5\nPlace L1 #4\nPlace L1 #3\nPlace L1 #2\nPlace L1 #1\nPlace L2 #8\nPlace L2 #5\nPlace L2 #7\nPlace L2 #6\nPlace L2 #4\nPlace L2 #1\nPlace L2 #3\nPlace L2 #2"
+    },
+    "name": "埃斯顿四轴码垛机器人"
+   },
+   {
+    "id": "robot_base_01",
+    "type": "part",
+    "packageId": "oip.shape",
+    "position": [
+     5.6,
+     -0.402,
+     -3.6
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 1.25,
+     "width": 1.25,
+     "height": 0.398,
+     "color": "#9a9a9a",
+     "solid": false
+    },
+    "name": "机器人钢筋混凝土基础"
+   },
+   {
+    "id": "infeed_cv_01",
+    "type": "part",
+    "packageId": "oip.belt-conveyor",
+    "position": [
+     5.6,
+     0.78,
+     0
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "fpmUnits": false,
+     "segments": [
+      [
+       3.1,
+       0
+      ]
+     ],
+     "width": 0.75,
+     "standHeight": 0.78,
+     "speed": 0.45,
+     "accelTime": 0.2,
+     "decelTime": 0.05,
+     "runTag": "FeedRun"
+    },
+    "name": "箱料来料皮带输送机"
+   },
+   {
+    "id": "pick_pos_01",
+    "type": "part",
+    "packageId": "oip.shape",
+    "position": [
+     5.6,
+     0.78,
+     -2.45
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 0.36,
+     "width": 0.63,
+     "height": 0.02,
+     "color": "#27ae60",
+     "solid": false
+    },
+    "name": "视觉定位取料工位"
+   },
+   {
+    "id": "cam_3d_01",
+    "type": "part",
+    "packageId": "oip.shape",
+    "position": [
+     5.6,
+     3.1,
+     -2.45
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 0.145,
+     "width": 0.105,
+     "height": 0.075,
+     "color": "#202428",
+     "solid": false
+    },
+    "name": "3D 结构光视觉相机"
+   },
+   {
+    "id": "pallet_cv_01",
+    "type": "part",
+    "packageId": "oip.roller-conveyor",
+    "position": [
+     5.8,
+     0.7,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "fpmUnits": false,
+     "length": 6.8,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "链式托盘输送线"
+   },
+   {
+    "id": "pallet_build_01",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     5.623,
+     0.768,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "建垛工位托盘位"
+   },
+   {
+    "id": "pallet_stack_01",
+    "type": "part",
+    "packageId": "oip.pallet-dispenser",
+    "position": [
+     -3,
+     0.7,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "capacity": 8,
+     "autoFeed": false,
+     "standHeight": 0.7,
+     "palletSize": "1100x1100",
+     "dispenseTag": "PalletDispense",
+     "enableTag": "CycleEnable",
+     "busyTag": "DispBusy"
+    },
+    "name": "叠盘式空托盘供给机"
+   },
+   {
+    "id": "pallet_stack_01_stock1",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.018,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘1",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "pallet_stack_01_stock2",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.153,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘2",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "pallet_stack_01_stock3",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.288,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘3",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "pallet_stack_01_stock4",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.423,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘4",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "pallet_stack_01_stock5",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.558,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘5",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "pallet_stack_01_stock6",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.693,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘6",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "pallet_stack_01_stock7",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.828,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘7",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "pallet_stack_01_stock8",
+    "type": "part",
+    "packageId": "oip.pallet",
+    "position": [
+     -3,
+     1.963,
+     -9.2
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "size": "1100x1100"
+    },
+    "name": "叠盘式空托盘供给机 托盘8",
+    "parent": "pallet_stack_01"
+   },
+   {
+    "id": "wrapper_01",
+    "type": "part",
+    "packageId": "oip.stretch-wrapper",
+    "position": [
+     8.45,
+     0.7,
+     -5.1
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "autoWrap": false,
+     "standHeight": 0.7,
+     "startTag": "WrapStart",
+     "enableTag": "WrapEnable",
+     "busyTag": "WrapBusy",
+     "doneTag": "WrapDone"
+    },
+    "name": "转盘式自动缠膜机"
+   },
+   {
+    "id": "forklift_pick_01",
+    "type": "part",
+    "packageId": "oip.floor-marking",
+    "position": [
+     9.8,
+     0.001,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 1.8,
+     "width": 1.5
+    },
+    "name": "线尾叉车取货区"
+   },
+   {
+    "id": "gate_01",
+    "type": "part",
+    "packageId": "oip.safety-gate",
+    "position": [
+     4,
+     0,
+     -3.65
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 0.95,
+     "normallyClosed": true,
+     "omitPostStart": true,
+     "omitPostEnd": true,
+     "tag": "GateClosed"
+    },
+    "name": "带门锁安全检修门"
+   },
+   {
+    "id": "curtain_infeed_01",
+    "type": "part",
+    "packageId": "oip.light-curtain",
+    "position": [
+     5.6,
+     0,
+     -1.8
+    ],
+    "rotationY": 0,
+    "params": {
+     "width": 0.75,
+     "fieldBottom": 0.22,
+     "fieldHeight": 1.9
+    },
+    "name": "来料口安全光幕 A 组"
+   },
+   {
+    "id": "curtain_outfeed_01",
+    "type": "part",
+    "packageId": "oip.light-curtain",
+    "position": [
+     7.75,
+     0,
+     -5.1
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "width": 1.5,
+     "fieldBottom": 0.22,
+     "fieldHeight": 1.9
+    },
+    "name": "满垛口安全光幕 B 组"
+   },
+   {
+    "id": "ctrl_cab_robot_01",
+    "type": "part",
+    "packageId": "oip.shape",
+    "position": [
+     4.45,
+     0,
+     -2.8
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 0.75,
+     "width": 0.65,
+     "height": 1.9,
+     "color": "#8a99a8"
+    },
+    "name": "机器人驱动控制柜"
+   },
+   {
+    "id": "ctrl_cab_plc_01",
+    "type": "part",
+    "packageId": "oip.shape",
+    "position": [
+     3.4,
+     0,
+     -1.95
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 0.85,
+     "width": 0.65,
+     "height": 2.1,
+     "color": "#5f6b75"
+    },
+    "name": "主电控柜与安全 PLC"
+   },
+   {
+    "id": "hmi_desk_01",
+    "type": "part",
+    "packageId": "oip.shape",
+    "position": [
+     3.4,
+     0,
+     -2.8
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 0.85,
+     "width": 0.65,
+     "height": 1.25,
+     "color": "#3c4a59"
+    },
+    "name": "触摸屏操作台"
+   },
+   {
+    "id": "tower_light_01",
+    "type": "part",
+    "packageId": "oip.stack-light",
+    "position": [
+     4,
+     2.5,
+     -6.15
+    ],
+    "rotationY": 0,
+    "params": {
+     "tag": "Lamp"
+    },
+    "name": "塔式三色警示灯"
+   },
+   {
+    "id": "estop_a_01",
+    "type": "part",
+    "packageId": "oip.push-button",
+    "position": [
+     3.7,
+     1.15,
+     -3.06
+    ],
+    "rotationY": 0,
+    "params": {
+     "emergencyStop": true,
+     "tag": "EStopOK"
+    },
+    "name": "操作台侧急停按钮盒"
+   },
+   {
+    "id": "estop_b_01",
+    "type": "part",
+    "packageId": "oip.push-button",
+    "position": [
+     7.7,
+     1.15,
+     -4.2
+    ],
+    "rotationY": 0,
+    "params": {
+     "emergencyStop": true,
+     "tag": "EStopOK2"
+    },
+    "name": "满垛出口侧急停按钮盒"
+   },
+   {
+    "id": "cin_01",
+    "type": "part",
+    "packageId": "oip.belt-conveyor",
+    "position": [
+     -2.915,
+     0.78,
+     6
+    ],
+    "rotationY": 0,
+    "params": {
+     "fpmUnits": false,
+     "segments": [
+      [
+       7.47,
+       0
+      ]
+     ],
+     "width": 0.75,
+     "standHeight": 0.78,
+     "speed": 0.45,
+     "accelTime": 0.2,
+     "decelTime": 0.05,
+     "runTag": "FeedRun"
+    },
+    "name": "来料路线 直线 cin_01"
+   },
+   {
+    "id": "cin_02",
+    "type": "part",
+    "packageId": "oip.curved-conveyor",
+    "position": [
+     4.725,
+     0.78,
+     5.125
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "fpmUnits": false,
+     "innerRadius": 0.5,
+     "width": 0.75,
+     "speed": 0.45,
+     "accelTime": 0.2,
+     "decelTime": 0.05,
+     "standHeight": 0.78,
+     "runTag": "FeedRun"
+    },
+    "name": "来料路线 弯道 cin_02"
+   },
+   {
+    "id": "cin_03",
+    "type": "part",
+    "packageId": "oip.belt-conveyor",
+    "position": [
+     5.6,
+     0.78,
+     4.955
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "fpmUnits": false,
+     "segments": [
+      [
+       4.785,
+       0
+      ]
+     ],
+     "width": 0.75,
+     "standHeight": 0.78,
+     "speed": 0.45,
+     "accelTime": 0.2,
+     "decelTime": 0.05,
+     "runTag": "FeedRun"
+    },
+    "name": "来料路线 直线 cin_03"
+   },
+   {
+    "id": "pin_01",
+    "type": "part",
+    "packageId": "oip.roller-conveyor",
+    "position": [
+     -3,
+     0.7,
+     -8.426
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "fpmUnits": false,
+     "length": 3.148,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘进线路线 直线 pin_01"
+   },
+   {
+    "id": "pin_02",
+    "type": "part",
+    "packageId": "oip.curved-roller-conveyor",
+    "position": [
+     -1.25,
+     0.7,
+     -6.85
+    ],
+    "rotationY": -3.141593,
+    "params": {
+     "fpmUnits": false,
+     "innerRadius": 1,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘进线路线 弯道 pin_02"
+   },
+   {
+    "id": "pin_03",
+    "type": "part",
+    "packageId": "oip.roller-conveyor",
+    "position": [
+     0.5760000000000003,
+     0.7,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "fpmUnits": false,
+     "length": 3.648,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘进线路线 直线 pin_03"
+   },
+   {
+    "id": "pout_01",
+    "type": "part",
+    "packageId": "oip.roller-conveyor",
+    "position": [
+     10.224,
+     0.7,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "fpmUnits": false,
+     "length": 2.048,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘出线路线 直线 pout_01"
+   },
+   {
+    "id": "pout_02",
+    "type": "part",
+    "packageId": "oip.curved-roller-conveyor",
+    "position": [
+     11.250000000000002,
+     0.7,
+     -3.3499999999999996
+    ],
+    "rotationY": 0,
+    "params": {
+     "fpmUnits": false,
+     "innerRadius": 1,
+     "width": 1.5,
+     "speed": -0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘出线路线 弯道 pout_02"
+   },
+   {
+    "id": "pout_03",
+    "type": "part",
+    "packageId": "oip.roller-conveyor",
+    "position": [
+     13.000000000000002,
+     0.7,
+     -1.0499999999999998
+    ],
+    "rotationY": -1.570796,
+    "params": {
+     "fpmUnits": false,
+     "length": 4.596,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘出线路线 直线 pout_03"
+   },
+   {
+    "id": "pout_04",
+    "type": "part",
+    "packageId": "oip.curved-roller-conveyor",
+    "position": [
+     14.750000000000002,
+     0.7,
+     1.25
+    ],
+    "rotationY": -3.141593,
+    "params": {
+     "fpmUnits": false,
+     "innerRadius": 1,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘出线路线 弯道 pout_04"
+   },
+   {
+    "id": "pout_05",
+    "type": "part",
+    "packageId": "oip.roller-conveyor",
+    "position": [
+     15.876000000000003,
+     0.7,
+     3
+    ],
+    "rotationY": 0,
+    "params": {
+     "fpmUnits": false,
+     "length": 2.248,
+     "width": 1.5,
+     "speed": 0.3,
+     "standHeight": 0.7,
+     "runTag": "PalletRun"
+    },
+    "name": "托盘出线路线 直线 pout_05"
+   },
+   {
+    "id": "carton_feed",
+    "type": "part",
+    "packageId": "oip.box-spawner",
+    "position": [
+     -2.565,
+     1.17,
+     6
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "boxesPerMinute": 16,
+     "length": 0.5,
+     "width": 0.25,
+     "height": 0.28,
+     "mass": 18,
+     "keepSpacing": true,
+     "conveyorId": "cin_01",
+     "runTag": "SpawnRun"
+    },
+    "name": "纸箱投放"
+   },
+   {
+    "id": "forklift_pickup",
+    "type": "part",
+    "packageId": "oip.despawner",
+    "position": [
+     17.5,
+     0,
+     3
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 1,
+     "width": 1.7,
+     "countOnly": "oip.pallet",
+     "countTag": "PalletsOut"
+    },
+    "name": "叉车取走(移除托盘)"
+   },
+   {
+    "id": "fence_1",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     4,
+     0,
+     -2.488
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 1.375,
+     "height": 2.2
+    },
+    "name": "围栏 1"
+   },
+   {
+    "id": "fence_2",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     4,
+     0,
+     -4.238
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 0.225,
+     "height": 2.2
+    },
+    "name": "围栏 2"
+   },
+   {
+    "id": "fence_3",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     4.588,
+     0,
+     -1.8
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 1.175,
+     "height": 2.2,
+     "omitPostStart": true
+    },
+    "name": "围栏 3"
+   },
+   {
+    "id": "fence_4",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     6.888,
+     0,
+     -1.8
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 1.725,
+     "height": 2.2
+    },
+    "name": "围栏 4"
+   },
+   {
+    "id": "fence_5",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     4.938,
+     0,
+     -6.3
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 1.875,
+     "height": 2.2
+    },
+    "name": "围栏 5"
+   },
+   {
+    "id": "fence_6",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     6.813,
+     0,
+     -6.3
+    ],
+    "rotationY": 0,
+    "params": {
+     "length": 1.875,
+     "height": 2.2,
+     "omitPostStart": true
+    },
+    "name": "围栏 6"
+   },
+   {
+    "id": "fence_7",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     7.75,
+     0,
+     -2.438
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 1.275,
+     "height": 2.2,
+     "omitPostStart": true
+    },
+    "name": "围栏 7"
+   },
+   {
+    "id": "fence_8",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     7.75,
+     0,
+     -3.713
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 1.275,
+     "height": 2.2,
+     "omitPostStart": true
+    },
+    "name": "围栏 8"
+   },
+   {
+    "id": "fence_9",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     7.75,
+     0,
+     -6.075
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 0.45,
+     "height": 2.2,
+     "omitPostEnd": true
+    },
+    "name": "围栏 9"
+   },
+   {
+    "id": "fence_10",
+    "type": "part",
+    "packageId": "oip.fence",
+    "position": [
+     4,
+     0,
+     -6.075
+    ],
+    "rotationY": 1.570796,
+    "params": {
+     "length": 0.45,
+     "height": 2.2,
+     "omitPostEnd": true
+    },
+    "name": "围栏 10"
+   },
+   {
+    "id": "pick_eye",
+    "type": "part",
+    "packageId": "oip.diffuse-sensor",
+    "position": [
+     6.032001,
+     0.76,
+     -2.575
+    ],
+    "rotationY": -1.570797,
+    "params": {
+     "tag": "PickEye",
+     "maxRange": 0.79
+    },
+    "name": "取料光电"
+   },
+   {
+    "id": "build_eye",
+    "type": "part",
+    "packageId": "oip.diffuse-sensor",
+    "position": [
+     5.6225,
+     0.68,
+     -4.293
+    ],
+    "rotationY": 3.141593,
+    "params": {
+     "tag": "BuildEye",
+     "maxRange": 1.54
+    },
+    "name": "建垛位托盘检测"
+   },
+   {
+    "id": "wrap_eye",
+    "type": "part",
+    "packageId": "oip.diffuse-sensor",
+    "position": [
+     8.7375,
+     0.68,
+     -4.293
+    ],
+    "rotationY": 3.141593,
+    "params": {
+     "tag": "WrapEye",
+     "maxRange": 1.54
+    },
+    "name": "缠膜位托盘检测"
+   },
+   {
+    "id": "stop_build",
+    "type": "part",
+    "packageId": "oip.blade-stop",
+    "position": [
+     6.1875,
+     0.7,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "width": 1.47,
+     "raiseHeight": 0.1,
+     "tag": "StopBuild"
+    },
+    "name": "建垛位挡停"
+   },
+   {
+    "id": "stop_wrap",
+    "type": "part",
+    "packageId": "oip.blade-stop",
+    "position": [
+     9.0375,
+     0.7,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "width": 1.47,
+     "raiseHeight": 0.1,
+     "tag": "StopWrap"
+    },
+    "name": "缠膜位挡停"
+   },
+   {
+    "id": "note_pal_robot_01",
+    "type": "annotation",
+    "name": "标注 埃斯顿四轴码垛机器人",
+    "position": [
+     5.6,
+     2.95,
+     -3.6
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "埃斯顿四轴码垛机器人",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_infeed_cv_01",
+    "type": "annotation",
+    "name": "标注 箱料来料皮带输送机",
+    "position": [
+     5.6,
+     1.03,
+     -1.55
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "箱料来料皮带输送机",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_pick_pos_01",
+    "type": "annotation",
+    "name": "标注 视觉定位取料工位",
+    "position": [
+     5.6,
+     1.03,
+     -2.45
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "视觉定位取料工位",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_cam_3d_01",
+    "type": "annotation",
+    "name": "标注 3D 结构光视觉相机",
+    "position": [
+     5.6,
+     3.425,
+     -2.45
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "3D 结构光视觉相机",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_pallet_cv_01",
+    "type": "annotation",
+    "name": "标注 链式托盘输送线",
+    "position": [
+     5.8,
+     0.95,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "链式托盘输送线",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_pallet_stack_01",
+    "type": "annotation",
+    "name": "标注 叠盘式空托盘供给机",
+    "position": [
+     -3,
+     2.8,
+     -9.2
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "叠盘式空托盘供给机",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_wrapper_01",
+    "type": "annotation",
+    "name": "标注 转盘式自动缠膜机",
+    "position": [
+     8.45,
+     3,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "转盘式自动缠膜机",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_forklift_pick_01",
+    "type": "annotation",
+    "name": "标注 线尾叉车取货区",
+    "position": [
+     9.8,
+     0.25,
+     -5.1
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "线尾叉车取货区",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_gate_01",
+    "type": "annotation",
+    "name": "标注 带门锁安全检修门",
+    "position": [
+     4,
+     2.35,
+     -3.65
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "带门锁安全检修门",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_ctrl_cab_robot_01",
+    "type": "annotation",
+    "name": "标注 机器人驱动控制柜",
+    "position": [
+     4.45,
+     2.15,
+     -2.8
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "机器人驱动控制柜",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_ctrl_cab_plc_01",
+    "type": "annotation",
+    "name": "标注 主电控柜与安全 PLC",
+    "position": [
+     3.4,
+     2.35,
+     -1.95
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "主电控柜与安全 PLC",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   },
+   {
+    "id": "note_hmi_desk_01",
+    "type": "annotation",
+    "name": "标注 触摸屏操作台",
+    "position": [
+     3.4,
+     1.5,
+     -2.8
+    ],
+    "rotationY": 0,
+    "params": {
+     "text": "触摸屏操作台",
+     "icon": "none",
+     "tag": "",
+     "unit": "",
+     "decimals": 0
+    }
+   }
+  ]
+ },
+ "program": "(* Palletizing cell, whole flow: feed a carton, pick it, set it on the pallet cell by cell; when the pallet is\n   built let it go to the wrapper, wrap it, send it out to the forklift pickup, and bring the next empty pallet in.\n   Generated from layout.json (16 cells over 2 layers); do not hand-edit the cell count.\n\n   Robot jobs: command 1 picks from the belt; command n + 1 sets the carton on cell n (the Place steps in the robot's\n   own job list). The pick job ends on a Blend move, so it reports done while the carton is already rising and the\n   place job carries straight on - the same handshake the bundled demo uses.\n\n   The pallet conveyor runs whenever the cell is safe. Pallets are held by two blade stops: one at the build\n   position, one at the wrapper (which is also the end of the line). A pallet leaves a position by lowering that stop.\n   The forklift is not modelled: a despawner past the conveyor end takes the wrapped pallet away. *)\nVAR_INPUT\n  PickEye : BOOL;\n  ArmIdle : BOOL;\n  EStopOK : BOOL;\n  EStopOK2 : BOOL;\n  GateClosed : BOOL;\n  BuildEye : BOOL;\n  WrapEye : BOOL;\n  DispBusy : BOOL;\n  WrapBusy : BOOL;\n  PalletsOut : INT;\nEND_VAR\nVAR_OUTPUT\n  FeedRun : BOOL;\n  SpawnRun : BOOL;\n  ArmCmd : INT;\n  ArmExec : BOOL;\n  ArmEnable : BOOL;\n  Lamp : INT;\n  Placed : INT;\n  PalletRun : BOOL;\n  StopBuild : BOOL := TRUE;\n  StopWrap : BOOL := TRUE;\n  PalletDispense : BOOL;\n  CycleEnable : BOOL;\n  WrapStart : BOOL;\n  WrapEnable : BOOL;\nEND_VAR\nVAR\n  Step : INT;\n  OutStep : INT;\n  WStep : INT;\n  Moving : BOOL;\n  Started : BOOL;\n  Safe : BOOL;\n  Settle : TON;\n  BuildReady : TON;\n  Cleared : TON;\n  WrapSettle : TON;\n  Gone : TON;\nEND_VAR\n\nSafe := EStopOK AND EStopOK2 AND GateClosed;\nArmEnable := Safe;\nCycleEnable := Safe;\nWrapEnable := Safe;\nPalletRun := Safe;\n\nBuildReady(IN := BuildEye AND StopBuild, PT := T#1500ms);\n\n(* the belt runs until a carton breaks the beam at the pick station, and not once the pallet is built or while none is ready *)\nFeedRun := Safe AND NOT PickEye AND Placed < 16 AND BuildReady.Q;\nSpawnRun := Safe AND Placed < 16 AND BuildReady.Q;\n\nIF Moving THEN\n  IF NOT ArmIdle THEN Started := TRUE; END_IF;\n  IF Started THEN ArmExec := FALSE; END_IF;\n  IF Started AND ArmIdle THEN Moving := FALSE; END_IF;\nEND_IF;\n\nSettle(IN := PickEye AND Step = 0 AND NOT Moving, PT := T#600ms);\n\nIF Safe THEN\n  (* pick and place *)\n  CASE Step OF\n    0: IF Settle.Q AND BuildReady.Q AND Placed < 16 THEN\n         ArmCmd := 1; ArmExec := TRUE; Moving := TRUE; Started := FALSE; Step := 10;\n       END_IF;\n    10: IF NOT Moving THEN\n          ArmCmd := Placed + 2; ArmExec := TRUE; Moving := TRUE; Started := FALSE; Step := 20;\n        END_IF;\n    20: IF NOT Moving THEN\n          Placed := Placed + 1;\n          Step := 0;\n        END_IF;\n  END_CASE;\n\n  (* pallet built: let it go, bring in the next empty one *)\n  Cleared(IN := OutStep = 20, PT := T#2s);\n  CASE OutStep OF\n    0:  IF Placed >= 16 AND Step = 0 AND NOT Moving THEN\n          StopBuild := FALSE;\n          OutStep := 10;\n        END_IF;\n    10: IF NOT BuildEye THEN OutStep := 20; END_IF;\n    20: IF Cleared.Q THEN\n          StopBuild := TRUE;\n          PalletDispense := TRUE;\n          OutStep := 30;\n        END_IF;\n    30: IF DispBusy THEN PalletDispense := FALSE; OutStep := 40; END_IF;\n    40: IF BuildReady.Q THEN\n          Placed := 0;\n          OutStep := 0;\n        END_IF;\n  END_CASE;\n\n  (* wrap, then send out *)\n  WrapSettle(IN := WrapEye AND WStep = 0, PT := T#1500ms);\n  Gone(IN := WStep = 30 AND NOT WrapEye, PT := T#4s);\n  CASE WStep OF\n    0:  IF WrapSettle.Q THEN WrapStart := TRUE; WStep := 10; END_IF;\n    10: IF WrapBusy THEN WrapStart := FALSE; WStep := 20; END_IF;\n    20: IF NOT WrapBusy THEN StopWrap := FALSE; WStep := 30; END_IF;\n    30: IF Gone.Q THEN StopWrap := TRUE; WStep := 0; END_IF;\n  END_CASE;\nEND_IF;\n\n(* stack light: red = not safe, amber = pallet built / waiting, green = cycling *)\nIF NOT Safe THEN\n  Lamp := 4;\nELSIF Placed >= 16 THEN\n  Lamp := 2;\nELSE\n  Lamp := 1;\nEND_IF;\n"
+}

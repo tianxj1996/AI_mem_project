@@ -1,0 +1,23 @@
+{
+ "food-cell-a": {
+  "casesPerHour": 341,
+  "palletsPerHour": 21.3,
+  "palletCycleS": 169,
+  "casesPerPallet": 16,
+  "layers": 2
+ },
+ "food-cell-b": {
+  "casesPerHour": 381,
+  "palletsPerHour": 23.8,
+  "palletCycleS": 151,
+  "casesPerPallet": 16,
+  "layers": 2
+ },
+ "food-cell-c": {
+  "casesPerHour": 335,
+  "palletsPerHour": 20.9,
+  "palletCycleS": 172,
+  "casesPerPallet": 16,
+  "layers": 2
+ }
+}

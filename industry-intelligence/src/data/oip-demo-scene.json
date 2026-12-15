@@ -1,0 +1,6907 @@
+{
+ "exportedAt": "2026-11-25T07:03:09.117Z",
+ "parts": [
+  {
+   "id": "bld_1",
+   "name": "Building",
+   "type": "building",
+   "position": [
+    8,
+    0,
+    -2.2110000000000003
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "lengthSections": 3,
+    "widthSections": 4,
+    "heightSections": 1,
+    "columnSpacing": 0,
+    "floorVisible": true,
+    "wallsVisible": true,
+    "roofVisible": true,
+    "brightness": 1,
+    "backgroundColor": "#9fb1c4"
+   }
+  },
+  {
+   "id": "grp_1",
+   "name": "Layer-forming line",
+   "type": "group",
+   "position": [
+    2.2761875000000003,
+    0.988125,
+    0.3448749999999999
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_1",
+   "name": "Infeed",
+   "type": "part",
+   "packageId": "oip.roller-conveyor",
+   "position": [
+    -0.1,
+    1,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 4.2,
+    "width": 1.6019999999999999,
+    "frameHeight": 0.17,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 1,
+    "accelTime": 0.2,
+    "decelTime": 0.2,
+    "friction": 0.42,
+    "skew": 0,
+    "tiltDeg": 0,
+    "leftGuard": true,
+    "rightGuard": true,
+    "standHeight": 1,
+    "speedTag": "Infeed",
+    "speedFpmTag": "",
+    "runTag": "",
+    "runningTag": "",
+    "speedAt30": 1,
+    "speedAt30Fpm": 197,
+    "velocityTag": "",
+    "inchesPerPulse": 1,
+    "pulseTag": "",
+    "encoderTag": ""
+   }
+  },
+  {
+   "id": "note_1",
+   "name": "Case count",
+   "type": "annotation",
+   "position": [
+    0.8,
+    2.15,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "text": "Cases",
+    "icon": "count",
+    "tag": "Cases",
+    "unit": "",
+    "decimals": 0
+   }
+  },
+  {
+   "id": "grp_2",
+   "name": "Trailer unloading",
+   "type": "group",
+   "position": [
+    -9.324063166311301,
+    1.1340000000000003,
+    0.040343283582089474
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_2",
+   "name": "Trailer flex",
+   "type": "part",
+   "packageId": "oip.flex-conveyor",
+   "position": [
+    -19,
+    1,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 16.73,
+    "infeedBrakes": false,
+    "dischargeBrakes": false,
+    "width": 0.5,
+    "sideGuides": false,
+    "standHeight": 1,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 1,
+    "speedTag": "",
+    "speedFpmTag": "",
+    "runTag": "FlexRun",
+    "accumulate": true,
+    "releaseTag": "SpawnRun",
+    "meterGap": 2,
+    "fullTag": "FlexFull",
+    "showBeam": false
+   }
+  },
+  {
+   "id": "pt_3",
+   "name": "Case source",
+   "type": "part",
+   "packageId": "oip.box-spawner",
+   "position": [
+    -18.7635,
+    1.45,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "boxesPerMinute": 30,
+    "fixedRate": true,
+    "product": "oip.box",
+    "productSettings": "",
+    "boxColor": "#ffffff",
+    "boxColors": "",
+    "mixAttribute": "",
+    "mixValues": "",
+    "randomColors": false,
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "randomSize": false,
+    "mass": 10,
+    "disable": false,
+    "release": "interval",
+    "keepSpacing": false,
+    "conveyorId": "",
+    "runTag": "LoadFlex",
+    "countTag": ""
+   }
+  },
+  {
+   "id": "pt_4",
+   "name": "Case",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -2.7791250000000005,
+    1.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_5",
+   "name": "Case 2",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -3.82475,
+    1.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_6",
+   "name": "Case 3",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -4.870374999999999,
+    1.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_7",
+   "name": "Case 4",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -5.916,
+    1.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_8",
+   "name": "Case 5",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -6.961625,
+    1.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "grp_3",
+   "name": "Trailer load",
+   "type": "group",
+   "position": [
+    -21.916567164179106,
+    0.9380000000000015,
+    0.04840298507462674
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_9",
+   "name": "Trailer case",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.2,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_10",
+   "name": "Trailer case 2",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.2,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_11",
+   "name": "Trailer case 3",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_12",
+   "name": "Trailer case 4",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.2,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_13",
+   "name": "Trailer case 5",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.2,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_14",
+   "name": "Trailer case 6",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.2,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_15",
+   "name": "Trailer case 7",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.2,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_16",
+   "name": "Trailer case 8",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_17",
+   "name": "Trailer case 9",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.2,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_18",
+   "name": "Trailer case 10",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.2,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_19",
+   "name": "Trailer case 11",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.2,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_20",
+   "name": "Trailer case 12",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.2,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_21",
+   "name": "Trailer case 13",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_22",
+   "name": "Trailer case 14",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.2,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_23",
+   "name": "Trailer case 15",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.2,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_24",
+   "name": "Trailer case 16",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.2,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_25",
+   "name": "Trailer case 17",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.2,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_26",
+   "name": "Trailer case 18",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_27",
+   "name": "Trailer case 19",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.2,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_28",
+   "name": "Trailer case 20",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.2,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_29",
+   "name": "Trailer case 21",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.2,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_30",
+   "name": "Trailer case 22",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.2,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_31",
+   "name": "Trailer case 23",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_32",
+   "name": "Trailer case 24",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.2,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_33",
+   "name": "Trailer case 25",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.2,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_34",
+   "name": "Trailer case 26",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.2,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_35",
+   "name": "Trailer case 27",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.2,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_36",
+   "name": "Trailer case 28",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.2,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_37",
+   "name": "Trailer case 29",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.2,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_38",
+   "name": "Trailer case 30",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.2,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_39",
+   "name": "Trailer case 31",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.6020000000000001,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_40",
+   "name": "Trailer case 32",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.6020000000000001,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_41",
+   "name": "Trailer case 33",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.6020000000000001,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_42",
+   "name": "Trailer case 34",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.6020000000000001,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_43",
+   "name": "Trailer case 35",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    0.6020000000000001,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_44",
+   "name": "Trailer case 36",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.6020000000000001,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_45",
+   "name": "Trailer case 37",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.6020000000000001,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_46",
+   "name": "Trailer case 38",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.6020000000000001,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_47",
+   "name": "Trailer case 39",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.6020000000000001,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_48",
+   "name": "Trailer case 40",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    0.6020000000000001,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_49",
+   "name": "Trailer case 41",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.6020000000000001,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_50",
+   "name": "Trailer case 42",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.6020000000000001,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_51",
+   "name": "Trailer case 43",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.6020000000000001,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_52",
+   "name": "Trailer case 44",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.6020000000000001,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_53",
+   "name": "Trailer case 45",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    0.6020000000000001,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_54",
+   "name": "Trailer case 46",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.6020000000000001,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_55",
+   "name": "Trailer case 47",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.6020000000000001,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_56",
+   "name": "Trailer case 48",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.6020000000000001,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_57",
+   "name": "Trailer case 49",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.6020000000000001,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_58",
+   "name": "Trailer case 50",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    0.6020000000000001,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_59",
+   "name": "Trailer case 51",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.6020000000000001,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_60",
+   "name": "Trailer case 52",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.6020000000000001,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_61",
+   "name": "Trailer case 53",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.6020000000000001,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_62",
+   "name": "Trailer case 54",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.6020000000000001,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_63",
+   "name": "Trailer case 55",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    0.6020000000000001,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_64",
+   "name": "Trailer case 56",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.6020000000000001,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_65",
+   "name": "Trailer case 57",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.6020000000000001,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_66",
+   "name": "Trailer case 58",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.6020000000000001,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_67",
+   "name": "Trailer case 59",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.6020000000000001,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_68",
+   "name": "Trailer case 60",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    0.6020000000000001,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_69",
+   "name": "Trailer case 61",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    1.004,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_70",
+   "name": "Trailer case 62",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    1.004,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_71",
+   "name": "Trailer case 63",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.199999999999996,
+    1.004,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_72",
+   "name": "Trailer case 64",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.004,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_73",
+   "name": "Trailer case 65",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.004,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_74",
+   "name": "Trailer case 66",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.004,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_75",
+   "name": "Trailer case 67",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.004,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_76",
+   "name": "Trailer case 68",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.004,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_77",
+   "name": "Trailer case 69",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.004,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_78",
+   "name": "Trailer case 70",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.004,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_79",
+   "name": "Trailer case 71",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.004,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_80",
+   "name": "Trailer case 72",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.004,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_81",
+   "name": "Trailer case 73",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.004,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_82",
+   "name": "Trailer case 74",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.004,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_83",
+   "name": "Trailer case 75",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.004,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_84",
+   "name": "Trailer case 76",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.004,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_85",
+   "name": "Trailer case 77",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.004,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_86",
+   "name": "Trailer case 78",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.004,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_87",
+   "name": "Trailer case 79",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.004,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_88",
+   "name": "Trailer case 80",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.004,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_89",
+   "name": "Trailer case 81",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.004,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_90",
+   "name": "Trailer case 82",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.004,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_91",
+   "name": "Trailer case 83",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.004,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_92",
+   "name": "Trailer case 84",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.004,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_93",
+   "name": "Trailer case 85",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.004,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_94",
+   "name": "Trailer case 86",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.004,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_95",
+   "name": "Trailer case 87",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.004,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_96",
+   "name": "Trailer case 88",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.004,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_97",
+   "name": "Trailer case 89",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.406,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_98",
+   "name": "Trailer case 90",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.406,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_99",
+   "name": "Trailer case 91",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.406,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_100",
+   "name": "Trailer case 92",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.406,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_101",
+   "name": "Trailer case 93",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.406,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_102",
+   "name": "Trailer case 94",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.406,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_103",
+   "name": "Trailer case 95",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.406,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_104",
+   "name": "Trailer case 96",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.406,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_105",
+   "name": "Trailer case 97",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.406,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_106",
+   "name": "Trailer case 98",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.406,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_107",
+   "name": "Trailer case 99",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.406,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_108",
+   "name": "Trailer case 100",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.406,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_109",
+   "name": "Trailer case 101",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.406,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_110",
+   "name": "Trailer case 102",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.406,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_111",
+   "name": "Trailer case 103",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.406,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_112",
+   "name": "Trailer case 104",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.406,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_113",
+   "name": "Trailer case 105",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.406,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_114",
+   "name": "Trailer case 106",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.406,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_115",
+   "name": "Trailer case 107",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.406,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_116",
+   "name": "Trailer case 108",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.406,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_117",
+   "name": "Trailer case 109",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.406,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_118",
+   "name": "Trailer case 110",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.406,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_119",
+   "name": "Trailer case 111",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.406,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_120",
+   "name": "Trailer case 112",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.406,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_121",
+   "name": "Trailer case 113",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.808,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_122",
+   "name": "Trailer case 114",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -20.819999999999997,
+    1.808,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_123",
+   "name": "Trailer case 115",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.808,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_124",
+   "name": "Trailer case 116",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.808,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_125",
+   "name": "Trailer case 117",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.808,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_126",
+   "name": "Trailer case 118",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.808,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_127",
+   "name": "Trailer case 119",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -21.439999999999998,
+    1.808,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_128",
+   "name": "Trailer case 120",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.808,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_129",
+   "name": "Trailer case 121",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.808,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_130",
+   "name": "Trailer case 122",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.808,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_131",
+   "name": "Trailer case 123",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.808,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_132",
+   "name": "Trailer case 124",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.06,
+    1.808,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_133",
+   "name": "Trailer case 125",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.808,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_134",
+   "name": "Trailer case 126",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.808,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_135",
+   "name": "Trailer case 127",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.808,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_136",
+   "name": "Trailer case 128",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.808,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_137",
+   "name": "Trailer case 129",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -22.679999999999996,
+    1.808,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_138",
+   "name": "Trailer case 130",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.808,
+    -0.8010000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_139",
+   "name": "Trailer case 131",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.808,
+    -0.3810000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_140",
+   "name": "Trailer case 132",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.808,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_141",
+   "name": "Trailer case 133",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.808,
+    0.45899999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_142",
+   "name": "Trailer case 134",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    -23.299999999999997,
+    1.808,
+    0.879
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_143",
+   "name": "Receiving scanner",
+   "type": "part",
+   "packageId": "oip.barcode-scanner",
+   "position": [
+    -9.0665625,
+    0,
+    0.038999999999999924
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "width": 0.9,
+    "surfaceHeight": 1,
+    "clearance": 0.6000000000000001,
+    "readDepth": 0.5,
+    "codeMark": "code",
+    "showBeam": false,
+    "beamColor": "#f2bd0f",
+    "readTag": "",
+    "countTag": "",
+    "codeTag": ""
+   }
+  },
+  {
+   "id": "pt_144",
+   "name": "Release eye",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    -1.5,
+    0.98,
+    0.8969999999999999
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "maxRange": 1.642,
+    "mode": "retro",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "BoxAtEye"
+   }
+  },
+  {
+   "id": "pt_145",
+   "name": "Turning plow",
+   "type": "part",
+   "packageId": "oip.diverter",
+   "position": [
+    0.775,
+    0.8,
+    1.875
+   ],
+   "rotationY": 0,
+   "params": {
+    "diverted": false,
+    "divertTime": 0.12,
+    "divertDistance": 0.65,
+    "standHeight": 0.8,
+    "tag": "Turn"
+   }
+  },
+  {
+   "id": "pt_146",
+   "name": "Plow guard",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    0.775,
+    0,
+    2.104
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.8900000000000001,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": false,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_147",
+   "name": "Plow guard 2",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    0.33,
+    0,
+    1.527
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 1.1540000000000004,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": true,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_148",
+   "name": "Plow guard 3",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    1.2200000000000002,
+    0,
+    1.527
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 1.1540000000000004,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": true,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_149",
+   "name": "Row former",
+   "type": "part",
+   "packageId": "oip.roller-conveyor",
+   "position": [
+    3.2,
+    1,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 2.4,
+    "width": 1.6019999999999999,
+    "frameHeight": 0.17,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 1,
+    "accelTime": 0.2,
+    "decelTime": 0.2,
+    "friction": 0.42,
+    "skew": 0,
+    "tiltDeg": 0,
+    "leftGuard": true,
+    "rightGuard": true,
+    "standHeight": 1,
+    "speedTag": "RowForm",
+    "speedFpmTag": "",
+    "runTag": "",
+    "runningTag": "",
+    "speedAt30": 1,
+    "speedAt30Fpm": 197,
+    "velocityTag": "",
+    "inchesPerPulse": 1,
+    "pulseTag": "",
+    "encoderTag": ""
+   }
+  },
+  {
+   "id": "pt_150",
+   "name": "Row stop",
+   "type": "part",
+   "packageId": "oip.blade-stop",
+   "position": [
+    4.3125,
+    1,
+    0.038999999999999924
+   ],
+   "rotationY": 0,
+   "params": {
+    "width": 1.5719999999999998,
+    "active": true,
+    "raiseHeight": 0.15,
+    "airPressureHeight": 0.07,
+    "tag": ""
+   }
+  },
+  {
+   "id": "pt_151",
+   "name": "Layer former",
+   "type": "part",
+   "packageId": "oip.chain-transfer",
+   "position": [
+    3.7125,
+    0.97,
+    0.038999999999999924
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "chains": 8,
+    "distance": 0.15,
+    "laneLength": 1.6019999999999999,
+    "fpmUnits": false,
+    "speedFpm": 394,
+    "speed": 1,
+    "raised": false,
+    "raiseTime": 0.15,
+    "speedTag": "ShiftSpeed",
+    "speedFpmTag": "",
+    "popupTag": "Shift"
+   }
+  },
+  {
+   "id": "pt_152",
+   "name": "Row complete",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    3.2125,
+    0.98,
+    -0.8190000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "maxRange": 0.754,
+    "mode": "diffuse",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "RowReady"
+   }
+  },
+  {
+   "id": "pt_153",
+   "name": "Layer complete",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    4.597,
+    1.1749999999999998,
+    0.65
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "maxRange": 1.6345,
+    "mode": "diffuse",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "LayerReady"
+   }
+  },
+  {
+   "id": "pt_154",
+   "name": "Layer complete post",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    4.525,
+    0,
+    0.6985
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "shape": "box",
+    "length": 0.05,
+    "width": 0.05,
+    "height": 1.15,
+    "sides": 20,
+    "color": "#9aa3ad",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_155",
+   "name": "Layer complete base",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    4.525,
+    0,
+    0.6985
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "shape": "box",
+    "length": 0.16,
+    "width": 0.16,
+    "height": 0.02,
+    "sides": 20,
+    "color": "#9aa3ad",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_156",
+   "name": "Start",
+   "type": "part",
+   "packageId": "oip.push-button",
+   "position": [
+    -1.2,
+    0.905,
+    0.8816999999999998
+   ],
+   "rotationY": 0,
+   "params": {
+    "emergencyStop": false,
+    "text": "START",
+    "buttonColor": "#14b30f",
+    "momentary": true,
+    "startPressed": false,
+    "startStruck": false,
+    "normallyClosed": false,
+    "lampSource": "tag",
+    "tag": "Start",
+    "lampTag": "StartLamp"
+   }
+  },
+  {
+   "id": "pt_157",
+   "name": "Stop",
+   "type": "part",
+   "packageId": "oip.push-button",
+   "position": [
+    -1.0899999999999999,
+    0.905,
+    0.8816999999999998
+   ],
+   "rotationY": 0,
+   "params": {
+    "emergencyStop": false,
+    "text": "STOP",
+    "buttonColor": "#1a1a1a",
+    "momentary": true,
+    "startPressed": false,
+    "startStruck": false,
+    "normallyClosed": true,
+    "lampSource": "off",
+    "tag": "Stop",
+    "lampTag": ""
+   }
+  },
+  {
+   "id": "pt_158",
+   "name": "Operator E-stop",
+   "type": "part",
+   "packageId": "oip.push-button",
+   "position": [
+    -0.98,
+    0.905,
+    0.8816999999999998
+   ],
+   "rotationY": 0,
+   "params": {
+    "emergencyStop": true,
+    "text": "E-STOP",
+    "buttonColor": "#b3140f",
+    "momentary": true,
+    "startPressed": false,
+    "startStruck": false,
+    "normallyClosed": false,
+    "lampSource": "off",
+    "tag": "EStop",
+    "lampTag": ""
+   }
+  },
+  {
+   "id": "pt_159",
+   "name": "Status tower",
+   "type": "part",
+   "packageId": "oip.stack-light",
+   "position": [
+    2,
+    2.03,
+    1.35
+   ],
+   "rotationY": 0,
+   "params": {
+    "segments": 3,
+    "value": 0,
+    "tag": "Tower"
+   }
+  },
+  {
+   "id": "grp_4",
+   "name": "Palletizer cell",
+   "type": "group",
+   "position": [
+    4.225318080357143,
+    0.7916601562499999,
+    -1.947517857142857
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_160",
+   "name": "Palletizer",
+   "type": "part",
+   "packageId": "oip.six-axis-robot",
+   "position": [
+    5.9,
+    0.7,
+    -1
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "speed": 120,
+    "accel": 720,
+    "scale": 1.7,
+    "tool": "vacuum",
+    "toolSizeX": 0.7058823529411765,
+    "toolSizeZ": 0.5882352941176471,
+    "cupPitchX": 0.2,
+    "cupPitchZ": 0.2,
+    "cupMarginX": 0.05,
+    "cupMarginZ": 0.05,
+    "cupsEnabled": true,
+    "commandTag": "ArmCmd",
+    "executeTag": "ArmExec",
+    "doneTag": "ArmIdle",
+    "enableTag": "ArmEnable",
+    "gripperTag": "",
+    "in1Tag": "",
+    "in2Tag": "",
+    "in3Tag": "",
+    "in4Tag": "",
+    "out1Tag": "",
+    "out2Tag": "",
+    "out3Tag": "",
+    "out4Tag": "",
+    "waypointNames": "Home\nAbove pick\nPick\nAbove pallet\nCourse 1\nCourse 2\nCourse 3",
+    "blendDeg": 12,
+    "jobNames": "Pick layer\nPlace course 1\nPlace course 2\nPlace course 3"
+   }
+  },
+  {
+   "id": "pt_161",
+   "name": "Palletizer pedestal",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    5.9,
+    0,
+    -1
+   ],
+   "rotationY": 0,
+   "params": {
+    "shape": "cylinder",
+    "length": 1.5,
+    "width": 1.5,
+    "height": 0.7,
+    "sides": 24,
+    "color": "#3f4650",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_162",
+   "name": "Build deck",
+   "type": "part",
+   "packageId": "oip.roller-conveyor",
+   "position": [
+    3.6995,
+    1,
+    -2.2
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 1.7,
+    "width": 1.35,
+    "frameHeight": 0.17,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 1,
+    "accelTime": 0.2,
+    "decelTime": 0.2,
+    "friction": 0.42,
+    "skew": 0,
+    "tiltDeg": 0,
+    "leftGuard": false,
+    "rightGuard": false,
+    "standHeight": 1,
+    "speedTag": "DeckRun",
+    "speedFpmTag": "",
+    "runTag": "",
+    "runningTag": "",
+    "speedAt30": 1,
+    "speedAt30Fpm": 197,
+    "velocityTag": "",
+    "inchesPerPulse": 1,
+    "pulseTag": "",
+    "encoderTag": ""
+   }
+  },
+  {
+   "id": "pt_163",
+   "name": "Build pallet",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    3.6995,
+    1.0675,
+    -2.2
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "grp_5",
+   "name": "Prestaged load",
+   "type": "group",
+   "position": [
+    3.7116875,
+    1.6932812499999992,
+    -2.1999999999999997
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_164",
+   "name": "Case",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.4125,
+    1.335,
+    -1.9000000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_165",
+   "name": "Case 2",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    4.0125,
+    1.335,
+    -1.9000000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_166",
+   "name": "Case 3",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.3125,
+    1.335,
+    -2.4000000000000004
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_167",
+   "name": "Case 4",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.7125,
+    1.335,
+    -2.4000000000000004
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_168",
+   "name": "Case 5",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    4.1125,
+    1.335,
+    -2.4000000000000004
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_169",
+   "name": "Case 6",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    4.0125,
+    1.7349999999999999,
+    -2.5
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_170",
+   "name": "Case 7",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.4125,
+    1.7349999999999999,
+    -2.5
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_171",
+   "name": "Case 8",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    4.1125,
+    1.7349999999999999,
+    -2
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_172",
+   "name": "Case 9",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.7125,
+    1.7349999999999999,
+    -2
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_173",
+   "name": "Case 10",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.3125,
+    1.7349999999999999,
+    -2
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_174",
+   "name": "Case 11",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.4125,
+    2.135,
+    -1.9000000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_175",
+   "name": "Case 12",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    4.0125,
+    2.135,
+    -1.9000000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_176",
+   "name": "Case 13",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.3125,
+    2.135,
+    -2.4000000000000004
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_177",
+   "name": "Case 14",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    3.7125,
+    2.135,
+    -2.4000000000000004
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_178",
+   "name": "Case 15",
+   "type": "part",
+   "packageId": "oip.box",
+   "position": [
+    4.1125,
+    2.135,
+    -2.4000000000000004
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "length": 0.6,
+    "width": 0.4,
+    "height": 0.4,
+    "mass": 10,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_179",
+   "name": "Pallet transfer",
+   "type": "part",
+   "packageId": "oip.chain-transfer",
+   "position": [
+    3.6995,
+    0.97,
+    -2.2125
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "chains": 7,
+    "distance": 0.15,
+    "laneLength": 1.35,
+    "fpmUnits": false,
+    "speedFpm": 394,
+    "speed": 0.6,
+    "raised": false,
+    "raiseTime": 0.15,
+    "speedTag": "PalletXfer",
+    "speedFpmTag": "",
+    "popupTag": "PalletLift"
+   }
+  },
+  {
+   "id": "pt_180",
+   "name": "Pallet stop",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    4.3294999999999995,
+    1,
+    -2.2
+   ],
+   "rotationY": 0,
+   "params": {
+    "shape": "box",
+    "length": 0.04,
+    "width": 0.8,
+    "height": 0.13,
+    "sides": 20,
+    "color": "#f2bd0f",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_181",
+   "name": "Pallet in place",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    4.6815,
+    0.9700000000000001,
+    -1.745
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "maxRange": 0.47200000000000003,
+    "mode": "diffuse",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "PalletIn"
+   }
+  },
+  {
+   "id": "pt_182",
+   "name": "Pallet in place post",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    4.6095,
+    0,
+    -1.6965000000000001
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "shape": "box",
+    "length": 0.05,
+    "width": 0.05,
+    "height": 0.9450000000000001,
+    "sides": 20,
+    "color": "#9aa3ad",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_183",
+   "name": "Pallet in place base",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    4.6095,
+    0,
+    -1.6965000000000001
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "shape": "box",
+    "length": 0.16,
+    "width": 0.16,
+    "height": 0.02,
+    "sides": 20,
+    "color": "#9aa3ad",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_184",
+   "name": "Cell fence",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    8.5,
+    0,
+    -2.5250000000000004
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 7.75,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": false,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_185",
+   "name": "Cell fence 2",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    6.49225,
+    0,
+    -6.4
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 4.015499999999999,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": false,
+    "omitPostEnd": true
+   }
+  },
+  {
+   "id": "pt_186",
+   "name": "Cell fence 3",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    2.45725,
+    0,
+    -6.4
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.9145000000000003,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": true,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_187",
+   "name": "Cell fence 4",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    2,
+    0,
+    -4.63
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 3.540000000000001,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": false,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_188",
+   "name": "Cell fence 5",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    2,
+    0,
+    -1.206
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 0.6679999999999999,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": false,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_189",
+   "name": "Cell fence 6",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    3.35,
+    0,
+    1.35
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 2.7,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": false,
+    "omitPostEnd": true
+   }
+  },
+  {
+   "id": "pt_190",
+   "name": "Cell fence 7",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    2,
+    0,
+    1.15
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 0.40000000000000013,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": true,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_191",
+   "name": "Cell fence 8",
+   "type": "part",
+   "packageId": "oip.fence",
+   "position": [
+    7.15,
+    0,
+    1.35
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 2.7,
+    "height": 2,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "omitPostStart": true,
+    "omitPostEnd": true
+   }
+  },
+  {
+   "id": "pt_192",
+   "name": "Cell gate",
+   "type": "part",
+   "packageId": "oip.safety-gate",
+   "position": [
+    5.25,
+    0,
+    1.35
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 1.1,
+    "open": false,
+    "openAngle": -110,
+    "openSpeed": 180,
+    "normallyClosed": true,
+    "postColor": "#f2bd0f",
+    "meshColor": "#0d0d0d",
+    "handleColor": "#c91717",
+    "omitPostStart": false,
+    "omitPostEnd": false,
+    "tag": "Guard"
+   }
+  },
+  {
+   "id": "pt_193",
+   "name": "Case infeed curtain",
+   "type": "part",
+   "packageId": "oip.light-curtain",
+   "position": [
+    1.87,
+    0,
+    0.038999999999999924
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "width": 1.786,
+    "fieldBottom": 1.1,
+    "fieldHeight": 0.8,
+    "showBeam": true,
+    "tag": "CaseCurtain",
+    "mutingLampTag": "CaseMuted"
+   }
+  },
+  {
+   "id": "pt_194",
+   "name": "Case infeed muting A1",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    1.32,
+    0.98,
+    -0.8190000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "maxRange": 1.642,
+    "mode": "retro",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "CaseMuteA1"
+   }
+  },
+  {
+   "id": "pt_195",
+   "name": "Case infeed muting A2",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    1.62,
+    0.98,
+    -0.8190000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "maxRange": 1.642,
+    "mode": "retro",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "CaseMuteA2"
+   }
+  },
+  {
+   "id": "pt_196",
+   "name": "Pallet infeed curtain",
+   "type": "part",
+   "packageId": "oip.light-curtain",
+   "position": [
+    1.87,
+    0,
+    -2.2
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "width": 1.2839999999999994,
+    "fieldBottom": 1.165,
+    "fieldHeight": 0.8,
+    "showBeam": true,
+    "tag": "FeedCurtain",
+    "mutingLampTag": "FeedMuted"
+   }
+  },
+  {
+   "id": "pt_197",
+   "name": "Pallet infeed muting A1",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    0.9700000000000001,
+    1.045,
+    -2.8070000000000004
+   ],
+   "rotationY": 0,
+   "params": {
+    "maxRange": 1.1400000000000001,
+    "mode": "retro",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "FeedMuteA1"
+   }
+  },
+  {
+   "id": "pt_198",
+   "name": "Pallet infeed muting A2",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    1.62,
+    1.045,
+    -2.8070000000000004
+   ],
+   "rotationY": 0,
+   "params": {
+    "maxRange": 1.1400000000000001,
+    "mode": "retro",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "FeedMuteA2"
+   }
+  },
+  {
+   "id": "pt_199",
+   "name": "Outfeed curtain",
+   "type": "part",
+   "packageId": "oip.light-curtain",
+   "position": [
+    3.6995,
+    0,
+    -6.53
+   ],
+   "rotationY": 0,
+   "params": {
+    "width": 1.5340000000000003,
+    "fieldBottom": 1.1,
+    "fieldHeight": 0.8,
+    "showBeam": true,
+    "tag": "OutCurtain",
+    "mutingLampTag": "OutMuted"
+   }
+  },
+  {
+   "id": "pt_200",
+   "name": "Outfeed muting A1",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    2.9675,
+    0.98,
+    -5.63
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "maxRange": 1.3900000000000001,
+    "mode": "retro",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "OutMuteA1"
+   }
+  },
+  {
+   "id": "pt_201",
+   "name": "Outfeed muting A2",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    2.9675,
+    0.98,
+    -6.28
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "maxRange": 1.3900000000000001,
+    "mode": "retro",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "OutMuteA2"
+   }
+  },
+  {
+   "id": "pt_202",
+   "name": "Cell zone",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    5.25,
+    0,
+    -2.5250000000000004
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 6.5,
+    "width": 7.75,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.12,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "pt_203",
+   "name": "Build station",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    3.6995,
+    0,
+    -2.2
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 1.55,
+    "width": 1.7,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#16a34a",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "pt_204",
+   "name": "Gate caution",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    5.25,
+    0,
+    1.6600000000000001
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 0.48,
+    "width": 1.1500000000000001,
+    "style": "hazard",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "grp_6",
+   "name": "Guarding",
+   "type": "group",
+   "position": [
+    4.081357142857143,
+    0,
+    -1.822642857142857
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "grp_7",
+   "name": "Pallet supply",
+   "type": "group",
+   "position": [
+    -0.41810685665431047,
+    0.445,
+    -5.101233506049374
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_205",
+   "name": "Pallet infeed",
+   "type": "part",
+   "packageId": "oip.roller-conveyor",
+   "position": [
+    0.8512598963703761,
+    1.065,
+    -2.2
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 4.286480207259247,
+    "width": 1.1,
+    "frameHeight": 0.17,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 1,
+    "accelTime": 0.2,
+    "decelTime": 0.2,
+    "friction": 0.42,
+    "skew": 0,
+    "tiltDeg": 0,
+    "leftGuard": false,
+    "rightGuard": false,
+    "standHeight": 1.065,
+    "speedTag": "PalletInfeed",
+    "speedFpmTag": "",
+    "runTag": "",
+    "runningTag": "",
+    "speedAt30": 1,
+    "speedAt30Fpm": 197,
+    "velocityTag": "",
+    "inchesPerPulse": 1,
+    "pulseTag": "",
+    "encoderTag": ""
+   }
+  },
+  {
+   "id": "pt_206",
+   "name": "Pallet dispenser",
+   "type": "part",
+   "packageId": "oip.pallet-dispenser",
+   "position": [
+    -0.6719802072592478,
+    1.065,
+    -2.2
+   ],
+   "rotationY": 0,
+   "params": {
+    "capacity": 10,
+    "stock": 0,
+    "autoFeed": false,
+    "autoRefill": false,
+    "liftSpeed": 0.15,
+    "forkTime": 0.6,
+    "standHeight": 1.065,
+    "frameColor": "#24507a",
+    "guardColor": "#f2bd0f",
+    "palletSize": "1219x1016",
+    "palletColor": "#ffffff",
+    "mass": 25,
+    "dispenseTag": "PalletDispense",
+    "enableTag": "CycleEnable",
+    "busyTag": "DispBusy",
+    "bayTag": "PalletReady",
+    "countTag": "",
+    "levelTag": "MagLevel"
+   }
+  },
+  {
+   "id": "grp_8",
+   "name": "Pallet outfeed",
+   "type": "group",
+   "position": [
+    4.119984396242942,
+    1.08,
+    -7.090285714285715
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_207",
+   "name": "Outfeed conveyor",
+   "type": "part",
+   "packageId": "oip.roller-conveyor",
+   "position": [
+    3.6995,
+    1,
+    -5.3
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 4.5,
+    "width": 1.35,
+    "frameHeight": 0.17,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 1,
+    "accelTime": 0.2,
+    "decelTime": 0.2,
+    "friction": 0.42,
+    "skew": 0,
+    "tiltDeg": 0,
+    "leftGuard": false,
+    "rightGuard": false,
+    "standHeight": 1,
+    "speedTag": "PalletOut",
+    "speedFpmTag": "",
+    "runTag": "",
+    "runningTag": "",
+    "speedAt30": 1,
+    "speedAt30Fpm": 197,
+    "velocityTag": "",
+    "inchesPerPulse": 1,
+    "pulseTag": "",
+    "encoderTag": ""
+   }
+  },
+  {
+   "id": "note_2",
+   "name": "Pallet count",
+   "type": "annotation",
+   "position": [
+    3.6995,
+    2.9,
+    -5.3
+   ],
+   "rotationY": 0,
+   "params": {
+    "text": "Pallets",
+    "icon": "count",
+    "tag": "Pallets",
+    "unit": "",
+    "decimals": 0
+   }
+  },
+  {
+   "id": "pt_208",
+   "name": "Stretch wrapper",
+   "type": "part",
+   "packageId": "oip.stretch-wrapper",
+   "position": [
+    3.6995,
+    1,
+    -4.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "rpm": 18,
+    "overlap": 60,
+    "liftSpeed": 0.15,
+    "baseTurns": 1.5,
+    "topTurns": 1.5,
+    "autoWrap": true,
+    "standHeight": 1,
+    "frameColor": "#24507a",
+    "armColor": "#f2bd0f",
+    "showBeam": false,
+    "startTag": "WrapStart",
+    "enableTag": "CycleEnable",
+    "busyTag": "",
+    "doneTag": "WrapDone",
+    "inPositionTag": "WrapInPos"
+   }
+  },
+  {
+   "id": "pt_209",
+   "name": "Outfeed turntable",
+   "type": "part",
+   "packageId": "oip.turntable-conveyor",
+   "position": [
+    3.6995,
+    1,
+    -8.75
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "width": 1.6,
+    "standHeight": 1,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 0.4,
+    "deckAngleDeg": 0,
+    "rotationSpeedDeg": 60,
+    "angleTag": "TurnCmd",
+    "speedTag": "TurnRun",
+    "speedFpmTag": "",
+    "doneTag": "TurnDone",
+    "enableTag": "CycleEnable"
+   }
+  },
+  {
+   "id": "pt_210",
+   "name": "Staging lane",
+   "type": "part",
+   "packageId": "oip.roller-conveyor",
+   "position": [
+    5.7995,
+    1,
+    -8.75
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 1.8,
+    "width": 1.35,
+    "frameHeight": 0.17,
+    "fpmUnits": false,
+    "speedFpm": 197,
+    "speed": 1,
+    "accelTime": 0.2,
+    "decelTime": 0.2,
+    "friction": 0.42,
+    "skew": 0,
+    "tiltDeg": 0,
+    "leftGuard": false,
+    "rightGuard": false,
+    "standHeight": 1,
+    "speedTag": "Lane",
+    "speedFpmTag": "",
+    "runTag": "",
+    "runningTag": "",
+    "speedAt30": 1,
+    "speedAt30Fpm": 197,
+    "velocityTag": "",
+    "inchesPerPulse": 1,
+    "pulseTag": "",
+    "encoderTag": ""
+   }
+  },
+  {
+   "id": "pt_211",
+   "name": "On turntable",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    2.3788907737005944,
+    1.6,
+    -9.25
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "maxRange": 1.3706092262994058,
+    "mode": "diffuse",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "TurnEye"
+   }
+  },
+  {
+   "id": "pt_212",
+   "name": "On turntable post",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    2.4508907737005945,
+    0,
+    -9.2985
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "shape": "box",
+    "length": 0.05,
+    "width": 0.05,
+    "height": 1.5750000000000002,
+    "sides": 20,
+    "color": "#9aa3ad",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_213",
+   "name": "On turntable base",
+   "type": "part",
+   "packageId": "oip.shape",
+   "position": [
+    2.4508907737005945,
+    0,
+    -9.2985
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "shape": "box",
+    "length": 0.16,
+    "width": 0.16,
+    "height": 0.02,
+    "sides": 20,
+    "color": "#9aa3ad",
+    "solid": true
+   }
+  },
+  {
+   "id": "pt_214",
+   "name": "Lane staged",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    6.5954999999999995,
+    0.98,
+    -9.482000000000001
+   ],
+   "rotationY": 0,
+   "params": {
+    "maxRange": 1.3900000000000001,
+    "mode": "diffuse",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "LaneFull"
+   }
+  },
+  {
+   "id": "pt_215",
+   "name": "Load off deck",
+   "type": "part",
+   "packageId": "oip.diffuse-sensor",
+   "position": [
+    2.9675,
+    0.98,
+    -3.2
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "maxRange": 1.3900000000000001,
+    "mode": "diffuse",
+    "showBeam": true,
+    "normallyClosed": false,
+    "mark": "",
+    "tag": "LoadOut"
+   }
+  },
+  {
+   "id": "pt_216",
+   "name": "Rack truck",
+   "type": "part",
+   "packageId": "oip.agv",
+   "position": [
+    24.513960414518493,
+    0,
+    -11.568019792740753
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "driveSpeed": 1,
+    "turnSpeed": 90,
+    "liftSpeed": 1.2,
+    "maxLiftHeight": 3.5,
+    "forkSpread": 0.73,
+    "reverseRange": 3.5,
+    "commandTag": "RackCmd",
+    "executeTag": "RackExec",
+    "doneTag": "RackIdle",
+    "forkTag": "RackFork"
+   }
+  },
+  {
+   "id": "pt_217",
+   "name": "Supply truck",
+   "type": "part",
+   "packageId": "oip.agv",
+   "position": [
+    -0.6719802072592478,
+    0,
+    -5.651980207259248
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "driveSpeed": 1,
+    "turnSpeed": 90,
+    "liftSpeed": 1.2,
+    "maxLiftHeight": 3.5,
+    "forkSpread": 0.73,
+    "reverseRange": 3.5,
+    "commandTag": "SupplyCmd",
+    "executeTag": "SupplyExec",
+    "doneTag": "SupplyIdle",
+    "forkTag": "SupplyFork"
+   }
+  },
+  {
+   "id": "grp_9",
+   "name": "Pallet stock",
+   "type": "group",
+   "position": [
+    -0.6719802072592477,
+    0.54,
+    -9.483960414518496
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "grp_10",
+   "name": "Empty stack 1",
+   "type": "group",
+   "position": [
+    -0.6719802072592477,
+    0.54,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_218",
+   "name": "Pallet",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.0675,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_219",
+   "name": "Pallet 2",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.2025,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_220",
+   "name": "Pallet 3",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.3375,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_221",
+   "name": "Pallet 4",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.47250000000000003,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_222",
+   "name": "Pallet 5",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.6075,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_223",
+   "name": "Pallet 6",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.7425,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_224",
+   "name": "Pallet 7",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.8775000000000001,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_225",
+   "name": "Pallet 8",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    1.0125000000000002,
+    -8.783960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "grp_11",
+   "name": "Empty stack 2",
+   "type": "group",
+   "position": [
+    -0.6719802072592477,
+    0.54,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_226",
+   "name": "Pallet",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.0675,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_227",
+   "name": "Pallet 2",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.2025,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_228",
+   "name": "Pallet 3",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.3375,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_229",
+   "name": "Pallet 4",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.47250000000000003,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_230",
+   "name": "Pallet 5",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.6075,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_231",
+   "name": "Pallet 6",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.7425,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_232",
+   "name": "Pallet 7",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    0.8775000000000001,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_233",
+   "name": "Pallet 8",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    1.0125000000000002,
+    -10.183960414518495
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_234",
+   "name": "Pallet supply zone",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    -0.6719802072592478,
+    0,
+    -6.121980207259248
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 3.3,
+    "width": 9.943960414518495,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.12,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "grp_12",
+   "name": "Set dressing",
+   "type": "group",
+   "position": [
+    5.7526466111999035,
+    0.3421666666666667,
+    2.491915064102564
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "grp_13",
+   "name": "Pallet returns",
+   "type": "group",
+   "position": [
+    -8.39,
+    0.36000000000000004,
+    -10.200000000000001
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "grp_14",
+   "name": "Returns stack 1",
+   "type": "group",
+   "position": [
+    -8.39,
+    0.54,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_235",
+   "name": "Pallet",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.0675,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_236",
+   "name": "Pallet 2",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.2025,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_237",
+   "name": "Pallet 3",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.3375,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_238",
+   "name": "Pallet 4",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.47250000000000003,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_239",
+   "name": "Pallet 5",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.6075,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_240",
+   "name": "Pallet 6",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.7425,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_241",
+   "name": "Pallet 7",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.8775000000000001,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_242",
+   "name": "Pallet 8",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    1.0125000000000002,
+    -9.5
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "grp_15",
+   "name": "Returns stack 2",
+   "type": "group",
+   "position": [
+    -8.39,
+    0.54,
+    -10.900000000000002
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_243",
+   "name": "Pallet",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.0675,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_244",
+   "name": "Pallet 2",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.2025,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_245",
+   "name": "Pallet 3",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.3375,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_246",
+   "name": "Pallet 4",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.47250000000000003,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_247",
+   "name": "Pallet 5",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.6075,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_248",
+   "name": "Pallet 6",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.7425,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_249",
+   "name": "Pallet 7",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    0.8775000000000001,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_250",
+   "name": "Pallet 8",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -8.39,
+    1.0125000000000002,
+    -10.9
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_251",
+   "name": "Pallet returns zone",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    -8.39,
+    0,
+    -10.2
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 3.3,
+    "width": 3.2200000000000006,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.12,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "grp_16",
+   "name": "Storage",
+   "type": "group",
+   "position": [
+    19.394356317065558,
+    0.6513621262458468,
+    -7.827977415866128
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "grp_17",
+   "name": "Racked stock",
+   "type": "group",
+   "position": [
+    17.499231732347955,
+    4.559534883720928,
+    -5.219302325581389
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_252",
+   "name": "Storage rack",
+   "type": "part",
+   "packageId": "oip.rack",
+   "position": [
+    17.483960414518496,
+    0,
+    -14.68
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 8.399999999999999,
+    "depth": 0.9,
+    "numShelves": 4,
+    "shelfSpacing": 1.6,
+    "enableAutoPoles": true,
+    "poleInterval": 2.8,
+    "shelfColor": "#8e939a",
+    "frameColor": "#2e5c96",
+    "beamColor": "#e86a1c",
+    "aisle": "AISLE 01",
+    "locationLabels": true
+   }
+  },
+  {
+   "id": "pt_253",
+   "name": "Storage rack 2",
+   "type": "part",
+   "packageId": "oip.rack",
+   "position": [
+    17.483960414518496,
+    0,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 8.399999999999999,
+    "depth": 0.9,
+    "numShelves": 4,
+    "shelfSpacing": 1.6,
+    "enableAutoPoles": true,
+    "poleInterval": 2.8,
+    "shelfColor": "#8e939a",
+    "frameColor": "#2e5c96",
+    "beamColor": "#e86a1c",
+    "aisle": "AISLE 02",
+    "locationLabels": true
+   }
+  },
+  {
+   "id": "pt_254",
+   "name": "Storage rack 3",
+   "type": "part",
+   "packageId": "oip.rack",
+   "position": [
+    17.483960414518496,
+    0,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 8.399999999999999,
+    "depth": 0.9,
+    "numShelves": 4,
+    "shelfSpacing": 1.6,
+    "enableAutoPoles": true,
+    "poleInterval": 2.8,
+    "shelfColor": "#8e939a",
+    "frameColor": "#2e5c96",
+    "beamColor": "#e86a1c",
+    "aisle": "AISLE 03",
+    "locationLabels": true
+   }
+  },
+  {
+   "id": "pt_255",
+   "name": "Racked load",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    14.027293747851829,
+    1.62,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0001",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_256",
+   "name": "Racked load 2",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    1.62,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0002",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_257",
+   "name": "Racked load 3",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    1.62,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0003",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_258",
+   "name": "Racked load 4",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    16.82729374785183,
+    1.62,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0004",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_259",
+   "name": "Racked load 5",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    1.62,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0005",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_260",
+   "name": "Racked load 6",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.940627081185163,
+    1.62,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0006",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_261",
+   "name": "Racked load 7",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    14.027293747851829,
+    4.82,
+    -14.68
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0007",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_262",
+   "name": "Racked load 8",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    4.82,
+    -14.68
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0008",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_263",
+   "name": "Racked load 9",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    16.82729374785183,
+    4.82,
+    -14.68
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0009",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_264",
+   "name": "Racked load 10",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    4.82,
+    -14.68
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0010",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_265",
+   "name": "Racked load 11",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.940627081185163,
+    4.82,
+    -14.68
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0011",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_266",
+   "name": "Racked load 12",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    14.027293747851829,
+    6.42,
+    -14.68
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0012",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_267",
+   "name": "Racked load 13",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    6.42,
+    -14.68
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0013",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_268",
+   "name": "Racked load 14",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    6.42,
+    -14.68
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0014",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_269",
+   "name": "Racked load 15",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    6.42,
+    -14.68
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0015",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_270",
+   "name": "Racked load 16",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    3.22,
+    -6.7
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0016",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_271",
+   "name": "Racked load 17",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    16.82729374785183,
+    3.22,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0017",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_272",
+   "name": "Racked load 18",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    3.22,
+    -6.7
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0018",
+    "courses": 2,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_273",
+   "name": "Racked load 19",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    3.22,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0019",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#1b1c1e",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_274",
+   "name": "Racked load 20",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    14.027293747851829,
+    4.82,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0020",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_275",
+   "name": "Racked load 21",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    4.82,
+    -6.7
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0021",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_276",
+   "name": "Racked load 22",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    4.82,
+    -6.7
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0022",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_277",
+   "name": "Racked load 23",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    4.82,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0023",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_278",
+   "name": "Racked load 24",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.940627081185163,
+    4.82,
+    -6.7
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0024",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_279",
+   "name": "Racked load 25",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    14.027293747851829,
+    6.42,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0025",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_280",
+   "name": "Racked load 26",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    16.82729374785183,
+    6.42,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0026",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_281",
+   "name": "Racked load 27",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    6.42,
+    -6.7
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0027",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_282",
+   "name": "Racked load 28",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    6.42,
+    -6.7
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0028",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_283",
+   "name": "Racked load 29",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.940627081185163,
+    6.42,
+    -6.7
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0029",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_284",
+   "name": "Racked load 30",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    14.027293747851829,
+    3.22,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0030",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_285",
+   "name": "Racked load 31",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    3.22,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0031",
+    "courses": 2,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_286",
+   "name": "Racked load 32",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    3.22,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0032",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_287",
+   "name": "Racked load 33",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    3.22,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0033",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_288",
+   "name": "Racked load 34",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.940627081185163,
+    3.22,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0034",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_289",
+   "name": "Racked load 35",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    4.82,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0035",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_290",
+   "name": "Racked load 36",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    16.82729374785183,
+    4.82,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0036",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_291",
+   "name": "Racked load 37",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    4.82,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0037",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#1b1c1e",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_292",
+   "name": "Racked load 38",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    4.82,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0038",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_293",
+   "name": "Racked load 39",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    14.027293747851829,
+    6.42,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0039",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_294",
+   "name": "Racked load 40",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    15.340627081185161,
+    6.42,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0040",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_295",
+   "name": "Racked load 41",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.140627081185162,
+    6.42,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0041",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_296",
+   "name": "Racked load 42",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    19.62729374785183,
+    6.42,
+    1.27
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0042",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_297",
+   "name": "Racked load 43",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.940627081185163,
+    6.42,
+    1.27
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0043",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#1b1c1e",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_298",
+   "name": "Storage zone",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    17.483960414518496,
+    0,
+    -6.330499999999999
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 9.399999999999999,
+    "width": 19.261,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.12,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "grp_18",
+   "name": "Outbound staging",
+   "type": "group",
+   "position": [
+    21.716923076923074,
+    0,
+    7.437076923076924
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_299",
+   "name": "Outbound load",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    23.39,
+    0,
+    4.8389999999999995
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0044",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_300",
+   "name": "Outbound load 2",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    21.89,
+    0,
+    4.8389999999999995
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0045",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_301",
+   "name": "Outbound load 3",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.39,
+    0,
+    4.8389999999999995
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0046",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_302",
+   "name": "Outbound load 4",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    18.89,
+    0,
+    4.8389999999999995
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0047",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_303",
+   "name": "Outbound load 5",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    23.39,
+    0,
+    6.239
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0048",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_304",
+   "name": "Outbound load 6",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    21.89,
+    0,
+    6.239
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0049",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#1b1c1e",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_305",
+   "name": "Outbound load 7",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.39,
+    0,
+    6.239
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0050",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_306",
+   "name": "Outbound load 8",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    23.39,
+    0,
+    9.339
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0051",
+    "courses": 2,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_307",
+   "name": "Outbound load 9",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    21.89,
+    0,
+    9.339
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0052",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_308",
+   "name": "Outbound load 10",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    23.39,
+    0,
+    10.738999999999999
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0053",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_309",
+   "name": "Outbound load 11",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    21.89,
+    0,
+    10.738999999999999
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0054",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#f4f4f2",
+    "filmOpacity": 0.95
+   }
+  },
+  {
+   "id": "pt_310",
+   "name": "Outbound load 12",
+   "type": "part",
+   "packageId": "oip.unit-load",
+   "position": [
+    20.39,
+    0,
+    10.738999999999999
+   ],
+   "rotationY": 0,
+   "params": {
+    "wrapped": true,
+    "loadId": "L-0055",
+    "courses": 3,
+    "caseColor": "#ffffff",
+    "filmColor": "#dcecf2",
+    "filmOpacity": 0.42
+   }
+  },
+  {
+   "id": "pt_311",
+   "name": "Outbound staging zone",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    21.14,
+    0,
+    7.7139999999999995
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 6.519999999999996,
+    "width": 7.5699999999999985,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.12,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "grp_19",
+   "name": "Walk area",
+   "type": "group",
+   "position": [
+    8.683663367876543,
+    0,
+    6.2805833333333325
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_312",
+   "name": "Walkway",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    3.8400000000000025,
+    0,
+    4.3
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "length": 1.4,
+    "width": 26.28,
+    "style": "stripes",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#ffffff",
+    "secondaryColor": "#1a1a1a00"
+   }
+  },
+  {
+   "id": "pt_313",
+   "name": "Walkway 2",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    -10,
+    0,
+    5.324999999999999
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 1.4,
+    "width": 3.45,
+    "style": "stripes",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#ffffff",
+    "secondaryColor": "#1a1a1a00"
+   }
+  },
+  {
+   "id": "grp_20",
+   "name": "Viewing gallery",
+   "type": "group",
+   "position": [
+    1.000000000000001,
+    1.0086666666666666,
+    6.45
+   ],
+   "rotationY": 0,
+   "params": {}
+  },
+  {
+   "id": "pt_314",
+   "name": "Gallery deck",
+   "type": "part",
+   "packageId": "oip.platform",
+   "position": [
+    1.0000000000000009,
+    3.026,
+    6.45
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 11.079999999999998,
+    "width": 1.9,
+    "height": 3.026,
+    "deckSurface": "tread",
+    "color": "#f2bd0f",
+    "showRailings": true,
+    "showSupports": true
+   }
+  },
+  {
+   "id": "pt_315",
+   "name": "Gallery stair",
+   "type": "part",
+   "packageId": "oip.stairs",
+   "position": [
+    -9.299999999999999,
+    0,
+    6.45
+   ],
+   "rotationY": 0,
+   "params": {
+    "numSteps": 17,
+    "width": 1.2,
+    "showHandrails": true,
+    "color": "#f2bd0f"
+   }
+  },
+  {
+   "id": "pt_316",
+   "name": "Rack truck bay",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    23.811460414518493,
+    0,
+    -11.568019792740753
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "length": 3.255,
+    "width": 1.76,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "pt_317",
+   "name": "Supply truck bay",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    -0.6719802072592478,
+    0,
+    -4.949480207259248
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "length": 3.255,
+    "width": 1.76,
+    "style": "border",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "pt_318",
+   "name": "Pallet",
+   "type": "part",
+   "packageId": "oip.pallet",
+   "position": [
+    -0.6719802072592478,
+    1.3824999999999998,
+    -2.2
+   ],
+   "rotationY": 0,
+   "params": {
+    "size": "1219x1016",
+    "mass": 20,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "id": "pt_319",
+   "name": "Dock E-stop",
+   "type": "part",
+   "packageId": "oip.push-button",
+   "position": [
+    -19,
+    0.74,
+    0.4026999999999999
+   ],
+   "rotationY": 0,
+   "params": {
+    "emergencyStop": true,
+    "text": "E-STOP",
+    "buttonColor": "#b3140f",
+    "momentary": true,
+    "startPressed": false,
+    "startStruck": false,
+    "normallyClosed": false,
+    "lampSource": "off",
+    "tag": "EStopDock",
+    "lampTag": ""
+   }
+  },
+  {
+   "id": "pt_320",
+   "name": "Gate E-stop",
+   "type": "part",
+   "packageId": "oip.push-button",
+   "position": [
+    7.15,
+    1.0550000000000002,
+    1.4117000000000002
+   ],
+   "rotationY": 0,
+   "params": {
+    "emergencyStop": true,
+    "text": "E-STOP",
+    "buttonColor": "#b3140f",
+    "momentary": true,
+    "startPressed": false,
+    "startStruck": false,
+    "normallyClosed": false,
+    "lampSource": "off",
+    "tag": "EStopGate",
+    "lampTag": ""
+   }
+  },
+  {
+   "id": "pt_321",
+   "name": "Supply E-stop",
+   "type": "part",
+   "packageId": "oip.push-button",
+   "position": [
+    1.9383,
+    1.0550000000000002,
+    -4.04
+   ],
+   "rotationY": -1.5707963267948966,
+   "params": {
+    "emergencyStop": true,
+    "text": "E-STOP",
+    "buttonColor": "#b3140f",
+    "momentary": true,
+    "startPressed": false,
+    "startStruck": false,
+    "normallyClosed": false,
+    "lampSource": "off",
+    "tag": "EStopSupply",
+    "lampTag": ""
+   }
+  },
+  {
+   "id": "pt_322",
+   "name": "Outfeed E-stop",
+   "type": "part",
+   "packageId": "oip.push-button",
+   "position": [
+    5.823,
+    1.0550000000000002,
+    -6.4617
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "emergencyStop": true,
+    "text": "E-STOP",
+    "buttonColor": "#b3140f",
+    "momentary": true,
+    "startPressed": false,
+    "startStruck": false,
+    "normallyClosed": false,
+    "lampSource": "off",
+    "tag": "EStopOutfeed",
+    "lampTag": ""
+   }
+  },
+  {
+   "id": "pt_323",
+   "name": "Rack end bollards",
+   "type": "part",
+   "packageId": "oip.bollards",
+   "position": [
+    13.073960414518497,
+    0,
+    -14.68
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "count": 2,
+    "spacing": 0.9,
+    "height": 1,
+    "radius": 0.06,
+    "color": "#f2b90c"
+   }
+  },
+  {
+   "id": "pt_324",
+   "name": "Rack end bollards",
+   "type": "part",
+   "packageId": "oip.bollards",
+   "position": [
+    13.073960414518497,
+    0,
+    -6.7
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "count": 2,
+    "spacing": 0.9,
+    "height": 1,
+    "radius": 0.06,
+    "color": "#f2b90c"
+   }
+  },
+  {
+   "id": "pt_325",
+   "name": "Rack end bollards",
+   "type": "part",
+   "packageId": "oip.bollards",
+   "position": [
+    13.073960414518497,
+    0,
+    1.27
+   ],
+   "rotationY": 1.5707963267948966,
+   "params": {
+    "count": 2,
+    "spacing": 0.9,
+    "height": 1,
+    "radius": 0.06,
+    "color": "#f2b90c"
+   }
+  },
+  {
+   "id": "pt_326",
+   "name": "Walkway guard rail",
+   "type": "part",
+   "packageId": "oip.guard-rail",
+   "position": [
+    15.08198020725925,
+    0,
+    3.4999999999999996
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 4.596039585481506,
+    "color": "#f2bd0f",
+    "omitPostStart": false,
+    "omitPostEnd": false
+   }
+  },
+  {
+   "id": "pt_327",
+   "name": "Walkway to exit",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    13,
+    0,
+    8.2195
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 1.4,
+    "width": 6.439,
+    "style": "stripes",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#ffffff",
+    "secondaryColor": "#1a1a1a00"
+   }
+  },
+  {
+   "id": "pt_328",
+   "name": "Exit keep-clear",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    13,
+    0,
+    12.039
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 1.6,
+    "width": 1.1999999999999993,
+    "style": "hazard",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "pt_329",
+   "name": "Walkway stop bar",
+   "type": "part",
+   "packageId": "oip.floor-marking",
+   "position": [
+    17.180000000000003,
+    0,
+    4.3
+   ],
+   "rotationY": 0,
+   "params": {
+    "length": 0.4,
+    "width": 1.4,
+    "style": "hazard",
+    "stripeSize": 0.3,
+    "borderWidth": 0.1,
+    "primaryColor": "#f2b705",
+    "secondaryColor": "#1a1a1a"
+   }
+  },
+  {
+   "id": "pt_330",
+   "name": "Gallery east stair",
+   "type": "part",
+   "packageId": "oip.stairs",
+   "position": [
+    11.3,
+    0,
+    6.45
+   ],
+   "rotationY": 3.141592653589793,
+   "params": {
+    "numSteps": 17,
+    "width": 1.2,
+    "showHandrails": true,
+    "color": "#f2bd0f"
+   }
+  }
+ ]
+}

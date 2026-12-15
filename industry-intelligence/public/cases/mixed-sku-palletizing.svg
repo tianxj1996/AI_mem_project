@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <title>多品规混码工作站 · 工艺示意图</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3370ff"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#f5f8ff"/>
+  <g fill="none" stroke="#3370ff" stroke-width="3" stroke-linejoin="round">
+    <!-- 三条来料线（不同品规） -->
+    <rect x="60" y="170" width="400" height="56" rx="6"/>
+    <rect x="60" y="352" width="400" height="56" rx="6"/>
+    <rect x="60" y="534" width="400" height="56" rx="6"/>
+    <rect x="110" y="180" width="54" height="36" rx="3" fill="#ffffff"/><rect x="250" y="180" width="54" height="36" rx="3" fill="#ffffff"/>
+    <rect x="120" y="362" width="36" height="36" rx="3" fill="#ffffff"/><rect x="200" y="362" width="36" height="36" rx="3" fill="#ffffff"/><rect x="280" y="362" width="36" height="36" rx="3" fill="#ffffff"/>
+    <rect x="110" y="540" width="70" height="44" rx="3" fill="#ffffff"/><rect x="290" y="540" width="70" height="44" rx="3" fill="#ffffff"/>
+    <!-- 汇流缓存 -->
+    <path d="M460 198 C540 198 540 380 600 380" stroke="#8fb0ff"/>
+    <path d="M460 380 H600" stroke="#8fb0ff"/>
+    <path d="M460 562 C540 562 540 380 600 380" stroke="#8fb0ff"/>
+    <rect x="600" y="340" width="120" height="80" rx="6" fill="#ffffff"/>
+    <!-- 视觉 + 机器人 -->
+    <circle cx="840" cy="380" r="72" fill="#ffffff"/>
+    <circle cx="840" cy="380" r="26"/>
+    <path d="M840 380 L930 330 L985 300"/>
+    <rect x="972" y="284" width="34" height="34" rx="4" fill="#ffffff"/>
+    <!-- 混码托盘 -->
+    <rect x="960" y="430" width="190" height="170" rx="6" fill="#ffffff"/>
+    <g stroke-width="2" stroke="#8fb0ff">
+      <rect x="975" y="445" width="70" height="60" fill="#e8efff"/><rect x="1050" y="445" width="85" height="45"/><rect x="975" y="510" width="50" height="75"/><rect x="1030" y="495" width="105" height="90" fill="#e8efff"/>
+    </g>
+    <path d="M1055 610 V690" marker-end="url(#a)"/>
+    <path d="M70 140 H200" marker-end="url(#a)"/>
+  </g>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#245bdb">
+    <text x="60" y="160">品规 A</text>
+    <text x="60" y="342">品规 B</text>
+    <text x="60" y="524">品规 C</text>
+    <text x="604" y="324">汇流缓存</text>
+    <text x="780" y="490">视觉 + 机器人</text>
+    <text x="968" y="420">混码托盘</text>
+  </g>
+  <text x="60" y="700" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#8f959e">工艺示意图 · 多条来料线汇流，按订单混码成垛</text>
+</svg>
